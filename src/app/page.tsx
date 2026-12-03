@@ -38,7 +38,7 @@ export default function Home() {
         <nav className={mobileOpen ? "nav-links open" : "nav-links"}>
           <a href="#koleksi" onClick={()=>setMobileOpen(false)}>Jelajahi</a><a href="#cara-kerja" onClick={()=>setMobileOpen(false)}>Cara kerja</a><a href="#keunggulan" onClick={()=>setMobileOpen(false)}>Keunggulan</a>
         </nav>
-        <div className="nav-actions"><a className="login-link" href="#masuk">Masuk</a><a className="button button-dark nav-cta" href="#koleksi">Mulai buat undangan <ArrowUpRight size={15}/></a><button className="mobile-toggle" onClick={()=>setMobileOpen(!mobileOpen)} aria-label="Buka menu">{mobileOpen?<X/>:<Menu/>}</button></div>
+        <div className="nav-actions"><a className="login-link" href="/masuk">Masuk</a><a className="button button-dark nav-cta" href="#koleksi">Mulai buat undangan <ArrowUpRight size={15}/></a><button className="mobile-toggle" onClick={()=>setMobileOpen(!mobileOpen)} aria-label="Buka menu">{mobileOpen?<X/>:<Menu/>}</button></div>
       </header>
 
       <section className="hero">
