@@ -42,3 +42,43 @@ Salin `.env.example` menjadi `.env.local` dan isi kredensial setelah layanan bac
 ## Catatan
 
 Katalog dan halaman undangan saat ini menggunakan data demo. Tombol transaksi, autentikasi, penyimpanan, RSVP, dan pembayaran belum terhubung ke backend. Jangan gunakan untuk transaksi produksi sebelum integrasi dan pengujian keamanan selesai.
+
+
+## Authentication and customer workspace
+
+Implemented customer registration, login, logout, signed HTTP-only session cookie, and protected dashboard pages.
+
+- `/daftar`: customer registration (password hashed with bcrypt).
+- `/masuk`: login.
+- `/dashboard`: protected customer dashboard.
+- `/dashboard/undangan/baru`: create an invitation draft from a template already purchased.
+- `/koleksi`: list purchased templates.
+- `POST /api/invitations`: server-side ownership check before creating a draft.
+- `GET /api/templates/owned`: return templates owned by the signed-in user.
+
+## Database setup
+
+1. Create a PostgreSQL database.
+2. Copy `.env.example` to `.env.local`.
+3. Set `DATABASE_URL` to your PostgreSQL connection string.
+4. Set `AUTH_SECRET` to a cryptographically random value of at least 32 characters.
+5. Install dependencies and generate the Prisma client:
+
+```bash
+npm install
+npx prisma generate
+npx prisma db push
+npm run db:seed
+npm run dev
+```
+
+The seed command creates six published demo templates. It does not create paid purchases; a customer must have a `PAID` TemplatePurchase row before the create-invitation flow allows that template.
+
+## Current limitations and production checklist
+
+- No payment checkout or Midtrans webhook yet. Do not manually mark customer purchases as paid in production.
+- No password reset, email verification, MFA, or rate limiting yet.
+- Admin CMS and role-protected admin routes are not implemented.
+- Invitation editor and public RSVP UI are still being developed; the RSVP API is not a substitute for a complete public guest experience.
+- Configure backups, database migrations, monitoring, secure secrets, and abuse protection before launch.
+- Review privacy policy, terms, and consent for guest contact data before collecting real customer information.
