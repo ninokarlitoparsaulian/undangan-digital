@@ -137,13 +137,13 @@ model Guest {
   phone        String?
   token        String       @unique @default(cuid())
   invitation   Invitation   @relation(fields: [invitationId], references: [id], onDelete: Cascade)
-  rsvp         RSVP?
+  rsvp         Rsvp?
   createdAt    DateTime     @default(now())
 
   @@index([invitationId])
 }
 
-model RSVP {
+model Rsvp {
   id        String     @id @default(cuid())
   guestId   String     @unique
   status    RSVPStatus
