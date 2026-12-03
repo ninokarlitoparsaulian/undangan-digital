@@ -40,7 +40,7 @@ export async function POST(request: NextRequest) {
     return NextResponse.json({ error: "Tautan tamu tidak ditemukan atau sudah tidak berlaku." }, { status: 404 });
   }
 
-  const rsvp = await prisma.rSVP.upsert({
+  const rsvp = await prisma.rsvp.upsert({
     where: { guestId: guest.id },
     create: { guestId: guest.id, status: status as RSVPStatus, message: message || null, partySize },
     update: { status: status as RSVPStatus, message: message || null, partySize },
