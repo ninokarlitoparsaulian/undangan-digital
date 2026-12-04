@@ -82,3 +82,36 @@ The seed command creates six published demo templates. It does not create paid p
 - Invitation editor and public RSVP UI are still being developed; the RSVP API is not a substitute for a complete public guest experience.
 - Configure backups, database migrations, monitoring, secure secrets, and abuse protection before launch.
 - Review privacy policy, terms, and consent for guest contact data before collecting real customer information.
+
+
+## Connect Supabase PostgreSQL
+
+The Prisma datasource reads two environment variables:
+
+- `DATABASE_URL`: Supabase Transaction Pooler URL (port 6543) for the application runtime. Include `pgbouncer=true` and `connection_limit=1`.
+- `DIRECT_URL`: Supabase Session Pooler URL (port 5432) for Prisma schema operations. The Prisma datasource uses this as `directUrl`.
+
+In Supabase, open **Connect** and choose the connection string URI. For a Transaction Pooler connection, use the URI shown by Supabase (the username commonly includes `postgres.[project-ref]`). For schema operations, select Session Pooler if a direct database connection is unavailable on your network. Do not guess the pooler hostname; copy it from your project's Connect panel.
+
+Create a local `.env` or `.env.local` file (never commit it) and set:
+
+```env
+DATABASE_URL="postgresql://...:6543/postgres?pgbouncer=true&connection_limit=1"
+DIRECT_URL="postgresql://...:5432/postgres"
+AUTH_SECRET="a-long-random-secret-with-at-least-32-characters"
+```
+
+Replace both connection strings with the exact values from Supabase and URL-encode special characters in the database password if needed.
+
+Then run:
+
+```bash
+npm install
+npx prisma validate
+npx prisma generate
+npx prisma db push
+npm run db:seed
+npm run dev
+```
+
+If Supabase displays a direct connection URL and your network supports it, that may be used for `DIRECT_URL`. Otherwise use the Session Pooler URI. Never expose database URLs or passwords in screenshots, commits, browser code, or chat messages.
