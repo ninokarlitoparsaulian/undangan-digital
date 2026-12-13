@@ -270,6 +270,11 @@ export function InvitationManager({ invitation, initialGuests, initialGuestbook 
         </section>
       )}
 
+      <section className="backdrop-cta">
+        <div><strong>Butuh backdrop untuk acara ini?</strong><span>Pesan dekorasi dari rekanan kami, Mumtaz Project. Tanggal dan lokasi terisi otomatis.</span></div>
+        <Link className="button button-dark" href={`/backdrop?undangan=${invitation.id}#pesan`}>Pesan backdrop</Link>
+      </section>
+
       <section className="danger-zone">
         <div><strong>Hapus undangan</strong><span>Menghapus undangan, daftar tamu, RSVP, dan ucapan secara permanen.</span></div>
         <button onClick={deleteInvitation} disabled={busy === "delete"}><Trash2 size={14} /> Hapus</button>

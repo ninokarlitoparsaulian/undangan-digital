@@ -11,6 +11,15 @@ const templates = [
   { name: "Noir Élégance", slug: "noir-elegance", category: "Elegan", price: 159000, description: "Tampilan editorial yang tegas, sophisticated, dan tak lekang oleh waktu.", previewImage: "https://images.unsplash.com/photo-1507504031003-b417219a0fde?auto=format&fit=crop&w=1000&q=85", featured: false },
 ];
 
+const backdropPackages = [
+  { slug: "backdrop-akad-resepsi", name: "Backdrop Akad & Resepsi", category: "Wedding", sortOrder: 1, instagramPost: "DgHqdsbAnCC", description: "Backdrop pelaminan dan dekorasi untuk akad nikah maupun resepsi, intimate wedding hingga acara di rumah." },
+  { slug: "backdrop-lamaran", name: "Backdrop Lamaran / Engagement", category: "Engagement", sortOrder: 2, instagramPost: "DfO4jRuAM91", description: "Dekorasi lamaran dan tunangan dengan rangkaian bunga, standing flower, dan nama pasangan." },
+  { slug: "backdrop-intimate-wedding", name: "Intimate Wedding", category: "Wedding", sortOrder: 3, instagramPost: "Df9hLYwAR4q", description: "Konsep sederhana dan hangat untuk akad atau resepsi kecil bersama keluarga terdekat." },
+  { slug: "backdrop-ulang-tahun", name: "Ulang Tahun & Sweet 17", category: "Birthday", sortOrder: 4, instagramPost: "DgFSOYLAKsO", description: "Backdrop ulang tahun dengan balon, bunga, dan nama yang berulang tahun." },
+  { slug: "backdrop-tasyakuran", name: "Tasyakuran, Aqiqah & Acara Keluarga", category: "Tasyakuran", sortOrder: 5, instagramPost: null, description: "Dekorasi untuk tasyakuran, aqiqah, khitanan, dan acara keluarga lainnya." },
+  { slug: "backdrop-custom", name: "Custom / Corporate", category: "Custom", sortOrder: 6, instagramPost: null, description: "Desain sesuai tema acaramu, termasuk acara kantor dan corporate. Ceritakan idenya di catatan pesanan." },
+];
+
 async function main() {
   for (const template of templates) {
     await prisma.template.upsert({
@@ -19,7 +28,10 @@ async function main() {
       create: { ...template, status: "PUBLISHED" },
     });
   }
-  console.log(`Seeded ${templates.length} TemuHari templates.`);
+  for (const item of backdropPackages) {
+    await prisma.backdropPackage.upsert({ where: { slug: item.slug }, update: item, create: item });
+  }
+  console.log(`Seeded ${templates.length} TemuHari templates and ${backdropPackages.length} backdrop packages.`);
 }
 
 main().catch(error => { console.error(error); process.exitCode = 1; }).finally(async () => prisma.$disconnect());
