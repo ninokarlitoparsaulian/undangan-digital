@@ -19,7 +19,7 @@ export default function RegisterPage() {
       const response = await fetch("/api/auth/register",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({name,email,password})});
       const data = await response.json();
       if(!response.ok) throw new Error(data.error || "Pendaftaran gagal.");
-      router.push("/dashboard"); router.refresh();
+      const next=new URLSearchParams(window.location.search).get("next")||"";router.push(next.startsWith("/")&&!next.startsWith("//")?next:"/dashboard"); router.refresh();
     } catch(e) { setError(e instanceof Error ? e.message : "Terjadi kesalahan."); }
     finally { setLoading(false); }
   }
