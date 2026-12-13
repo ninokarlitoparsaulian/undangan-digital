@@ -35,6 +35,14 @@ enum PaymentStatus {
   REFUND
 }
 
+enum BackdropOrderStatus {
+  NEW
+  CONTACTED
+  CONFIRMED
+  DONE
+  CANCELLED
+}
+
 enum RSVPStatus {
   ATTENDING
   NOT_ATTENDING
@@ -49,6 +57,7 @@ model User {
   role         UserRole           @default(CUSTOMER)
   purchases    TemplatePurchase[]
   invitations  Invitation[]
+  backdropOrders BackdropOrder[]
   createdAt    DateTime           @default(now())
   updatedAt    DateTime           @updatedAt
 }
@@ -164,4 +173,45 @@ model Guestbook {
   createdAt    DateTime   @default(now())
 
   @@index([invitationId, isApproved])
+}
+
+// Backdrop & dekorasi by partner Mumtaz Project (Jabodetabek).
+model BackdropPackage {
+  id            String          @id @default(cuid())
+  name          String
+  slug          String          @unique
+  category      String
+  description   String          @db.Text
+  startingPrice Int?            // null = harga via konsultasi
+  instagramPost String?         // shortcode of a portfolio post, shown as an Instagram embed
+  imageUrl      String?
+  isActive      Boolean         @default(true)
+  sortOrder     Int             @default(0)
+  orders        BackdropOrder[]
+  createdAt     DateTime        @default(now())
+  updatedAt     DateTime        @updatedAt
+}
+
+model BackdropOrder {
+  id           String              @id @default(cuid())
+  code         String              @unique
+  userId       String?
+  packageId    String?
+  invitationId String?
+  name         String
+  phone        String
+  eventType    String
+  eventDate    DateTime
+  location     String              @db.Text
+  notes        String?             @db.Text
+  status       BackdropOrderStatus @default(NEW)
+  adminNote    String?             @db.Text
+  user         User?               @relation(fields: [userId], references: [id], onDelete: SetNull)
+  package      BackdropPackage?    @relation(fields: [packageId], references: [id], onDelete: SetNull)
+  createdAt    DateTime            @default(now())
+  updatedAt    DateTime            @updatedAt
+
+  @@index([userId])
+  @@index([status, eventDate])
+  @@index([phone, createdAt])
 }

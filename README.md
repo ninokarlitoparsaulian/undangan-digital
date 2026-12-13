@@ -139,3 +139,16 @@ Setup:
 2. Set `MIDTRANS_SERVER_KEY`, `MIDTRANS_IS_PRODUCTION` and `AUTH_URL` (public site URL) in the hosting environment.
 3. In the Midtrans dashboard set **Payment Notification URL** to `https://<your-domain>/api/payments/midtrans/notification`.
 4. Run a sandbox payment with the Midtrans simulator, confirm the template appears in `/koleksi`, then switch to production keys.
+
+
+## Backdrop booking (partner: Mumtaz Project)
+
+TemuHari partners with Mumtaz Project (@mumtazproject_backdrop, Jabodetabek) for backdrops and decoration.
+
+- `/backdrop`: portfolio packages (Instagram post embeds, no images are copied) and a booking form. Login is optional. After submitting, the customer gets an order code and is sent to Mumtaz Project's WhatsApp with the order details prefilled. No payment happens on the site; price and availability are confirmed on WhatsApp.
+- From an invitation's manage page, "Pesan backdrop" opens the form with the date and venue prefilled.
+- `/dashboard` lists the signed-in customer's backdrop orders and status.
+- `/admin/backdrop` (role `ADMIN`): list orders, change status (Baru → Sudah dihubungi → Terkonfirmasi → Selesai / Dibatalkan) and keep an internal note.
+- Packages live in the `BackdropPackage` table (seeded by `npm run db:seed`). Set `startingPrice` to show "Mulai Rp…", otherwise the card shows "Harga via konsultasi". Edit with `npm run db:studio`.
+- Partner WhatsApp defaults to 6282213403152; override with `NEXT_PUBLIC_BACKDROP_WHATSAPP`.
+- This adds tables: run `npx prisma db push` and `npm run db:seed` after deploying. To make a user admin: `update "User" set role='ADMIN' where email='...'`.
