@@ -76,7 +76,7 @@ The seed command creates six published demo templates. It does not create paid p
 
 ## Current limitations and production checklist
 
-- No payment checkout or Midtrans webhook yet. Do not manually mark customer purchases as paid in production.
+- Test the Midtrans sandbox end to end before switching `MIDTRANS_IS_PRODUCTION` to `true`. Do not manually mark customer purchases as paid in production.
 - No password reset, email verification, MFA, or rate limiting yet.
 - Admin CMS and role-protected admin routes are not implemented.
 - Photo upload is not connected yet; the cover photo field accepts an image URL.
@@ -124,3 +124,18 @@ If Supabase displays a direct connection URL and your network supports it, that 
 - Wishes (ucapan & doa): guests post from the public page, messages stay hidden until the owner approves them in the dashboard.
 - `/i/[slug]` now reads from the database. Drafts return 404 to everyone except the owner, who sees a preview banner. RSVP and wishes are only accepted for published invitations.
 - API: `PATCH/DELETE /api/invitations/[id]`, `POST /api/invitations/[id]/guests`, `DELETE /api/invitations/[id]/guests/[guestId]`, `PATCH/DELETE /api/invitations/[id]/guestbook/[entryId]`, `POST /api/guestbook`. Every owner route checks ownership on the server.
+
+
+## Payments (Midtrans Snap)
+
+Flow: catalog "Pilih template ini" → `/beli/[slug]` (login required) → `POST /api/checkout` creates a PENDING purchase and a Snap transaction (price always read from the database) → buyer pays on the Midtrans page → Midtrans calls the webhook and redirects the buyer to `/pembayaran/selesai`.
+
+- Webhook: `POST /api/payments/midtrans/notification`. It verifies the SHA-512 signature, then re-fetches the status from the Midtrans Status API before marking a purchase `PAID`, and checks the paid amount.
+- `/pembayaran/selesai` also syncs the status from Midtrans once, so a purchase activates even if the webhook is delayed.
+- Each attempt gets a new order id (`TH-<purchaseId>-<suffix>`); if a buyer pays an older link, the purchase is still activated.
+
+Setup:
+1. Create a Midtrans account and copy the **Server Key** (Settings → Access Keys). Start with Sandbox.
+2. Set `MIDTRANS_SERVER_KEY`, `MIDTRANS_IS_PRODUCTION` and `AUTH_URL` (public site URL) in the hosting environment.
+3. In the Midtrans dashboard set **Payment Notification URL** to `https://<your-domain>/api/payments/midtrans/notification`.
+4. Run a sandbox payment with the Midtrans simulator, confirm the template appears in `/koleksi`, then switch to production keys.
