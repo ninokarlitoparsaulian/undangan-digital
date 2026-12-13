@@ -79,7 +79,7 @@ The seed command creates six published demo templates. It does not create paid p
 - No payment checkout or Midtrans webhook yet. Do not manually mark customer purchases as paid in production.
 - No password reset, email verification, MFA, or rate limiting yet.
 - Admin CMS and role-protected admin routes are not implemented.
-- Invitation editor and public RSVP UI are still being developed; the RSVP API is not a substitute for a complete public guest experience.
+- Photo upload is not connected yet; the cover photo field accepts an image URL.
 - Configure backups, database migrations, monitoring, secure secrets, and abuse protection before launch.
 - Review privacy policy, terms, and consent for guest contact data before collecting real customer information.
 
@@ -115,3 +115,12 @@ npm run dev
 ```
 
 If Supabase displays a direct connection URL and your network supports it, that may be used for `DIRECT_URL`. Otherwise use the Session Pooler URI. Never expose database URLs or passwords in screenshots, commits, browser code, or chat messages.
+
+
+## Invitation editor, guests, RSVP, and wishes
+
+- `/dashboard/undangan/[id]`: edit event details (couple, parents, ceremony/reception time, venue, Google Maps link, greeting, story, cover photo URL), publish or unpublish, delete.
+- Guest list: add guests in bulk (one per line, optional WhatsApp number after a comma). Each guest gets a personal link `/i/[slug]?to=[token]` that shows their name and an RSVP form; the dashboard can copy the link or open WhatsApp with a ready message. RSVP totals are shown per invitation.
+- Wishes (ucapan & doa): guests post from the public page, messages stay hidden until the owner approves them in the dashboard.
+- `/i/[slug]` now reads from the database. Drafts return 404 to everyone except the owner, who sees a preview banner. RSVP and wishes are only accepted for published invitations.
+- API: `PATCH/DELETE /api/invitations/[id]`, `POST /api/invitations/[id]/guests`, `DELETE /api/invitations/[id]/guests/[guestId]`, `PATCH/DELETE /api/invitations/[id]/guestbook/[entryId]`, `POST /api/guestbook`. Every owner route checks ownership on the server.

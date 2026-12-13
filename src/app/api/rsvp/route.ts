@@ -35,8 +35,8 @@ export async function POST(request: NextRequest) {
     return NextResponse.json({ error: "Pesan maksimal 1.000 karakter." }, { status: 400 });
   }
 
-  const guest = await prisma.guest.findUnique({ where: { token }, select: { id: true } });
-  if (!guest) {
+  const guest = await prisma.guest.findUnique({ where: { token }, select: { id: true, invitation: { select: { isPublished: true } } } });
+  if (!guest || !guest.invitation.isPublished) {
     return NextResponse.json({ error: "Tautan tamu tidak ditemukan atau sudah tidak berlaku." }, { status: 404 });
   }
 
