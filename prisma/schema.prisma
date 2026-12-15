@@ -215,3 +215,270 @@ model BackdropOrder {
   @@index([status, eventDate])
   @@index([phone, createdAt])
 }
+
+// ============================================================================
+// Wedding product (ported from mumix-platform apps/wedding, snapshot a02b5404).
+// Models prefixed with "Wed" to avoid collisions with the TemuHari models above.
+// Source domains: auth, order, invitation, media. Cross-domain links stay as
+// plain IDs (as in the source), except where noted.
+// ============================================================================
+
+enum WedRole {
+  ADMIN
+  CUSTOMER
+}
+
+enum WedOrderStatus {
+  ASSIGNED
+  LIVE
+  EXPIRED
+}
+
+enum WedInvitationStatus {
+  ASSIGNED
+  LIVE
+  EXPIRED
+}
+
+enum WedOrderTransition {
+  LIVE
+  EXPIRED
+}
+
+enum WedAttendance {
+  HADIR
+  TIDAK_HADIR
+}
+
+enum WedMusicStatus {
+  PENDING
+  REJECTED
+  DRAFT
+  ACTIVE
+  ARCHIVED
+  BLOCKED
+}
+
+enum WedMediaKind {
+  PHOTO
+  VIDEO
+}
+
+enum WedMediaStatus {
+  PENDING
+  ATTACHED
+  REPLACING
+  ORPHANED
+}
+
+// ---- auth ----
+model WedUser {
+  id                         String    @id @default(uuid()) @db.Uuid
+  email                      String    @unique @db.VarChar(254)
+  passwordHash               String
+  mustChangePassword         Boolean   @default(false)
+  temporaryPasswordExpiresAt DateTime?
+  role                       WedRole   @default(CUSTOMER)
+  deletedAt                  DateTime?
+  version                    Int       @default(1)
+  createdAt                  DateTime  @default(now())
+  updatedAt                  DateTime  @updatedAt
+  orders                     WedOrder[]
+
+  @@map("wed_user")
+}
+
+// Replaces Redis sessions (inv:session:*) and login rate limits.
+model WedSession {
+  tokenHash String   @id @db.Char(64)
+  userId    String   @db.Uuid
+  version   Int
+  expiresAt DateTime
+  createdAt DateTime @default(now())
+
+  @@index([expiresAt])
+  @@map("wed_session")
+}
+
+model WedRateLimit {
+  key       String   @id
+  count     Int      @default(0)
+  windowEnd DateTime
+
+  @@index([windowEnd])
+  @@map("wed_rate_limit")
+}
+
+// ---- order ----
+model WedOrder {
+  id         String         @id @default(uuid()) @db.Uuid
+  customerId String         @db.Uuid
+  customer   WedUser        @relation(fields: [customerId], references: [id], onDelete: Restrict)
+  themeId    String
+  status     WedOrderStatus @default(ASSIGNED)
+  version    Int            @default(1)
+  createdAt  DateTime       @default(now())
+  updatedAt  DateTime       @updatedAt
+  invitation WedInvitation?
+
+  @@index([customerId, createdAt, id])
+  @@index([customerId, status, updatedAt, id])
+  @@index([status, createdAt, id])
+  @@map("wed_order")
+}
+
+model WedThemeAvailability {
+  themeId String @id
+  active  Boolean @default(false)
+  version Int     @default(1)
+
+  @@map("wed_theme_availability")
+}
+
+// ---- invitation ----
+model WedInvitation {
+  id           String               @id @default(uuid()) @db.Uuid
+  orderId      String               @unique @db.Uuid
+  order        WedOrder             @relation(fields: [orderId], references: [id], onDelete: Restrict)
+  themeId      String
+  slug         String               @unique @db.VarChar(60)
+  musicId      String?              @db.Uuid
+  music        WedMusicTrack?       @relation(fields: [musicId], references: [id], onDelete: Restrict)
+  content      Json
+  status       WedInvitationStatus  @default(ASSIGNED)
+  version      Int                  @default(1)
+  orderVersion Int
+  publishedAt  DateTime?
+  expiredAt    DateTime?
+  createdAt    DateTime             @default(now())
+  updatedAt    DateTime             @updatedAt
+  wishes       WedGuestWish[]
+  rsvps        WedGuestRsvp[]
+  orderEvents  WedOrderStatusEvent[]
+
+  @@index([musicId])
+  @@map("wed_invitation")
+}
+
+model WedGuestWish {
+  id           String        @id @default(uuid()) @db.Uuid
+  invitationId String        @db.Uuid
+  invitation   WedInvitation @relation(fields: [invitationId], references: [id], onDelete: Restrict)
+  name         String
+  message      String
+  createdAt    DateTime      @default(now())
+
+  @@index([invitationId, createdAt, id])
+  @@map("wed_guest_wish")
+}
+
+model WedGuestRsvp {
+  id           String        @id @default(uuid()) @db.Uuid
+  invitationId String        @db.Uuid
+  invitation   WedInvitation @relation(fields: [invitationId], references: [id], onDelete: Restrict)
+  name         String
+  attendance   WedAttendance
+  guestCount   Int
+  createdAt    DateTime      @default(now())
+
+  @@index([invitationId, createdAt, id])
+  @@map("wed_guest_rsvp")
+}
+
+model WedOrderStatusEvent {
+  invitationId  String              @db.Uuid
+  invitation    WedInvitation       @relation(fields: [invitationId], references: [id], onDelete: Restrict)
+  orderVersion  Int
+  status        WedOrderTransition
+  requestId     String
+  nextAttemptAt DateTime            @default(now())
+
+  @@id([invitationId, orderVersion])
+  @@index([nextAttemptAt])
+  @@map("wed_order_status_event")
+}
+
+model WedThemePresentation {
+  themeId       String        @id
+  displayOrder  Int
+  name          String
+  code          String
+  category      String
+  description   String
+  originalPrice Int
+  price         Int
+  version       Int           @default(1)
+  labels        Json
+  demoContent   Json
+  demoMedia     Json
+  demoMusicId   String?       @db.Uuid
+  demoMusic     WedMusicTrack? @relation(fields: [demoMusicId], references: [id], onDelete: Restrict)
+  demoWishes    Json
+
+  @@index([demoMusicId])
+  @@map("wed_theme_presentation")
+}
+
+// Audio files live in R2 (private bucket); the row identifies one immutable file.
+model WedMusicTrack {
+  id          String          @id @db.Uuid
+  title       String          @db.VarChar(120)
+  license     String          @db.VarChar(500)
+  uploadHash  String          @db.Char(64)
+  storageKey  String?
+  status      WedMusicStatus  @default(PENDING)
+  createdAt   DateTime        @default(now())
+  invitations WedInvitation[]
+  demos       WedThemePresentation[]
+
+  @@map("wed_music_track")
+}
+
+// ---- media ----
+model WedMediaOrder {
+  id     String         @id @db.Uuid
+  assets WedMediaAsset[]
+
+  @@map("wed_media_order")
+}
+
+model WedMediaAsset {
+  id               String         @id @db.Uuid
+  orderId          String         @db.Uuid
+  order            WedMediaOrder  @relation(fields: [orderId], references: [id], onDelete: Restrict)
+  kind             WedMediaKind
+  status           WedMediaStatus @default(PENDING)
+  contentType      String
+  sizeBytes        Int
+  slotId           String?        @db.Uuid
+  replacesId       String?        @unique @db.Uuid
+  replaces         WedMediaAsset? @relation("WedMediaReplacement", fields: [replacesId], references: [id], onDelete: Restrict)
+  replacement      WedMediaAsset? @relation("WedMediaReplacement")
+  createdAt        DateTime       @default(now())
+  orphanedAt       DateTime?
+  stagingDeletedAt DateTime?
+  processedAt      DateTime?
+
+  @@index([orderId, slotId])
+  @@index([orderId, kind, status])
+  @@index([status, createdAt])
+  @@index([status, orphanedAt])
+  @@index([status, processedAt])
+  @@map("wed_media_asset")
+}
+
+// Replaces BullMQ: a Postgres-backed job table polled by a Vercel Cron route
+// using SELECT ... FOR UPDATE SKIP LOCKED.
+model WedJob {
+  id          String    @id @default(uuid()) @db.Uuid
+  type        String
+  payload     Json
+  attempts    Int       @default(0)
+  runAt       DateTime  @default(now())
+  lockedUntil DateTime?
+  lastError   String?
+  createdAt   DateTime  @default(now())
+
+  @@index([runAt])
+  @@map("wed_job")
+}
