@@ -49,4 +49,8 @@ test("admin provisions a customer, customer changes password and saves a draft",
   await page.getByRole("button", { name: "Simpan draf" }).click();
   await page.waitForLoadState("networkidle");
   await expect(page.locator("input[name=bride]")).toHaveValue("Sari");
+
+  // 4. Review is only available once the content is complete; an incomplete draft goes back to the editor.
+  await page.getByRole("link", { name: "Pratinjau dan terbitkan" }).click();
+  await expect(page).toHaveURL(/\/wedding\/dashboard\/[0-9a-f-]{36}$/, { timeout: 60_000 });
 });

@@ -6,6 +6,7 @@ import { listMedia } from "@/lib/wedding/media";
 import { activeCatalog } from "@/lib/wedding/music";
 import { MediaUpload } from "@/components/wedding/media-upload";
 import { InvitationForm } from "@/components/wedding/invitation-form";
+import { ShareInvitation } from "@/components/wedding/share-invitation";
 import { saveInvitationAction, publishFromForm } from "./actions";
 
 export const dynamic = "force-dynamic";
@@ -64,6 +65,13 @@ export default async function CustomerOrder({ params, searchParams }: Props) {
       {query.error && <p role="alert" className="wed-error">Gagal menerbitkan: {query.error}</p>}
       {status === "LIVE" && invitation && <p>Status: LIVE · <Link href={`/w/${invitation.slug}`}>Buka undangan</Link></p>}
       {status === "EXPIRED" && <p>Status: kedaluwarsa.</p>}
+      {status === "ASSIGNED" && <p><Link href={`/wedding/dashboard/${orderId}/review`}>Pratinjau dan terbitkan</Link></p>}
+      {status === "LIVE" && invitation && (
+        <p className="wed-actions">
+          <ShareInvitation slug={invitation.slug} couple={`${String(values.bride ?? "")} & ${String(values.groom ?? "")}`} />{" "}
+          <a className="wed-button" href={`/api/wedding/orders/${orderId}/invitation/responses/export`}>Unduh respons (XLSX)</a>
+        </p>
+      )}
 
       {!locked && (
         <section className="wed-card">

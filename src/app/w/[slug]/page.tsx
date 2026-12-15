@@ -5,6 +5,7 @@ import { publicGuestbook, readPublicInvitation } from "@/lib/wedding/invitations
 import { normalizeGuestName } from "@/lib/wedding/guest-name";
 import { loadThemePresentation } from "@/lib/wedding/theme-presentation";
 import { getTheme, renderTheme } from "@/themes";
+import { mediaMap } from "@/lib/wedding/media-map";
 import { sendRsvp, sendWish } from "./actions";
 
 export const dynamic = "force-dynamic";
@@ -46,6 +47,7 @@ export default async function LiveInvitation({ params, searchParams }: Props) {
     guestName,
     initiallyOpen: query.halaman !== undefined,
     musicSrc,
+    demoMedia: mediaMap(content.data, (id) => `/api/wedding/invitations/${slug}/media/${id}`),
     children: (
       <GuestBook
         slug={slug}

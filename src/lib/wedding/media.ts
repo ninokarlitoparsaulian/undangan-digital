@@ -177,3 +177,13 @@ export async function downloadUrl(customerId: string, orderId: string, id: strin
   const keys = keysFor(orderId, id);
   return presignDownload(asset.kind === "PHOTO" ? keys.webp : keys.video);
 }
+
+// Public read for a LIVE invitation: resolves a media id of that invitation to a short-lived URL.
+export async function publicMediaUrl(slug: string, id: string) {
+  const invitation = await prisma.wedInvitation.findUnique({ where: { slug }, select: { orderId: true, status: true } });
+  if (!invitation || invitation.status !== "LIVE") throw new ApiError(404, "MEDIA_NOT_FOUND", "Media was not found");
+  const asset = await prisma.wedMediaAsset.findFirst({ where: { id, orderId: invitation.orderId, status: "ATTACHED" } });
+  if (!asset || !asset.processedAt) throw new ApiError(404, "MEDIA_NOT_FOUND", "Media was not found");
+  const keys = keysFor(invitation.orderId, id);
+  return presignDownload(asset.kind === "PHOTO" ? keys.webp : keys.video);
+}
