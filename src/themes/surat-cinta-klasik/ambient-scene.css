@@ -1,0 +1,63 @@
+.invitation.surat-cinta-klasik .classic-atmosphere {
+  position: absolute;
+  inset: .8rem;
+  z-index: -1;
+  display: grid;
+  grid-template: repeat(8, minmax(0, 1fr)) / 1fr 1fr;
+  align-items: center;
+  justify-items: start;
+  overflow: hidden;
+  color: #967054;
+  pointer-events: none;
+}
+
+.invitation.surat-cinta-klasik .classic-atmosphere[data-chapter="cover"] {
+  grid-template-rows: repeat(12, minmax(0, 1fr));
+  inset: 1rem;
+}
+
+.invitation.surat-cinta-klasik .classic-engraving {
+  width: clamp(.75rem, 4.5cqw, 2rem);
+  opacity: .38;
+  animation: classicEngravingSway 9s ease-in-out infinite alternate;
+}
+
+.invitation.surat-cinta-klasik .classic-engraving:nth-child(even) {
+  justify-self: end;
+  animation-direction: alternate-reverse;
+}
+
+.invitation.surat-cinta-klasik .classic-engraving:nth-child(3n) {
+  animation-delay: -4s;
+  opacity: .25;
+}
+
+.invitation.surat-cinta-klasik :is([data-chapter="acara"], [data-chapter="penutup"]) .classic-engraving:nth-child(4n+1) {
+  width: clamp(1.25rem, 6cqw, 2.5rem);
+}
+
+@keyframes classicEngravingSway {
+  from { transform: translateY(-2px) rotate(-9deg); }
+  to { transform: translateY(3px) rotate(7deg); }
+}
+
+@container invitation-panel (width <= 26rem) {
+  .invitation.surat-cinta-klasik .classic-atmosphere {
+    grid-template-rows: repeat(4, minmax(0, 1fr));
+  }
+
+  .invitation.surat-cinta-klasik .classic-atmosphere[data-chapter="cover"] {
+    grid-template-rows: repeat(6, minmax(0, 1fr));
+  }
+
+  .invitation.surat-cinta-klasik .classic-atmosphere:not([data-chapter="cover"]) .classic-engraving:nth-child(n + 9),
+  .invitation.surat-cinta-klasik [data-chapter="cover"] .classic-engraving:nth-child(n + 13) {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .invitation.surat-cinta-klasik .classic-engraving {
+    animation: none;
+  }
+}

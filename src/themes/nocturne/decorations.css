@@ -1,0 +1,11 @@
+/* Dekorasi khusus nocturne, hanya diimpor oleh renderer-nya. */
+.invitation.nocturne {
+  background-image:repeating-linear-gradient(135deg,#d6ba7e0c 0 1px,transparent 1px 37px),
+  radial-gradient(ellipse at 50% 20%,#374862,#0c172b 75%);
+}
+.invitation.nocturne .invitation-section { position:relative; }
+.invitation.nocturne .invitation-section::before { content:'✧';position:absolute;top:0;left:1%;color:#c5aa75;font-size:2.5rem;animation:starGlint 5s ease-in-out infinite;pointer-events:none; }
+.invitation.nocturne .experience-events article,.invitation.nocturne .experience-guestbook .panel { background:linear-gradient(125deg,#1b2e49,#141e33 60%,#3b3340); }
+.invitation.nocturne .experience-gallery figure { box-shadow:0 0 0 1px #c7a8795e,0 14px 35px #050c1f7a; }
+@keyframes starGlint {0%,100%{opacity:.25;transform:scale(.85)}50%{opacity:1;transform:scale(1.2)}}
+

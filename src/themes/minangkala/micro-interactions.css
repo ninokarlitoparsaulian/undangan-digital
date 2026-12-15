@@ -1,0 +1,91 @@
+.invitation.minangkala .experience-motion-root > .invitation-hero {background:radial-gradient(ellipse at 50% 26%,#d1a360,#6c2636 62%,#321821);border:0;}
+.invitation.minangkala .experience-motion-root > .invitation-hero:has(> .invitation-hero-demo-photo) {align-items:end;justify-items:center;border:0;padding:1rem;}
+.invitation.minangkala .invitation-hero > .invitation-hero-demo-photo {opacity:1;object-position:center 27%;transform:none;animation:none;}
+.invitation.minangkala .experience-motion-root > .invitation-hero:has(> .invitation-hero-demo-photo) > .invitation-hero-demo-shade {background:linear-gradient(transparent 0%,transparent 40%,#25121c26 57%,#25121cd9 100%);}
+.invitation.minangkala .experience-motion-root > .invitation-hero:has(> .invitation-hero-demo-photo) > .invitation-hero-copy {align-self:end;background:transparent;border:0;box-shadow:none;padding:.7rem 0 1rem;color:#fff4dc;text-shadow:0 2px 7px #28131b;}
+.invitation.minangkala .invitation-hero-copy {color:#fff4dc;}
+.invitation.minangkala .invitation-hero-copy h1 {display:grid;gap:.15rem;font-weight:400;line-height:1.1;margin:.6rem 0 1rem;font-size:clamp(2.3rem,10cqw,4rem);}
+.invitation.minangkala .invitation-hero-copy h1 .minangkala-name {display:block;color:inherit;font-style:normal;}
+.invitation.minangkala .invitation-hero-copy h1 .minangkala-amp {display:block;font-size:.53em;color:#e7c78b;}
+.invitation.minangkala .invitation-hero-copy button {background:linear-gradient(130deg,#ecd199,#b58a4a);color:#321821;border:1px solid #e9c88b;min-height:44px;border-radius:2rem;padding:.7rem 1.45rem;text-shadow:none;}
+.invitation.minangkala .theme-microfield {position:absolute;inset:0;pointer-events:none;overflow:hidden;z-index:-1;}
+.invitation.minangkala .theme-microfield i {position:absolute;width:3px;height:3px;border-radius:50%;background:#ffe1a0;animation:MinangkalaDrift 6s ease-in-out infinite alternate;}
+.invitation.minangkala .theme-microfield i:nth-child(1) {left:6%;top:11%;animation-delay:-0s;}
+.invitation.minangkala .theme-microfield i:nth-child(2) {left:29%;top:28%;animation-delay:-0.4s;}
+.invitation.minangkala .theme-microfield i:nth-child(3) {left:52%;top:45%;animation-delay:-0.8s;}
+.invitation.minangkala .theme-microfield i:nth-child(4) {left:75%;top:62%;animation-delay:-1.2000000000000002s;}
+.invitation.minangkala .theme-microfield i:nth-child(5) {left:3%;top:79%;animation-delay:-1.6s;}
+.invitation.minangkala .theme-microfield i:nth-child(6) {left:26%;top:2%;animation-delay:-2s;}
+.invitation.minangkala .theme-microfield i:nth-child(7) {left:49%;top:19%;animation-delay:-2.4000000000000004s;}
+.invitation.minangkala .theme-microfield i:nth-child(8) {left:72%;top:36%;animation-delay:-2.8000000000000003s;}
+.invitation.minangkala .theme-microfield i:nth-child(9) {left:0%;top:53%;animation-delay:-3.2s;}
+.invitation.minangkala .theme-microfield i:nth-child(10) {left:23%;top:70%;animation-delay:-3.6s;}
+.invitation.minangkala .theme-microfield i:nth-child(11) {left:46%;top:87%;animation-delay:-4s;}
+.invitation.minangkala .theme-microfield i:nth-child(12) {left:69%;top:10%;animation-delay:-4.4s;}
+.invitation.minangkala .theme-microfield i:nth-child(13) {left:92%;top:27%;animation-delay:-4.800000000000001s;}
+.invitation.minangkala .theme-microfield i:nth-child(14) {left:20%;top:44%;animation-delay:-5.2s;}
+.invitation.minangkala .theme-microfield i:nth-child(15) {left:43%;top:61%;animation-delay:-5.6000000000000005s;}
+.invitation.minangkala .theme-microfield i:nth-child(16) {left:66%;top:78%;animation-delay:-6s;}
+.invitation.minangkala .theme-microfield i:nth-child(17) {left:89%;top:1%;animation-delay:-6.4s;}
+.invitation.minangkala .theme-microfield i:nth-child(18) {left:17%;top:18%;animation-delay:-6.800000000000001s;}
+.invitation.minangkala .experience-story-dot {animation:MinangkalaStoryPulse 3s ease-in-out infinite alternate;}
+.invitation.minangkala .experience-guestbook :is(input,textarea,select):focus-visible {outline:2px solid #a86e39;outline-offset:3px;}
+.invitation.minangkala :is(button,.experience-map-link):active {animation:MinangkalaPress .3s ease;}
+.invitation.minangkala .experience-events article {transition:box-shadow .35s;}
+@media (hover:hover) and (pointer:fine) {
+ .invitation.minangkala .experience-events article:hover {animation:MinangkalaEventFrame .7s ease;}
+ .invitation.minangkala .experience-gallery figure:hover {box-shadow:0 0 0 2px #e0b476;}
+ .invitation.minangkala .experience-couple article:hover {animation:MinangkalaPortraitFrame .65s ease;}
+ .invitation.minangkala .invitation-hero-copy button:hover {animation:MinangkalaGold .5s ease;}
+}
+@keyframes MinangkalaDrift {from{opacity:.2;transform:translateY(6px)}to{opacity:.9;transform:translateY(-8px)}}
+@keyframes MinangkalaStoryPulse {from{box-shadow:0 0 0 0 #a86e3950}to{box-shadow:0 0 0 5px #a86e3908}}
+@keyframes MinangkalaPress {50%{box-shadow:inset 0 0 0 2px #c9a66a}}
+@keyframes MinangkalaEventFrame {50%{box-shadow:0 0 15px #a86e3955}}
+@keyframes MinangkalaGalleryFrame {50%{box-shadow:0 0 0 2px #b58a54}}
+@keyframes MinangkalaPortraitFrame {50%{box-shadow:0 0 0 1px #b58a54}}
+@keyframes MinangkalaGold {50%{box-shadow:0 0 15px #e6c88f88}}
+.invitation.minangkala [data-minangkala-active="false"] .theme-microfield i,.invitation.minangkala [data-minangkala-active="false"] .experience-story-dot {animation-play-state:paused;}
+@media (prefers-reduced-motion:reduce) {.invitation.minangkala *,.invitation.minangkala *::before,.invitation.minangkala *::after {animation:none!important;transition:none!important;}}
+@media (width > 48rem) {.invitation-layout:has(> .invitation-column > .invitation.minangkala) > .invitation-desktop-photo > img {object-position:center 24%;}}
+
+/* V2 art direction: separate theatrical scenes with room for saturated artwork. */
+.invitation.minangkala .invitation-section {width:100%;margin:0;border:0;isolation:isolate;position:relative;padding-inline:clamp(1.4rem,7cqw,2rem);padding-block:5rem 6rem;overflow:clip;}
+.invitation.minangkala .invitation-section h2 {font-size:clamp(2.15rem,9.3cqw,3.4rem);line-height:1.12;font-weight:400;}
+.invitation.minangkala .experience-welcome {background:linear-gradient(180deg,#f6e7ce 0%,#f9eedb 65%,#e2ba82 100%);padding-block:5rem 9rem;}
+.invitation.minangkala .experience-people {background:radial-gradient(ellipse at 50% 40%,#803a49,#48232f 78%);--ink:#fff1d6;--accent:#f4d397;--surface:#5b2939;--line:#c79660;color:var(--ink);padding-block:13rem 7rem;}
+.invitation.minangkala .experience-ceremony {background:linear-gradient(180deg,#48232f 0%,#762e42 33%,#542536 100%);--ink:#fff3dc;--accent:#f7d79c;--surface:#6e3040;--line:#e0b374;color:var(--ink);padding-block:13rem 6rem;}
+.invitation.minangkala .experience-ceremony .experience-events article {background:linear-gradient(145deg,#62293d,#813a4c);border:3px double #e2b676;color:#fff3dc;border-radius:6rem 6rem .4rem .4rem;padding:2.3rem 1rem 1.5rem;box-shadow:0 1rem 2rem #24101945;}
+.invitation.minangkala .experience-ceremony .invitation-countdown > div {background:#452132;color:#fbe3b1;border-color:#d2a564;}
+.invitation.minangkala .experience-tale {background:linear-gradient(180deg,#e4bc83 0%,#faeacd 22%,#f7ead4 80%,#e1b577);padding-bottom:10rem;}
+.invitation.minangkala .experience-memories {background:linear-gradient(180deg,#48232f,#682e40 45%,#4a2331);--ink:#fff1da;--accent:#f4d397;--surface:#5f2a3b;color:var(--ink);padding-block:5rem 6rem;}
+.invitation.minangkala .experience-memories .experience-gallery > figure:not(.experience-gallery-video) {border:2px solid #d8ad70;background:#cda267;padding:3px;box-shadow:0 .4rem .8rem #29131b70;}
+.invitation.minangkala .experience-gift {background:linear-gradient(#e5bd83,#f8e9ce 24%,#f8e9ce 78%,#e5bd83);padding-block:6rem 7rem;}
+.invitation.minangkala .experience-guestbook {background:linear-gradient(#e5bd83,#f9efd9 22%,#f9efd9 85%,#e5bd83);}
+.invitation.minangkala .experience-footer {background:radial-gradient(ellipse at 50% 35%,#844052,#4a2535 78%);color:#fff0d6;--accent:#f6d69b;padding-block:5rem 15rem;}
+.invitation.minangkala .experience-footer h2,.invitation.minangkala .experience-footer strong,.invitation.minangkala .experience-people h3,.invitation.minangkala .experience-ceremony h2,.invitation.minangkala .experience-ceremony h3,.invitation.minangkala .experience-memories h2 {color:var(--accent);}
+.invitation.minangkala .experience-people .experience-couple article {border:0;padding:1rem .4rem;text-align:center;color:#fff1d6;}
+.invitation.minangkala .experience-people .experience-couple img {border:5px double #e5bc79;filter:none;transform:none;box-shadow:0 .8rem 2rem #24101960;}
+.invitation.minangkala .experience-people .eyebrow {color:#e9bc7a;}
+.invitation.minangkala .experience-tale .experience-story article {border-inline-start:2px solid #bc8049;}
+.invitation.minangkala .experience-guestbook :is(input,textarea,select) {background:#fff9ed;color:#39221e;}
+.invitation.minangkala .theme-microfield i {width:4px;height:4px;animation-duration:3.5s;}
+/* Do not overwrite entrance animation when hovering a gallery figure. */
+.invitation.minangkala .experience-gallery figure {transition:box-shadow .25s;}
+@media (prefers-reduced-motion:reduce) {.invitation.minangkala .experience-gallery figure:hover {animation:none!important;}}
+
+@media (max-height: 42rem) {
+  .invitation.minangkala .invitation-hero:has(> .invitation-hero-demo-photo) .invitation-hero-copy h1 {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: baseline;
+    gap: .24em;
+    margin-block: .35rem .6rem;
+    font-size: clamp(1.9rem, 8cqw, 3.4rem);
+  }
+
+  .invitation.minangkala .invitation-hero:has(> .invitation-hero-demo-photo) .invitation-hero-copy > p {
+    margin-block: .3rem;
+  }
+}

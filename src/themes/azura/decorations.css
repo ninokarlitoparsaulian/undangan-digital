@@ -1,0 +1,16 @@
+/* Dekorasi khusus azura, hanya diimpor oleh renderer-nya. */
+.invitation.azura {
+ background-image:repeating-radial-gradient(ellipse at 0 100%,#61aac42e 0 2px,transparent 3px 36px),
+ radial-gradient(ellipse at 85% 7%,#b0e0eb,transparent 37%),
+ linear-gradient(170deg,#e2f4fb,#f9f6e5 55%,#e3f2ed);
+}
+.invitation.azura .invitation-section {position:relative;}
+.invitation.azura .invitation-section::before {content:'〰';position:absolute;right:2%;top:0;font-size:clamp(3rem,8cqw,6rem);color:#3887a64c;pointer-events:none;animation:waveDrift 6s ease-in-out infinite alternate;}
+.invitation.azura .experience-ceremony,.invitation.azura .experience-story article,.invitation.azura .experience-events article {
+ background:repeating-linear-gradient(-20deg,#6eafc718 0 2px,transparent 2px 24px),linear-gradient(145deg,#fffdf4,#def1f7);
+}
+.invitation.azura .experience-gallery figure {background:linear-gradient(135deg,#fffefa,#e7f6fc);}
+.invitation.azura .postmark {animation:postmarkStamp .75s cubic-bezier(.3,1.5,.5,1) both;}
+@keyframes waveDrift {from{transform:translateX(-12px)}to{transform:translateX(12px)}}
+@keyframes postmarkStamp {from{opacity:0;transform:rotate(-20deg) scale(1.5)}to{opacity:1;transform:rotate(-12deg) scale(1)}}
+

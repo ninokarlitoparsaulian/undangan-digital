@@ -1,0 +1,80 @@
+/* 10 animasi scroll khusus untuk puspa-jawa. Dipilih oleh theme-motion.tsx. */
+@keyframes gununganNaik {
+  from { opacity:0;transform:translateY(55px) scale(.8); }
+  to { opacity:1;transform:translateY(0) scale(1); }
+}
+.invitation.puspa-jawa [data-gerak="gununganNaik"].terlihat {
+  animation: gununganNaik 1.3s cubic-bezier(.2,.75,.25,1) both;
+}
+
+@keyframes ukiranTerbuka {
+  from { opacity:0;clip-path:inset(0 50% 0 50%); }
+  to { opacity:1;clip-path:inset(0); }
+}
+.invitation.puspa-jawa [data-gerak="ukiranTerbuka"].terlihat {
+  animation: ukiranTerbuka 1.2s cubic-bezier(.2,.75,.25,1) both;
+}
+
+@keyframes batikBerjejer {
+  from { opacity:0;transform:translateX(-35px) skewX(-9deg); }
+  to { opacity:1;transform:translateX(0) skewX(0); }
+}
+.invitation.puspa-jawa [data-gerak="batikBerjejer"].terlihat {
+  animation: batikBerjejer 1.1s cubic-bezier(.2,.75,.25,1) both;
+}
+
+@keyframes gapuraTerbuka {
+  from { opacity:0;transform:perspective(950px) rotateY(42deg); }
+  to { opacity:1;transform:perspective(950px) rotateY(0); }
+}
+.invitation.puspa-jawa [data-gerak="gapuraTerbuka"].terlihat {
+  animation: gapuraTerbuka 1.4s cubic-bezier(.2,.75,.25,1) both;
+}
+
+@keyframes kembangMayang {
+  from { opacity:0;transform:scale(.6) translateY(25px); }
+  to { opacity:1;transform:scale(1) translateY(0); }
+}
+.invitation.puspa-jawa [data-gerak="kembangMayang"].terlihat {
+  animation: kembangMayang 1.2s cubic-bezier(.2,.75,.25,1) both;
+}
+
+@keyframes bayanganWayang {
+  from { opacity:0;filter:drop-shadow(15px 0 12px #4c301b66);transform:skewX(12deg); }
+  to { opacity:1;filter:drop-shadow(2px 4px 5px #4c301b55);transform:skewX(0); }
+}
+.invitation.puspa-jawa [data-gerak="bayanganWayang"].terlihat {
+  animation: bayanganWayang 1.4s cubic-bezier(.2,.75,.25,1) both;
+}
+
+@keyframes kainMenari {
+  from { opacity:0;transform:rotate(-10deg) translateY(26px); }
+  to { opacity:1;transform:rotate(0) translateY(0); }
+}
+.invitation.puspa-jawa [data-gerak="kainMenari"].terlihat {
+  animation: kainMenari 1.1s cubic-bezier(.2,.75,.25,1) both;
+}
+
+@keyframes aksaraMuncul {
+  from { opacity:0;transform:translateY(24px);filter:blur(4px); }
+  to { opacity:1;transform:translateY(0);filter:blur(0); }
+}
+.invitation.puspa-jawa [data-gerak="aksaraMuncul"].terlihat {
+  animation: aksaraMuncul 1s cubic-bezier(.2,.75,.25,1) both;
+}
+
+@keyframes cahayaKeemasan {
+  from { opacity:0;filter:brightness(.7);transform:scale(.97); }
+  to { opacity:1;filter:brightness(1.1);transform:scale(1); }
+}
+.invitation.puspa-jawa [data-gerak="cahayaKeemasan"].terlihat {
+  animation: cahayaKeemasan 1.3s cubic-bezier(.2,.75,.25,1) both;
+}
+
+@keyframes prosesiBerjalan {
+  from { opacity:0;transform:translateX(-45px) scale(.93); }
+  to { opacity:1;transform:translateX(0) scale(1); }
+}
+.invitation.puspa-jawa [data-gerak="prosesiBerjalan"].terlihat {
+  animation: prosesiBerjalan 1.1s cubic-bezier(.2,.75,.25,1) both;
+}

@@ -1,0 +1,41 @@
+
+.theme { --experience-width:63rem;--paper:#f3e8d4;--surface:#fff6e4;--ink:#4c301b;--accent:#815526;--line:#bd9a6a;font-family:Georgia,serif;background:repeating-linear-gradient(45deg,#f3e8d4 0 24px,#f1e3ca 24px 25px); }
+.theme :global(.invitation-hero) {background:linear-gradient(#27190d42,#27190d42),url('/storefront/puspa-jawa.webp') center/cover;}
+.theme :global(.invitation-hero-copy) {background:#fff5e2ee;border:7px double #966b3a;padding:clamp(1.8rem,6cqw,5rem);max-width:36rem;clip-path:polygon(0 7%,9% 7%,9% 0,91% 0,91% 7%,100% 7%,100% 100%,0 100%);}
+.theme :global(.invitation-hero h1) {letter-spacing:.03em;}
+.theme :global(.experience-nav) {background:#e8d5b8f5;border-color:#9f7340;}
+.theme :global(.experience-welcome),.theme :global(.experience-footer) {max-width:48rem;text-align:center;border-inline:3px double #ab7d42;}
+.theme :global(.invitation-section h2) {text-align:center;}
+.theme :global(.experience-couple) article {border:5px double #b88e56;padding:2rem;background:#fff5dd;}
+.theme :global(.experience-couple) img {border:8px solid #c5a26d;outline:2px solid #76502b;outline-offset:3px;border-radius:48% 48% 0 0;}
+.theme :global(.experience-events) article {border:4px double #a57b4e;text-align:center;background:#fff6e5;}
+.theme :global(.experience-story) article {border:0;border-top:1px solid #ad8457;text-align:center;}
+.theme :global(.experience-gallery) figure {border:5px double #ad8457;background:#fff6e5;padding:.35rem;}
+.theme :global(.experience-gallery) img {border-radius:0;}
+.theme :global(.invitation-open-content:not([hidden])) {animation:jawaReveal .85s ease-out both;}
+@keyframes jawaReveal {from{opacity:0;transform:scale(.97)}to{opacity:1;transform:scale(1)}}
+
+/* The single video is a viewing surface, never a small photo-grid tile. */
+.theme :global(.experience-gallery > figure.experience-gallery-video) {
+  grid-column: 1 / -1;
+  justify-self: center;
+  width: min(100%, 64rem);
+  padding: clamp(.4rem, 1cqw, .85rem);
+  transform: none;
+}
+.theme :global(.experience-gallery > figure.experience-gallery-video video) {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: min(78svh, 48rem);
+  aspect-ratio: auto;
+  object-fit: contain;
+  background: #26190e;
+  border-radius: .25rem;
+}
+
+@container invitation-panel (max-width: 48rem) {
+  .theme :global(.experience-couple) article { padding: clamp(.75rem, 3cqw, 1.5rem); border-width: 3px; }
+  .theme :global(.experience-couple) img { border-width: 5px; }
+  .theme :global(.experience-gallery) figure { border-width: 3px; padding: .2rem; }
+}

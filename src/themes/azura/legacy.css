@@ -1,0 +1,21 @@
+/* Aturan tampilan azura dipindah keluar dari stylesheet global. */
+.invitation.azura {
+  --paper: #edf4ff;
+  --surface: #fbfdff;
+  --ink: #1b3c63;
+  --accent: #245687;
+  --line: #c1d3e8;
+}
+
+.azura .invitation-hero {
+  background: linear-gradient(#e9f2ff45, #e9f2ffba), url('/storefront/azura.webp') center / cover;
+}
+
+.azura .invitation-hero-copy {
+  margin: auto;
+  width: min(38rem, 100%);
+  padding: clamp(1.5rem, 6cqw, 4rem);
+  border-radius: clamp(5rem, 18cqw, 12rem) clamp(5rem, 18cqw, 12rem) 1rem 1rem;
+  background: #f6faffec;
+  border: 1px solid var(--line);
+}

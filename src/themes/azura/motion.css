@@ -1,0 +1,80 @@
+/* 10 animasi scroll khusus untuk azura. Dipilih oleh theme-motion.tsx. */
+@keyframes ombakMasuk {
+  from { opacity:0;transform:translateX(-45px) skewX(-8deg); }
+  to { opacity:1;transform:translateX(0) skewX(0); }
+}
+.invitation.azura [data-gerak="ombakMasuk"].terlihat {
+  animation: ombakMasuk 1.3s cubic-bezier(.2,.75,.25,1) both;
+}
+
+@keyframes kartuPosTerbang {
+  from { opacity:0;transform:translate(42px,35px) rotate(14deg) scale(.8); }
+  to { opacity:1;transform:translate(0,0) rotate(-2deg) scale(1); }
+}
+.invitation.azura [data-gerak="kartuPosTerbang"].terlihat {
+  animation: kartuPosTerbang 1.1s cubic-bezier(.2,.75,.25,1) both;
+}
+
+@keyframes burungMelintas {
+  from { opacity:0;transform:translateX(-80px) translateY(24px) rotate(-10deg); }
+  to { opacity:1;transform:translateX(0) translateY(0) rotate(0); }
+}
+.invitation.azura [data-gerak="burungMelintas"].terlihat {
+  animation: burungMelintas 1.5s cubic-bezier(.2,.75,.25,1) both;
+}
+
+@keyframes riakMelebar {
+  from { opacity:0;transform:scale(.5); }
+  to { opacity:1;transform:scale(1); }
+}
+.invitation.azura [data-gerak="riakMelebar"].terlihat {
+  animation: riakMelebar 1.4s cubic-bezier(.2,.75,.25,1) both;
+}
+
+@keyframes buihMenyapu {
+  from { opacity:0;clip-path:inset(0 100% 0 0); }
+  to { opacity:1;clip-path:inset(0); }
+}
+.invitation.azura [data-gerak="buihMenyapu"].terlihat {
+  animation: buihMenyapu 1.2s cubic-bezier(.2,.75,.25,1) both;
+}
+
+@keyframes perahuBerlayar {
+  from { opacity:0;transform:translateX(-70px) rotate(-5deg); }
+  to { opacity:1;transform:translateX(0) rotate(0); }
+}
+.invitation.azura [data-gerak="perahuBerlayar"].terlihat {
+  animation: perahuBerlayar 1.5s cubic-bezier(.2,.75,.25,1) both;
+}
+
+@keyframes matahariTerbit {
+  from { opacity:0;transform:translateY(55px) scale(.7); }
+  to { opacity:1;transform:translateY(0) scale(1); }
+}
+.invitation.azura [data-gerak="matahariTerbit"].terlihat {
+  animation: matahariTerbit 1.4s cubic-bezier(.2,.75,.25,1) both;
+}
+
+@keyframes awanMengalun {
+  from { opacity:0;transform:translateX(44px);filter:blur(5px); }
+  to { opacity:1;transform:translateX(0);filter:blur(0); }
+}
+.invitation.azura [data-gerak="awanMengalun"].terlihat {
+  animation: awanMengalun 1.4s cubic-bezier(.2,.75,.25,1) both;
+}
+
+@keyframes albumPesisir {
+  from { opacity:0;transform:translateY(35px) rotate(5deg) scale(.9); }
+  to { opacity:1;transform:translateY(0) rotate(0) scale(1); }
+}
+.invitation.azura [data-gerak="albumPesisir"].terlihat {
+  animation: albumPesisir 1.1s cubic-bezier(.2,.75,.25,1) both;
+}
+
+@keyframes sapaanPantai {
+  from { opacity:0;transform:translateY(18px) scale(.96); }
+  to { opacity:1;transform:translateY(0) scale(1); }
+}
+.invitation.azura [data-gerak="sapaanPantai"].terlihat {
+  animation: sapaanPantai 950ms cubic-bezier(.2,.75,.25,1) both;
+}

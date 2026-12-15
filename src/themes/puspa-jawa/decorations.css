@@ -1,0 +1,11 @@
+/* Dekorasi khusus puspa-jawa, hanya diimpor oleh renderer-nya. */
+.invitation.puspa-jawa {
+ background-image:repeating-linear-gradient(45deg,#a17a3d1a 0 1px,transparent 1px 23px),
+ repeating-linear-gradient(-45deg,#a17a3d12 0 1px,transparent 1px 23px),
+ radial-gradient(ellipse at top,#fff1d5,#ead9b9 85%);
+}
+.invitation.puspa-jawa .invitation-section { position:relative; }
+.invitation.puspa-jawa .invitation-section::before {content:'◆ ◇ ◆';position:absolute;top:.5rem;left:50%;transform:translateX(-50%);font-size:.8rem;letter-spacing:1.25rem;color:#98713e;pointer-events:none; }
+.invitation.puspa-jawa .experience-events article,.invitation.puspa-jawa .experience-couple article {background:repeating-linear-gradient(90deg,#b38a4420 0 1px,transparent 1px 21px),linear-gradient(145deg,#fff6e7,#e9d4a9);}
+@keyframes wayangEntrance {from{opacity:0;clip-path:inset(100% 0 0)}to{opacity:1;clip-path:inset(0)}}
+

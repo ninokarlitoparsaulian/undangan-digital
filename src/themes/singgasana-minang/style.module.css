@@ -1,0 +1,62 @@
+.theme:global(.invitation){--paper:#171310;--surface:#29201b;--ink:#f5e8ce;--accent:#e0bd79;--line:#987342;--button-text:#21130e;--experience-width:100%;background:#171310;color:var(--ink);font-family:Georgia,'Times New Roman',serif;padding-bottom:0}
+.theme :global(.invitation-hero){min-height:100svh;padding:7rem 1.2rem 4rem;overflow:hidden;background:radial-gradient(ellipse at 50% 20%,#653139,#171310 75%);border-bottom:3px double #c9a35e}
+.theme :global(.invitation-hero-demo-photo){position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center}
+.theme :global(.invitation-hero-demo-shade){position:absolute;inset:0;background:linear-gradient(180deg,#17131040 0%,#17131015 25%,#171310df 64%,#171310 100%)}
+.theme :global(.invitation-hero-copy){align-self:end;width:min(100%,32rem);text-shadow:0 2px 12px #000}
+.theme :global(.invitation-hero h1){display:grid;gap:.1em;font-size:clamp(2.5rem,12cqw,5.5rem);line-height:1.03;font-weight:400;margin:.8rem 0 1.3rem}
+.theme :global(.invitation-hero h1 .royal-name){color:#f5e8ce;font-style:normal}
+.theme :global(.royal-amp){font-size:.65em;color:#e0bd79}
+.theme :global(.invitation-hero button),.theme :global(.experience-map-link),.theme :global(.experience-guestbook form button){background:#e0bd79;color:#21130e;border:1px solid #e8c992;border-radius:.2rem;min-height:44px;font-weight:600;text-shadow:none}
+.theme :global(.invitation-section){position:relative;isolation:isolate;width:100%;margin:0;text-align:center;padding:clamp(6.5rem,22cqw,9rem) clamp(1.35rem,7cqw,3rem) 5rem;border-bottom:1px solid #987342;background:radial-gradient(ellipse at 50% 0%,#4b1a25,#211312 70%);overflow-wrap:anywhere}
+.theme :global(.invitation-section > :not(.royal-atmosphere)){position:relative;z-index:1}
+.theme :global(.experience-welcome),.theme :global(.experience-prayer){--ink:#382318;--accent:#6d2734;--surface:#f5e8ce;color:var(--ink);background:linear-gradient(120deg,#e6cda1,#faf0d9 48%,#e9d0a4)}
+.theme :global(.experience-memories),.theme :global(.experience-tale){background:radial-gradient(ellipse at 50% 0%,#30493b,#18251e 75%)}
+.theme :global(.experience-gift),.theme :global(.experience-guestbook){background:radial-gradient(ellipse at 50% 0%,#33251e,#171310 75%)}
+.theme :global(.experience-footer){padding-bottom:8rem;background:linear-gradient(#211312,#18271f);text-align:center}
+.theme :global(.invitation-section h2){font-size:clamp(2rem,8cqw,3.5rem);font-weight:400;color:var(--accent);line-height:1.12;text-wrap:balance}
+.theme :global(.invitation-section h3){font-weight:400;color:var(--accent)}
+.theme :global(.invitation-message){line-height:1.85}
+.theme :global(.experience-verse){border:3px double #987342;border-radius:0;background:#f8ecd5}
+.theme :global(.experience-couple){grid-template-columns:minmax(0,1fr);gap:3rem}
+.theme :global(.experience-couple img){width:min(100%,18rem);aspect-ratio:3/4;object-fit:cover;border:5px double #c9a35e;border-radius:48% 48% 0 0;margin-inline:auto;box-shadow:0 12px 30px #0005}
+.theme :global(.experience-events){grid-template-columns:minmax(0,1fr);gap:1rem}
+.theme :global(.experience-events article){min-width:0;background:#28141a;border:3px double #c9a35e;border-radius:4rem 4rem .25rem .25rem;padding:2rem 1rem}
+.theme :global(.invitation-countdown){display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.35rem}
+.theme :global(.invitation-countdown > div){min-width:0;padding:.6rem .15rem;background:#1a1211;border:1px solid #c9a35e;border-radius:1.4rem 1.4rem .2rem .2rem}
+.theme :global(.invitation-countdown dt){font-size:clamp(.65rem,2.5cqw,.9rem)}
+.theme :global(.invitation-countdown dd){font-variant-numeric:tabular-nums}
+.theme :global(.experience-story article){text-align:left;border-inline-start:1px solid #c9a35e;padding:0 0 1rem 1rem}
+.theme :global(.experience-gallery){grid-template-columns:repeat(2,minmax(0,1fr));gap:.65rem}
+.theme :global(.experience-gallery > figure){border:1px solid #c9a35e;min-width:0;margin:0}
+.theme :global(.experience-gallery img){border-radius:0}
+.theme :global(.experience-gallery-video){grid-column:1/-1}
+.theme :global(.experience-guestbook :is(input,textarea,select)){max-width:100%;background:#f5e8ce;color:#21130e;border-color:#c9a35e}
+.theme :global(.experience-guestbook form){min-width:0}
+.theme :global(.experience-nav){background:#241914f5;border-color:#c9a35e;color:#f5e8ce}
+.theme :global(.experience-footer strong){color:#e0bd79}
+.theme :global(:is(button,a,input,textarea,select):focus-visible){outline:2px solid #e0bd79;outline-offset:3px}
+@media(prefers-reduced-motion:no-preference){.theme :global(:is(button,.experience-map-link)){transition:filter .2s,box-shadow .2s}.theme :global(:is(button,.experience-map-link):active){filter:brightness(.85)}}
+
+/* Full-bleed photograph, lower text overlay, no separate empty photo slot. */
+.theme:global(.invitation.singgasana-minang) :global(.experience-motion-root > .invitation-hero:has(> .invitation-hero-demo-photo)){display:grid;grid-template-columns:minmax(0,1fr);align-items:end;justify-items:center;padding:clamp(1rem,4cqw,2rem) 1.2rem 4rem;background:#231516}
+.theme:global(.invitation.singgasana-minang) :global(.experience-motion-root > .invitation-hero > .invitation-hero-demo-photo){position:absolute;inset:0;width:100%;height:100%;min-height:100%;max-height:none;object-fit:cover;object-position:center 28%;opacity:1;background:#231516}
+.theme:global(.invitation.singgasana-minang) :global(.experience-motion-root > .invitation-hero > .invitation-hero-demo-shade){inset:0;background:linear-gradient(180deg,#17131015 0%,transparent 30%,transparent 42%,#17131070 58%,#171310e8 82%,#171310 100%)}
+.theme:global(.invitation.singgasana-minang) :global(.experience-motion-root > .invitation-hero:has(> .invitation-hero-demo-photo) > .invitation-hero-copy){align-self:end;max-width:100%;padding:0;width:100%;margin:0;text-shadow:0 2px 8px #171310}
+.theme:global(.invitation.singgasana-minang) :global(.invitation-hero h1){display:flex;flex-wrap:wrap;justify-content:center;align-items:baseline;gap:.2em;font-size:clamp(2rem,9cqw,3.8rem);margin:.4rem 0 .85rem}
+.theme:global(.invitation.singgasana-minang) :global(.invitation-hero-copy > p){margin:.45rem 0}
+.theme:global(.invitation.singgasana-minang) :global(.invitation-hero-copy > .recipient){margin:.4rem 0 1.2rem}
+.theme:global(.invitation) :global(.invitation-section){padding:9rem clamp(1.35rem,8cqw,2.8rem) 5rem}
+.theme:global(.invitation) :global(.experience-welcome),.theme:global(.invitation) :global(.experience-prayer){background:radial-gradient(ellipse at 50% 40%,#fff3d9,#e7c991)}
+.theme:global(.invitation) :global(.experience-people){background:radial-gradient(ellipse at 50% 30%,#602334,#281318 80%)}
+.theme:global(.invitation) :global(.experience-couple article){position:relative;padding:.65rem .25rem 1.6rem;border-bottom:1px solid #bb8e49}
+.theme:global(.invitation) :global(.experience-couple img){border:6px double #d9ac60;border-radius:48% 48% .2rem .2rem}
+.theme:global(.invitation) :global(.experience-ceremony){background:radial-gradient(ellipse at 50% 15%,#67283b,#251519 75%)}
+.theme:global(.invitation) :global(.experience-events article){box-shadow:inset 0 0 0 4px #32151e,inset 0 0 0 5px #8d6434}
+.theme:global(.invitation) :global(.experience-tale){background:radial-gradient(ellipse at top,#385544,#192c23 80%)}
+.theme:global(.invitation) :global(.experience-story-dot){display:block;position:absolute;width:.65rem;height:.65rem;background:#dcb06a;rotate:45deg;left:-.38rem;top:.7rem}
+.theme:global(.invitation) :global(.experience-story article){position:relative}
+.theme:global(.invitation) :global(.experience-memories){background:radial-gradient(ellipse at top,#405745,#152820 80%)}
+.theme:global(.invitation) :global(.experience-gallery > figure){padding:3px;border:1px solid #d6ad65;background:#b78a44}
+.theme:global(.invitation) :global(.experience-gallery > figure.experience-gallery-video video){height:auto;aspect-ratio:auto;object-fit:contain}
+.theme:global(.invitation) :global(.experience-footer){padding:9rem 1.5rem 8rem;min-height:22rem}
+

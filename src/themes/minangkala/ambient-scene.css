@@ -1,0 +1,102 @@
+.invitation.minangkala .theme-atmosphere {position:absolute;inset:0;z-index:0;pointer-events:none;overflow:hidden;contain:paint;color:#d1a05b;}
+.invitation.minangkala .invitation-section > :not(.theme-atmosphere) {position:relative;z-index:1;}
+.invitation.minangkala .minangkala-artwork {position:absolute;inset:0;overflow:hidden;}
+.invitation.minangkala .minangkala-object {position:absolute;display:block;pointer-events:none;}
+.invitation.minangkala .minangkala-object svg {display:block;width:100%;height:auto;}
+.invitation.minangkala .minangkala-object-motion {width:100%;transform-origin:bottom center;animation:MinangkalaCanopy 4.8s ease-in-out infinite alternate;}
+.invitation.minangkala .minangkala-object--branchL {left:-10%;top:0;width:40%;}
+.invitation.minangkala .minangkala-object--branchR {right:-10%;bottom:0;width:40%;}
+.invitation.minangkala .minangkala-object--branchR .minangkala-object-motion {animation:MinangkalaCanopyRight 5.4s ease-in-out infinite alternate;}
+.invitation.minangkala .minangkala-object--palace {width:84%;left:8%;top:.5rem;}
+.invitation.minangkala .minangkala-object--palace .minangkala-object-motion {animation:MinangkalaPalaceFloat 6s ease-in-out infinite alternate;}
+.invitation.minangkala .minangkala-object--hills,.invitation.minangkala .minangkala-object--dusk {width:112%;left:-6%;bottom:-1px;}
+.invitation.minangkala .minangkala-object--hills .minangkala-object-motion,.invitation.minangkala .minangkala-object--dusk .minangkala-object-motion {animation:MinangkalaHills 8s ease-in-out infinite alternate;}
+.invitation.minangkala .minangkala-object--medalL {width:19%;left:-8%;top:44%;}
+.invitation.minangkala .minangkala-object--medalR {width:21%;right:-9%;top:22%;}
+.invitation.minangkala :is(.minangkala-object--medalL,.minangkala-object--medalR) .minangkala-object-motion {transform-origin:center;animation:MinangkalaMedallion 8s linear infinite;}
+.invitation.minangkala .minangkala-object--heron {width:22%;right:9%;top:7%;}
+.invitation.minangkala .minangkala-object--heron .minangkala-object-motion {animation:MinangkalaHeron 5s ease-in-out infinite alternate;}
+.invitation.minangkala .minangkala-object--ribbon {width:100%;left:0;bottom:0;}
+.invitation.minangkala .minangkala-object--ribbon .minangkala-object-motion {animation:MinangkalaRibbon 4s ease-in-out infinite alternate;}
+.invitation.minangkala [data-chapter="kisah"] .minangkala-object--heron {left:10%;right:auto;top:4%;}
+.invitation.minangkala [data-chapter="kisah"] .minangkala-object--branchL {top:32%;}
+.invitation.minangkala [data-chapter="galeri"] .minangkala-object--branchL {top:-2%;}
+.invitation.minangkala [data-chapter="hadiah"] .minangkala-object--medalL {top:12%;width:25%;}
+.invitation.minangkala [data-chapter="ucapan"] .minangkala-object--branchR {bottom:10%;}
+.invitation.minangkala [data-chapter="penutup"] .minangkala-object--palace {top:auto;bottom:2rem;z-index:1;}
+.invitation.minangkala [data-chapter="penutup"] .minangkala-object--dusk {bottom:3rem;}
+.invitation.minangkala .invitation-hero > .theme-atmosphere {z-index:2;}
+.invitation.minangkala .invitation-hero .minangkala-object--branchL {width:32%;left:-17%;top:0;}
+.invitation.minangkala .invitation-hero .minangkala-object--branchR {width:35%;right:-18%;bottom:0;}
+.invitation.minangkala .invitation-hero .minangkala-object--heron {width:15%;top:5%;right:3%;}
+.invitation.minangkala .theme-atmosphere-item {position:absolute;display:block;width:2.45rem;height:2.45rem;opacity:.72;}
+.invitation.minangkala .minangkala-particle-motion {display:block;width:100%;height:100%;animation:MinangkalaPetalFlight 4.2s ease-in-out infinite alternate;animation-delay:inherit;}
+.invitation.minangkala .theme-atmosphere-item svg {display:block;width:100%;height:100%;}
+.invitation.minangkala .theme-atmosphere-item--bloom {color:#a54a56;width:2.8rem;height:2.8rem;}
+.invitation.minangkala .theme-atmosphere-item--bloom .minangkala-particle-motion {animation-name:MinangkalaBloomDance;animation-duration:3.4s;}
+.invitation.minangkala .theme-atmosphere-item--bird .minangkala-particle-motion {animation-name:MinangkalaBirdSweep;animation-duration:5.8s;}
+.invitation.minangkala .theme-atmosphere-item--diamond .minangkala-particle-motion {animation-name:MinangkalaJewel;animation-duration:4.1s;}
+.invitation.minangkala .theme-atmosphere-item--spark {width:.85rem;height:.85rem;}
+.invitation.minangkala .theme-atmosphere-item--spark .minangkala-particle-motion {animation-name:MinangkalaGlint;animation-duration:2.1s;}
+.invitation.minangkala .invitation-hero .theme-atmosphere-item {opacity:.56;}
+.invitation.minangkala .minangkala-position-0 {left:1%;top:5%;animation-delay:-0.00s;}
+.invitation.minangkala .minangkala-position-1 {left:90%;top:22%;animation-delay:-0.37s;}
+.invitation.minangkala .minangkala-position-2 {left:5%;top:39%;animation-delay:-0.74s;}
+.invitation.minangkala .minangkala-position-3 {left:88%;top:56%;animation-delay:-1.11s;}
+.invitation.minangkala .minangkala-position-4 {left:9%;top:73%;animation-delay:-1.48s;}
+.invitation.minangkala .minangkala-position-5 {left:94%;top:90%;animation-delay:-1.85s;}
+.invitation.minangkala .minangkala-position-6 {left:3%;top:18%;animation-delay:-2.22s;}
+.invitation.minangkala .minangkala-position-7 {left:92%;top:35%;animation-delay:-2.59s;}
+.invitation.minangkala .minangkala-position-8 {left:7%;top:52%;animation-delay:-2.96s;}
+.invitation.minangkala .minangkala-position-9 {left:90%;top:69%;animation-delay:-3.33s;}
+.invitation.minangkala .minangkala-position-10 {left:1%;top:86%;animation-delay:-3.70s;}
+.invitation.minangkala .minangkala-position-11 {left:88%;top:14%;animation-delay:-4.07s;}
+.invitation.minangkala .minangkala-position-12 {left:5%;top:31%;animation-delay:-4.44s;}
+.invitation.minangkala .minangkala-position-13 {left:94%;top:48%;animation-delay:-4.81s;}
+.invitation.minangkala .minangkala-position-14 {left:9%;top:65%;animation-delay:-5.18s;}
+.invitation.minangkala .minangkala-position-15 {left:92%;top:82%;animation-delay:-5.55s;}
+.invitation.minangkala .minangkala-position-16 {left:3%;top:10%;animation-delay:-5.92s;}
+.invitation.minangkala .minangkala-position-17 {left:90%;top:27%;animation-delay:-6.29s;}
+.invitation.minangkala .minangkala-position-18 {left:7%;top:44%;animation-delay:-6.66s;}
+.invitation.minangkala .minangkala-position-19 {left:88%;top:61%;animation-delay:-7.03s;}
+.invitation.minangkala .minangkala-position-20 {left:1%;top:78%;animation-delay:-7.40s;}
+.invitation.minangkala .minangkala-position-21 {left:94%;top:6%;animation-delay:-7.77s;}
+.invitation.minangkala .minangkala-position-22 {left:5%;top:23%;animation-delay:-8.14s;}
+.invitation.minangkala .minangkala-position-23 {left:92%;top:40%;animation-delay:-8.51s;}
+@keyframes MinangkalaCanopy {from{transform:rotate(-7deg) translateY(0)}to{transform:rotate(9deg) translateY(-13px)}}
+@keyframes MinangkalaCanopyRight {from{transform:rotate(7deg) translateY(0)}to{transform:rotate(-10deg) translateY(-15px)}}
+@keyframes MinangkalaPalaceFloat {from{transform:translateY(0)}to{transform:translateY(9px)}}
+@keyframes MinangkalaHills {from{transform:translate(-2%,0) scale(1.03)}to{transform:translate(2%,0) scale(1.08)}}
+@keyframes MinangkalaMedallion {to{transform:rotate(360deg)}}
+@keyframes MinangkalaHeron {from{transform:translate(-25px,9px) rotate(-5deg)}to{transform:translate(28px,-14px) rotate(7deg)}}
+@keyframes MinangkalaRibbon {from{opacity:.8}to{opacity:1}}
+@keyframes MinangkalaPetalFlight {from{transform:translate(-5px,12px) rotate(-24deg)}to{transform:translate(17px,-24px) rotate(26deg)}}
+@keyframes MinangkalaBloomDance {from{transform:rotate(-18deg) scale(.86)}to{transform:rotate(22deg) scale(1.08)}}
+@keyframes MinangkalaBirdSweep {from{transform:translate(-20px,15px)}to{transform:translate(26px,-24px)}}
+@keyframes MinangkalaJewel {from{transform:rotate(-15deg) translateY(10px)}to{transform:rotate(16deg) translateY(-15px)}}
+@keyframes MinangkalaGlint {0%,100%{opacity:.2;transform:scale(.7)}50%{opacity:1;transform:scale(1.3)}}
+@keyframes MinangkalaArtEnter {from{opacity:0;transform:translateY(28px)}to{opacity:1;transform:none}}
+@keyframes MinangkalaArtLeft {from{opacity:0;transform:translateX(-44px)}to{opacity:1;transform:none}}
+@keyframes MinangkalaArtRight {from{opacity:0;transform:translateX(44px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:no-preference) {
+ .invitation.minangkala [data-minangkala-ready="true"] :is(.minangkala-object,.theme-atmosphere-item)[data-minangkala-art-ready="true"]:not([data-minangkala-art-shown]) {opacity:0;}
+ .invitation.minangkala [data-minangkala-art-shown="true"] {animation:MinangkalaArtEnter 1.1s cubic-bezier(.2,.75,.24,1) both;}
+ .invitation.minangkala .minangkala-object--branchL[data-minangkala-art-shown="true"],.invitation.minangkala .minangkala-object--medalL[data-minangkala-art-shown="true"] {animation-name:MinangkalaArtLeft;}
+ .invitation.minangkala .minangkala-object--branchR[data-minangkala-art-shown="true"],.invitation.minangkala .minangkala-object--medalR[data-minangkala-art-shown="true"] {animation-name:MinangkalaArtRight;}
+ .invitation.minangkala [data-minangkala-art-order="0"][data-minangkala-art-shown="true"] {animation-delay:0ms;}
+ .invitation.minangkala [data-minangkala-art-order="1"][data-minangkala-art-shown="true"] {animation-delay:145ms;}
+ .invitation.minangkala [data-minangkala-art-order="2"][data-minangkala-art-shown="true"] {animation-delay:290ms;}
+ .invitation.minangkala [data-minangkala-art-order="3"][data-minangkala-art-shown="true"] {animation-delay:435ms;}
+ .invitation.minangkala [data-minangkala-art-order="4"][data-minangkala-art-shown="true"] {animation-delay:580ms;}
+ .invitation.minangkala [data-minangkala-active="false"] :is(.minangkala-object-motion,.minangkala-particle-motion) {animation-play-state:paused;}
+}
+@supports (animation-timeline:view()) {
+ @media (prefers-reduced-motion:no-preference) {
+  .invitation.minangkala .minangkala-object--hills,.invitation.minangkala .minangkala-object--dusk {animation-timeline:auto;}
+  .invitation.minangkala .minangkala-object--hills svg,.invitation.minangkala .minangkala-object--dusk svg {animation:MinangkalaParallax linear both;animation-timeline:view();animation-range:entry 0% exit 100%;}
+  @keyframes MinangkalaParallax {from{transform:translateY(12px)}to{transform:translateY(-12px)}}
+ }
+}
+@container invitation-panel (max-width:48rem) {.invitation.minangkala .minangkala-object--branchL,.invitation.minangkala .minangkala-object--branchR {max-width:170px;}}
+@media (width <= 480px) {.invitation.minangkala .theme-atmosphere-item:nth-last-child(-n+4) {display:none;}}
+@media (prefers-reduced-motion:reduce) {.invitation.minangkala .theme-atmosphere *,.invitation.minangkala .theme-atmosphere {animation:none!important;transform:none!important;opacity:1;}}

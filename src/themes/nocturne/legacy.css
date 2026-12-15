@@ -1,0 +1,15 @@
+/* Aturan tampilan nocturne dipindah keluar dari stylesheet global. */
+.nocturne {
+  --paper: #12213a;
+  --surface: #1c2c46;
+  --ink: #f9f0dd;
+  --line: #65718a;
+  --accent: #f2d19a;
+  --button-text: #16243a;
+}
+
+.nocturne .success-text { color: #b8e6bf; }
+
+.nocturne .error-text { color: #ffb9bc; }
+
+.nocturne .invitation-hero { max-width: 68rem; margin: auto; border: 1px solid var(--line); }

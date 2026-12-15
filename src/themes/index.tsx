@@ -14,9 +14,16 @@ export function getTheme(id: string) { return themes.get(id); }
 // Impor dinamis per tema: katalog tidak mengimpor JSX, motion, atau CSS tema lain.
 const rendererLoaders = {
   botanical: () => import('./botanical').then(module => module.Botanical),
+  nocturne: () => import('./nocturne').then(module => module.Nocturne),
+  'velvet-rose': () => import('./velvet-rose').then(module => module.VelvetRose),
+  'puspa-jawa': () => import('./puspa-jawa').then(module => module.PuspaJawa),
   'ivory-studio': () => import('./ivory-studio').then(module => module.IvoryStudio),
+  azura: () => import('./azura').then(module => module.Azura),
   postmark: () => import('./postmark').then(module => module.Postmark),
-} satisfies Partial<Record<(typeof themeCatalog)[number]['id'], () => Promise<(props: InvitationProps) => ReactNode>>>;
+  minangkala: () => import('./minangkala').then(module => module.Minangkala),
+  'singgasana-minang': () => import('./singgasana-minang').then(module => module.SinggasanaMinang),
+  'surat-cinta-klasik': () => import('./surat-cinta-klasik').then(module => module.SuratCintaKlasik),
+} satisfies Record<(typeof themeCatalog)[number]['id'], () => Promise<(props: InvitationProps) => ReactNode>>;
 
 const fallbackCovers: Partial<Record<string, string>> = {
   minangkala: '/storefront/demo-id-2026-minangkala-cover.svg?v=1',
@@ -29,7 +36,6 @@ export async function renderTheme(id: string, props: InvitationProps) {
     throw new Error('Tema tidak ditemukan');
   }
   const load = rendererLoaders[id as keyof typeof rendererLoaders];
-  if (!load) throw new Error('Tema belum tersedia');
   const Renderer = await load();
   const cover = resolveCoverImage(props) ?? fallbackCovers[id] ?? `/storefront/${id}.webp`;
   const invitation = <Renderer {...props} />;

@@ -1,0 +1,37 @@
+@media (prefers-reduced-motion: no-preference) {
+  .invitation.minangkala [data-minangkala-ready="true"] [data-minangkala-reveal]:not([data-minangkala-shown]):not(:focus-within) { opacity:0; }
+  .invitation.minangkala [data-minangkala-ready="true"] [data-minangkala-shown="true"] { animation-duration:1.05s;animation-timing-function:cubic-bezier(.2,.7,.22,1);animation-fill-mode:both; }
+  .invitation.minangkala [data-minangkala-reveal="MinangkalaCover"][data-minangkala-shown="true"] { animation-name:MinangkalaCover; }
+  .invitation.minangkala [data-minangkala-reveal="MinangkalaNames"][data-minangkala-shown="true"] { animation-name:MinangkalaNames; }
+  .invitation.minangkala [data-minangkala-reveal="MinangkalaHeading"][data-minangkala-shown="true"] { animation-name:MinangkalaHeading; }
+  .invitation.minangkala [data-minangkala-reveal="MinangkalaVerse"][data-minangkala-shown="true"] { animation-name:MinangkalaVerse; }
+  .invitation.minangkala [data-minangkala-reveal="MinangkalaPortrait"][data-minangkala-shown="true"] { animation-name:MinangkalaPortrait; }
+  .invitation.minangkala [data-minangkala-reveal="MinangkalaTime"][data-minangkala-shown="true"] { animation-name:MinangkalaTime; }
+  .invitation.minangkala [data-minangkala-reveal="MinangkalaCeremony"][data-minangkala-shown="true"] { animation-name:MinangkalaCeremony; }
+  .invitation.minangkala [data-minangkala-reveal="MinangkalaStory"][data-minangkala-shown="true"] { animation-name:MinangkalaStory; }
+  .invitation.minangkala [data-minangkala-reveal="MinangkalaAlbum"][data-minangkala-shown="true"] { animation-name:MinangkalaAlbum; }
+  .invitation.minangkala [data-minangkala-reveal="MinangkalaReply"][data-minangkala-shown="true"] { animation-name:MinangkalaReply; }
+  .invitation.minangkala [data-minangkala-delay="0"][data-minangkala-shown="true"] { animation-delay:0ms; }
+  .invitation.minangkala [data-minangkala-delay="1"][data-minangkala-shown="true"] { animation-delay:130ms; }
+  .invitation.minangkala [data-minangkala-delay="2"][data-minangkala-shown="true"] { animation-delay:260ms; }
+  .invitation.minangkala [data-minangkala-delay="3"][data-minangkala-shown="true"] { animation-delay:390ms; }
+  .invitation.minangkala [data-minangkala-delay="4"][data-minangkala-shown="true"] { animation-delay:520ms; }
+  .invitation.minangkala [data-minangkala-shown="true"]:focus-within { animation-delay:0s;animation-duration:.01ms;opacity:1; }
+}
+@keyframes MinangkalaCover {from{opacity:0;transform:translateY(30px)}to{opacity:1;transform:none}}
+@keyframes MinangkalaNames {from{opacity:0;transform:translateY(42px)}to{opacity:1;transform:none}}
+@keyframes MinangkalaHeading {from{opacity:0;clip-path:inset(0 0 100% 0);transform:translateY(10px)}to{opacity:1;clip-path:inset(0);transform:none}}
+@keyframes MinangkalaVerse {from{opacity:0;transform:translateY(26px)}to{opacity:1;transform:none}}
+@keyframes MinangkalaPortrait {from{opacity:0}to{opacity:1}}
+@keyframes MinangkalaTime {from{opacity:0;transform:translateY(10px) scale(.95)}to{opacity:1;transform:none}}
+@keyframes MinangkalaCeremony {from{opacity:0;transform:translateY(36px)}to{opacity:1;transform:none}}
+@keyframes MinangkalaStory {from{opacity:0;transform:translateX(-28px)}to{opacity:1;transform:none}}
+@keyframes MinangkalaAlbum {from{opacity:0}to{opacity:1}}
+@keyframes MinangkalaReply {from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+.invitation.minangkala .invitation-open-content:not([hidden]) {animation:none;}
+@media (prefers-reduced-motion:reduce) {
+ .invitation.minangkala [data-minangkala-reveal] {opacity:1!important;animation:none!important;transform:none;clip-path:none;}
+}
+
+/* Focus must never wait for a decorative entrance. */
+.invitation.minangkala [data-minangkala-reveal]:focus-within {opacity:1!important;animation:none!important;}

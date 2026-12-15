@@ -1,0 +1,70 @@
+.invitation.singgasana-minang .royal-atmosphere{position:absolute;inset:0;z-index:0;pointer-events:none;overflow:hidden;contain:paint;color:#d6ab60}
+.invitation.singgasana-minang .invitation-hero>.royal-atmosphere{z-index:2}
+.royal-atmosphere .royal-object{position:absolute;pointer-events:none}
+.royal-atmosphere .royal-object svg,.royal-atmosphere .royal-gate svg{display:block;width:100%;height:auto}
+.royal-atmosphere .royal-object--crown{top:1.2rem;left:15%;width:70%;height:7rem;display:grid;place-items:center}
+.royal-atmosphere .royal-object--crown .royal-depth{width:100%}
+.royal-atmosphere .royal-object--crown svg{max-height:7rem}
+.royal-atmosphere .royal-object--crown[data-ornament=flower],.royal-atmosphere .royal-object--crown[data-ornament=medal]{width:24%;left:38%}
+.royal-atmosphere .royal-object--hem{bottom:0;left:0;width:100%;background:#4e1927;color:#e9c27a;border-block:2px solid #a77b3f}
+.royal-atmosphere .royal-object--hem svg{max-height:2.6rem}
+.royal-atmosphere :is(.royal-object--left,.royal-object--right){top:2rem;width:22%;color:#d6ab60}
+.royal-atmosphere .royal-object--left{left:-4%}
+.royal-atmosphere .royal-object--right{right:-4%;scale:-1 1}
+.royal-atmosphere :is(.royal-object--left,.royal-object--right)[data-ornament=songket]{top:10%;width:24%}
+.royal-atmosphere :is(.royal-object--left,.royal-object--right)[data-ornament=songket] .royal-depth{rotate:90deg}
+.royal-atmosphere :is(.royal-object--corner-left,.royal-object--corner-right){bottom:2.6rem;width:20%}
+.royal-atmosphere .royal-object--corner-left{left:-4%}
+.royal-atmosphere .royal-object--corner-right{right:-4%}
+.royal-atmosphere :is(.royal-object--lantern-left,.royal-object--lantern-right){top:0;width:11%}
+.royal-atmosphere .royal-object--lantern-left{left:12%}
+.royal-atmosphere .royal-object--lantern-right{right:12%}
+.royal-atmosphere .royal-object--landscape{bottom:1.8rem;width:115%;left:-7.5%}
+.royal-atmosphere[data-chapter=salam],.royal-atmosphere[data-chapter=doa]{color:#9a5930}
+.royal-atmosphere[data-chapter=salam] :is(.royal-object--left,.royal-object--right),.royal-atmosphere[data-chapter=doa] :is(.royal-object--left,.royal-object--right){color:#a86833}
+.royal-atmosphere[data-chapter=cover] .royal-object--crown{top:.25rem}
+.royal-atmosphere[data-chapter=cover] :is(.royal-object--left,.royal-object--right){top:0;width:19%}
+.royal-atmosphere .royal-gate{position:absolute;z-index:4;inset-block:0;width:50%;background:#32141c;border:3px double #c9a35e;display:grid;place-items:center;transition:transform 1.15s cubic-bezier(.65,0,.18,1);transform:translateX(-100%);visibility:hidden}
+.royal-atmosphere .royal-gate--left{left:0}
+.royal-atmosphere .royal-gate--right{right:0;transform:translateX(100%)}
+.royal-atmosphere .royal-gate svg{height:100%;width:100%;object-fit:cover}
+@media(prefers-reduced-motion:no-preference){
+.singgasana-minang [data-royal-opening=true] .royal-gate{visibility:visible;animation:RoyalGateLeft 1.1s ease-in-out both}
+.singgasana-minang [data-royal-opening=true] .royal-gate--right{animation-name:RoyalGateRight}
+.royal-atmosphere .royal-drift{animation:RoyalCarvingSway 3.6s ease-in-out infinite alternate;transform-origin:50% 0}
+.royal-atmosphere .royal-drift--roof,.royal-atmosphere .royal-drift--arch{animation:RoyalRoofLift 4.2s ease-in-out infinite alternate}
+.royal-atmosphere .royal-drift--curtain{animation:RoyalFabric 3.2s ease-in-out infinite alternate}
+.royal-atmosphere .royal-drift--songket{animation:RoyalWeave 3s ease-in-out infinite alternate}
+.royal-atmosphere .royal-drift--medal{animation:RoyalMedal 12s linear infinite;transform-origin:center}
+.royal-atmosphere .royal-drift--flower{animation:RoyalFlower 4s ease-in-out infinite alternate;transform-origin:center}
+.royal-atmosphere .royal-drift--suntiang{animation:RoyalCrown 3.5s ease-in-out infinite alternate;transform-origin:50% 100%}
+.royal-atmosphere .royal-drift--scroll{animation:RoyalScroll 4s ease-in-out infinite alternate;transform-origin:center}
+.royal-atmosphere .royal-drift--lantern{animation:RoyalLantern 2.8s ease-in-out infinite alternate}
+.royal-atmosphere .royal-drift--pillar{animation:RoyalPillar 4.5s ease-in-out infinite alternate}
+.royal-atmosphere .royal-drift--hills{animation:RoyalHills 6s ease-in-out infinite alternate}
+.royal-atmosphere .royal-object--right .royal-drift,.royal-atmosphere .royal-object--lantern-right .royal-drift,.royal-atmosphere .royal-object--corner-right .royal-drift{animation-delay:-1.4s}
+.singgasana-minang [data-royal-active=false] .royal-drift{animation-play-state:paused}
+}
+@keyframes RoyalGateLeft{0%{transform:translateX(-100%)}35%{transform:translateX(0)}100%{transform:translateX(-102%)}}
+@keyframes RoyalGateRight{0%{transform:translateX(100%)}35%{transform:translateX(0)}100%{transform:translateX(102%)}}
+@keyframes RoyalCarvingSway{from{transform:rotate(-6deg) translateY(-3px)}to{transform:rotate(7deg) translateY(9px)}}
+@keyframes RoyalRoofLift{from{transform:translateY(-5px)}to{transform:translateY(9px)}}
+@keyframes RoyalFabric{from{transform:skewY(-4deg) scaleX(.94)}to{transform:skewY(5deg) scaleX(1.09)}}
+@keyframes RoyalWeave{from{transform:translateX(-1.5%);opacity:.72}to{transform:translateX(1.5%);opacity:1}}
+@keyframes RoyalMedal{to{transform:rotate(360deg)}}
+@keyframes RoyalFlower{from{transform:rotate(-12deg) scale(.9)}to{transform:rotate(14deg) scale(1.07)}}
+@keyframes RoyalCrown{from{transform:scale(.96) translateY(-3px)}to{transform:scale(1.04) translateY(6px)}}
+@keyframes RoyalScroll{from{transform:scaleX(.94)}to{transform:scaleX(1.04)}}
+@keyframes RoyalLantern{from{transform:rotate(-9deg)}to{transform:rotate(9deg)}}
+@keyframes RoyalPillar{from{transform:translateY(-6px)}to{transform:translateY(10px)}}
+@keyframes RoyalHills{from{transform:translateX(-4%)}to{transform:translateX(4%)}}
+@supports(animation-timeline:view()){ @media(prefers-reduced-motion:no-preference){.royal-atmosphere .royal-object--crown .royal-depth,.royal-atmosphere .royal-object--landscape .royal-depth{animation:RoyalDepth linear both;animation-timeline:view();animation-range:entry 0% exit 100%}@keyframes RoyalDepth{from{transform:translateY(-12px)}to{transform:translateY(12px)}}}}
+@media(prefers-reduced-motion:reduce){.royal-atmosphere .royal-depth,.royal-atmosphere .royal-drift{animation:none!important;transform:none!important}.royal-atmosphere .royal-gate{display:none}}
+
+/* Cover has a protected central portrait zone. Keep ambient motion in the outer edges. */
+.invitation.singgasana-minang .royal-atmosphere[data-chapter=cover] :is(.royal-object--left,.royal-object--right){top:0;width:10%}
+.invitation.singgasana-minang .royal-atmosphere[data-chapter=cover] :is(.royal-object--lantern-left,.royal-object--lantern-right){top:.2rem;width:7%}
+.invitation.singgasana-minang .royal-atmosphere[data-chapter=cover] .royal-object--lantern-left{left:2%}
+.invitation.singgasana-minang .royal-atmosphere[data-chapter=cover] .royal-object--lantern-right{right:2%}
+.invitation.singgasana-minang .royal-atmosphere[data-chapter=cover] .royal-object--hem{max-height:1.6rem}
+.invitation.singgasana-minang .royal-atmosphere[data-chapter=cover] .royal-object--hem svg{max-height:1.4rem}

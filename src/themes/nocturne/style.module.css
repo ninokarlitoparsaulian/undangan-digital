@@ -1,0 +1,41 @@
+
+.theme { --gallery-desktop-columns:2;--experience-width:75rem; --paper:#101a2c; --surface:#19253b; --ink:#f7efd9; --accent:#e4c68d; --line:#665d59; --button-text:#101a2c; color:var(--ink); background:radial-gradient(ellipse at top,#283956 0%,#101a2c 65%); font-family: Georgia,serif; }
+.theme :global(.invitation-hero) { background:linear-gradient(#111a2db8,#111a2ddc),url('/storefront/nocturne.webp') center/cover; border:1px solid #806e51; margin:clamp(.5rem,2cqw,2rem); min-height:90svh; }
+.theme :global(.invitation-hero)::after { content:'';position:absolute;inset:1.5rem;border:1px solid #d9b77680;pointer-events:none; }
+.theme :global(.invitation-hero-copy) { max-width:45rem; padding:4rem 1rem; }
+.theme :global(.experience-nav) { background:#19253bf5;border-color:#b89f6c; }
+.theme :global(.invitation-section) { border-bottom:1px solid #dfc88c36; }
+.theme :global(.experience-welcome),.theme :global(.experience-prayer),.theme :global(.experience-footer) { text-align:center;max-width:57rem; }
+.theme :global(.experience-welcome h2),.theme :global(.experience-ceremony h2) { text-transform:uppercase;letter-spacing:.13em; }
+.theme :global(.experience-couple) img { border-radius:0; border:1px solid #d2b782; }
+.theme :global(.experience-events) article { text-align:center;background:#1c2c46;border:1px solid #b89f6c; }
+.theme :global(.experience-gallery) { gap:.35rem; }
+.theme :global(.experience-gallery) img { border-radius:0;aspect-ratio:16/10; }
+.theme :global(.experience-gallery) figure:first-child { grid-column:span 2; }
+.theme :global(.experience-gallery) figure:first-child img { aspect-ratio:21/9; }
+.theme :global(.invitation-open-content:not([hidden])) { animation:nocturneCurtain 1.3s cubic-bezier(.2,.7,.2,1) both; }
+@keyframes nocturneCurtain { from{opacity:0;clip-path:inset(0 0 100% 0)} to{opacity:1;clip-path:inset(0)} }
+
+/* The single video is a viewing surface, never a small photo-grid tile. */
+.theme :global(.experience-gallery > figure.experience-gallery-video) {
+  grid-column: 1 / -1;
+  justify-self: center;
+  width: min(100%, 64rem);
+  padding: clamp(.4rem, 1cqw, .85rem);
+  transform: none;
+}
+.theme :global(.experience-gallery > figure.experience-gallery-video video) {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: min(78svh, 48rem);
+  aspect-ratio: auto;
+  object-fit: contain;
+  background: #080e19;
+  border-radius: .15rem;
+}
+
+@container invitation-panel (max-width: 48rem) {
+  .theme :global(.invitation-hero)::after { inset: .75rem; }
+  .theme :global(.invitation-hero-copy) { padding: clamp(1.25rem, 5cqw, 3rem) 1rem; }
+}

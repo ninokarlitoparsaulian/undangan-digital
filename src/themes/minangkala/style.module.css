@@ -1,0 +1,36 @@
+.theme:global(.invitation) {
+  --paper:#f1e0bc;--surface:#fff0d3;--ink:#39221e;--accent:#862c40;--line:#bc9257;--button-text:#fff3d6;
+  --experience-width:100%;--gallery-desktop-columns:2;
+  background:linear-gradient(#f1e0bc,#f8edd7 35%,#e1bb7b);color:var(--ink);font-family:Georgia,'Times New Roman',serif;
+}
+.theme :global(.invitation-section) {
+  position:relative;isolation:isolate;width:100%;margin:0;padding:clamp(4rem,15cqw,6rem) clamp(1.2rem,7cqw,3rem);border:0;text-align:center;
+  background:linear-gradient(180deg,#e6c994,#fff1d5 25%,#f8ebcf 76%,#e6c994);
+}
+.theme :global(.experience-welcome),.theme :global(.experience-tale) {background:linear-gradient(180deg,#e6c994,#f8e7c6 30%,#f1ddba 80%,#e6c994);}
+.theme :global(.experience-ceremony),.theme :global(.experience-footer) {background:linear-gradient(180deg,#e6c994,#f4dbb0 24%,#f8e5c7 76%,#e6c994);}
+.theme :global(.invitation-section h2),.theme :global(.invitation-section h3) {font-weight:400;color:var(--accent);letter-spacing:-.02em;line-height:1.14;}
+.theme :global(.invitation-section h2) {font-size:clamp(2rem,9cqw,3.6rem);}
+.theme :global(.invitation-message) {line-height:1.85;}
+.theme :global(.experience-verse) {background:linear-gradient(115deg,#fff2d7d9,#eacb9a85);border-block:1px solid var(--line);border-radius:0;}
+.theme :global(.experience-couple) {gap:3rem;grid-template-columns:minmax(0,1fr);}
+.theme :global(.experience-couple article) {padding:1.2rem .75rem;border:0;background:transparent;text-align:center;}
+.theme :global(.experience-couple img) {display:block;width:min(100%,17rem);aspect-ratio:3/4;object-fit:cover;border:5px double #b58950;border-radius:48% 48% .65rem .65rem;margin:0 auto 1.5rem;filter:none;transform:none;box-shadow:0 .4rem 1.2rem #744c2933;}
+.theme :global(.experience-events) {grid-template-columns:minmax(0,1fr);gap:1.5rem;}
+.theme :global(.experience-events article) {border:4px double var(--line);border-radius:5rem 5rem .5rem .5rem;background:linear-gradient(145deg,#fff4db,#f4ddb5);padding:2.4rem 1rem 1.5rem;text-align:center;}
+.theme :global(.invitation-countdown) {justify-content:center;gap:.4rem;}
+.theme :global(.invitation-countdown > div) {flex:1;min-width:0;padding:.65rem .2rem;border-radius:1.5rem 1.5rem .2rem .2rem;border:1px solid #d3ab6b;background:#6d2333;color:#fff0d2;}
+.theme :global(.invitation-countdown dd) {font-variant-numeric:tabular-nums;}
+.theme :global(.experience-story-card) {text-align:center;}
+.theme :global(.experience-story) {position:relative;gap:1.1rem;}
+.theme :global(.experience-story article) {border-inline-start:1px solid #a66c39;padding:.5rem .7rem .5rem 1.4rem;background:transparent;text-align:left;}
+.theme :global(.experience-story-dot) {display:block;width:.6rem;height:.6rem;border:1px solid #9c713e;transform:rotate(45deg);background:#e3b775;position:absolute;margin-left:-1.72rem;margin-top:.5rem;}
+.theme :global(.experience-gallery) {grid-template-columns:repeat(2,minmax(0,1fr));gap:.65rem;}
+.theme :global(.experience-gallery > figure:not(.experience-gallery-video)) {padding:4px;background:#f8e6c5;border:1px solid #b58a54;box-shadow:0 3px 12px #68441b22;}
+.theme :global(.experience-gallery img) {filter:none;transform:none;animation:none;border-radius:0;}
+.theme :global(.experience-gallery > figure.experience-gallery-video) {grid-column:1 / -1;border:4px double var(--line);background:#39221e;padding:.25rem;}
+.theme :global(.experience-gallery-video video) {width:100%;height:auto;aspect-ratio:auto;object-fit:contain;max-height:70svh;border-radius:0;}
+.theme :global(.experience-guestbook textarea) {resize:none;}
+.theme :global(.experience-guestbook :is(input,textarea,select)) {max-width:100%;border-color:var(--line);background:#fff6e1;color:var(--ink);}
+.theme :global(.experience-nav) {background:#fff1d9f5;border-color:var(--line);}
+.theme :global(.experience-footer strong) {color:var(--accent);font-style:italic;}

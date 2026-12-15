@@ -1,0 +1,39 @@
+.invitation.surat-cinta-klasik :is(.experience-gallery button, .invitation-countdown > div) {
+  border: 1px solid var(--line);
+  border-radius: .2rem;
+  background-color: var(--surface);
+}
+
+.invitation.surat-cinta-klasik .experience-gallery button {
+  padding: .18rem;
+}
+
+.invitation.surat-cinta-klasik :is(button, .experience-map-link, input, select, textarea):focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.invitation.surat-cinta-klasik :is(.experience-events article, .experience-gallery button, .invitation-countdown > div, .invitation-hero-copy > button) {
+  transition: border-color .2s ease, background-color .2s ease, box-shadow .2s ease;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .invitation.surat-cinta-klasik :is(.experience-gallery button, .invitation-countdown > div):hover {
+    border-color: var(--accent);
+    box-shadow: 0 0 0 1px var(--line);
+  }
+
+  .invitation.surat-cinta-klasik .experience-events article:hover {
+    background-color: var(--surface);
+  }
+
+  .invitation.surat-cinta-klasik .invitation-hero-copy > button:hover {
+    background-color: #50202d;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .invitation.surat-cinta-klasik .invitation-open-content {
+    animation: none;
+  }
+}

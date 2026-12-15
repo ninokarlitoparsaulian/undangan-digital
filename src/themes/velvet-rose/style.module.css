@@ -1,0 +1,73 @@
+
+.theme { --experience-width:56rem; --paper:#f9ede7; --surface:#fffaf2; --ink:#512336; --accent:#812941; --line:#d9b1aa; background:linear-gradient(110deg,#f9ede7,#f4e1e0);font-family:Georgia,serif; }
+.theme :global(.invitation-hero) { background:linear-gradient(#360e21b8,#3a1121d4),url('/storefront/velvet-rose.webp') center/cover; }
+/* Keep the deep red velvet panel and its foreground in the same stylesheet.
+   Formerly legacy.css overrode only the panel, leaving the dark text invisible. */
+.theme :global(.invitation-hero-copy) {
+  width: min(33rem, 100%);
+  max-width: 34rem;
+  margin: auto;
+  padding: clamp(1.75rem, 6cqw, 3.5rem);
+  border: 1px solid #e2bc83;
+  border-radius: 12rem 12rem .35rem .35rem;
+  background: linear-gradient(150deg, #49182cf5, #270b1bf7);
+  color: #fff3e2;
+  box-shadow: 0 25px 80px #240c16a3, inset 0 0 0 1px #e2bc832e;
+  transform: rotate(-1deg);
+}
+.theme :global(.invitation-hero-copy > p) {
+  color: #fff0db;
+  text-shadow: 0 2px 12px #190712b0;
+}
+.theme :global(.invitation-hero-copy h1) {
+  color: #fff5e7;
+  text-shadow: 0 2px 14px #190712c4;
+}
+.theme :global(.invitation-hero-copy h1 span) { color: #f5c98c; }
+.theme :global(.invitation-hero-copy .recipient) {
+  color: #fff5e7;
+  font-weight: 600;
+}
+.theme :global(.experience-nav) { background:#fff4e5f5;border-color:#b78074; }
+.theme :global(.experience-nav) a { font-style:italic; }
+.theme :global(.experience-welcome),.theme :global(.experience-tale),.theme :global(.experience-footer) { background:#fff8ef;max-width:45rem;box-shadow:0 8px 25px #682c3214;padding:clamp(2.5rem,8cqw,5rem);transform:rotate(-.4deg); }
+.theme :global(.experience-welcome) { text-align:center; }
+.theme :global(.experience-tale) { margin-top:3rem; }
+.theme :global(.experience-tale) article { border-left:0;border-bottom:1px dashed #b78074; }
+.theme :global(.experience-couple) article:nth-child(2) { transform:rotate(2deg); }
+.theme :global(.experience-couple) article:first-child { transform:rotate(-2deg); }
+.theme :global(.experience-couple) img {border:12px solid white;border-bottom-width:35px;box-shadow:0 8px 18px #34121b48;border-radius:0;}
+.theme :global(.experience-gallery) {gap:1.5rem; }
+.theme :global(.experience-gallery) figure {background:white;padding:.7rem .7rem 1.5rem;box-shadow:0 5px 15px #51233627;transform:rotate(-3deg);}
+.theme :global(.experience-gallery) figure:nth-child(2n) {transform:translateY(1.5rem) rotate(4deg);}
+.theme :global(.experience-gallery) img {border-radius:0;aspect-ratio:1;}
+.theme :global(.invitation-open-content:not([hidden])) {animation:velvetUnfold 1s ease-out both;}
+@keyframes velvetUnfold {from{opacity:0;transform:translateY(22px) rotate(.5deg)}to{opacity:1;transform:none}}
+
+/* The single video is a viewing surface, never a small photo-grid tile. */
+.theme :global(.experience-gallery > figure.experience-gallery-video) {
+  grid-column: 1 / -1;
+  justify-self: center;
+  width: min(100%, 64rem);
+  padding: clamp(.4rem, 1cqw, .85rem);
+  transform: none;
+}
+.theme :global(.experience-gallery > figure.experience-gallery-video video) {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: min(78svh, 48rem);
+  aspect-ratio: auto;
+  object-fit: contain;
+  background: #210b17;
+  border-radius: .4rem;
+}
+
+@container invitation-panel (max-width: 48rem) {
+  .theme:global(.invitation) :global(.experience-gallery) { gap: clamp(.5rem, 2cqw, 1rem); }
+  .theme:global(.invitation) :global(.experience-gallery > figure:not(.experience-gallery-video)) { padding: .35rem; transform: none; }
+}
+@container invitation-panel (max-width: 48rem) {
+  .theme :global(.experience-couple) article:nth-child(n) { transform: none; }
+  .theme :global(.experience-couple) img { border-width: 8px; border-bottom-width: 20px; }
+}

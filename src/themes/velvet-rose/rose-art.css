@@ -1,0 +1,145 @@
+/* A layered red velvet rose bloom, exclusive to velvet-rose.
+   The scene is behind all real content and never receives pointer events. */
+.invitation.velvet-rose .velvet-rose-art {
+  position: absolute;
+  z-index: 1;
+  right: max(1.5%, calc((100cqw - 74rem) / 2));
+  bottom: 1%;
+  width: clamp(10rem, 22cqw, 18rem);
+  aspect-ratio: 6 / 5;
+  pointer-events: none;
+  opacity: .94;
+  filter: drop-shadow(0 12px 16px #3c132a42);
+  animation: velvetRoseArtFloat 8s ease-in-out infinite alternate;
+}
+.invitation.velvet-rose .velvet-rose-art::before {
+  content: '';
+  position: absolute;
+  inset: 14% 2% 8%;
+  border-radius: 50%;
+  background: radial-gradient(ellipse, #ffe7c77a, #d5809252 38%, transparent 75%);
+  transform: scale(1.1);
+  animation: velvetRoseArtHalo 9s ease-in-out infinite alternate;
+}
+.invitation.velvet-rose .velvet-rose-art svg {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+.invitation.velvet-rose .velvet-rose-art__bloom {
+  transform-box: view-box;
+  transform-origin: 50% 88%;
+  animation: velvetRoseArtBloom 7s ease-in-out infinite alternate;
+}
+.invitation.velvet-rose .velvet-rose-art__heart {
+  transform-box: fill-box;
+  transform-origin: 50% 50%;
+  animation: velvetRoseArtHeart 4.6s ease-in-out infinite alternate;
+}
+.invitation.velvet-rose .velvet-rose-art__petal {
+  transform-box: view-box;
+  transform-origin: center;
+  animation: velvetRoseArtPetal 6s ease-in-out infinite;
+}
+.invitation.velvet-rose .velvet-rose-art__petal--two {animation-delay: -2.8s;animation-duration: 8s;}
+.invitation.velvet-rose .velvet-rose-art__petal--three {animation-delay: -4s;animation-duration: 7.5s;}
+.invitation.velvet-rose .velvet-rose-art__sparkle {
+  transform-box: view-box;
+  transform-origin: center;
+  animation: velvetRoseArtSparkle 5.8s ease-in-out infinite;
+}
+.invitation.velvet-rose .velvet-rose-art__shadow {
+  animation: velvetRoseArtShadow 8s ease-in-out infinite alternate;
+}
+@keyframes velvetRoseArtFloat {
+  from {transform: translate3d(0, 7px, 0) rotate(-6deg);}
+  to {transform: translate3d(-5px, -11px, 0) rotate(3deg);}
+}
+@keyframes velvetRoseArtHalo {
+  from {opacity:.35;transform:scale(.8);}
+  to {opacity:.9;transform:scale(1.18);}
+}
+@keyframes velvetRoseArtBloom {
+  0%,100% {transform:rotate(-1.8deg) translateY(1px);}
+  50% {transform:rotate(2deg) translateY(-5px);}
+}
+@keyframes velvetRoseArtHeart {
+  from {transform:rotate(-2deg) scale(.98);}
+  to {transform:rotate(2deg) scale(1.02);}
+}
+@keyframes velvetRoseArtPetal {
+  0%,100% {opacity:0;transform:translate3d(-8px,12px,0) rotate(-18deg);}
+  30% {opacity:.85;}
+  75% {opacity:.65;}
+  90% {opacity:0;transform:translate3d(12px,-23px,0) rotate(22deg);}
+}
+@keyframes velvetRoseArtSparkle {
+  0%,100% {opacity:.18;transform:scale(.85) rotate(-9deg);}
+  48% {opacity:1;transform:scale(1.12) rotate(9deg);}
+}
+@keyframes velvetRoseArtShadow {
+  from {opacity:.45;transform:scaleX(.87);}
+  to {opacity:.85;transform:scaleX(1.08);}
+}
+/* Each populated section has a restrained miniature on an outer edge.
+   Values and layout are identical in demo and LIVE through VelvetAtmosphere. */
+.invitation.velvet-rose .theme-atmosphere--section .velvet-rose-art {
+  top: -1rem;
+  right: -1rem;
+  bottom: auto;
+  width: clamp(6.5rem, 15cqw, 10rem);
+  opacity: .62;
+  filter: drop-shadow(0 5px 8px #3c132a25);
+  animation-duration: 10s;
+}
+.invitation.velvet-rose .theme-atmosphere--section[data-chapter="salam"] .velvet-rose-art,
+.invitation.velvet-rose .theme-atmosphere--section[data-chapter="kisah"] .velvet-rose-art,
+.invitation.velvet-rose .theme-atmosphere--section[data-chapter="galeri"] .velvet-rose-art,
+.invitation.velvet-rose .theme-atmosphere--section[data-chapter="ucapan"] .velvet-rose-art {
+  top: auto;
+  right: auto;
+  bottom: -1.3rem;
+  left: -1.5rem;
+  animation-delay: -3s;
+}
+.invitation.velvet-rose .theme-atmosphere--section[data-chapter="penutup"] .velvet-rose-art {
+  top: auto;
+  bottom: -.5rem;
+  right: -.6rem;
+}
+@container invitation-panel (max-width:48rem) {
+  .invitation.velvet-rose .theme-atmosphere:not(.theme-atmosphere--section) .velvet-rose-art {
+    right: -1rem;
+    bottom: -1.3rem;
+    width: clamp(8.5rem, 32cqw, 11rem);
+    opacity: .75;
+  }
+  .invitation.velvet-rose .theme-atmosphere--section .velvet-rose-art {
+    width: 6.25rem;
+    opacity: .32;
+    right: -2rem;
+  }
+  .invitation.velvet-rose .theme-atmosphere--section[data-chapter="salam"] .velvet-rose-art,
+  .invitation.velvet-rose .theme-atmosphere--section[data-chapter="kisah"] .velvet-rose-art,
+  .invitation.velvet-rose .theme-atmosphere--section[data-chapter="galeri"] .velvet-rose-art,
+  .invitation.velvet-rose .theme-atmosphere--section[data-chapter="ucapan"] .velvet-rose-art {
+    right: auto;
+    left: -2rem;
+  }
+}
+@media (prefers-reduced-motion:reduce) {
+  .invitation.velvet-rose .velvet-rose-art,
+  .invitation.velvet-rose .velvet-rose-art::before,
+  .invitation.velvet-rose .velvet-rose-art svg *,
+  .invitation.velvet-rose .velvet-rose-art__bloom,
+  .invitation.velvet-rose .velvet-rose-art__heart,
+  .invitation.velvet-rose .velvet-rose-art__petal,
+  .invitation.velvet-rose .velvet-rose-art__sparkle {
+    animation: none !important;
+    transform: none !important;
+  }
+  .invitation.velvet-rose .velvet-rose-art__petal {opacity:.35;}
+  .invitation.velvet-rose .velvet-rose-art__sparkle {opacity:.6;}
+}

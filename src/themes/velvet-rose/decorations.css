@@ -1,0 +1,12 @@
+/* Dekorasi khusus velvet-rose, hanya diimpor oleh renderer-nya. */
+.invitation.velvet-rose {
+ background-image:radial-gradient(circle at 15% 8%,#ebc2c65c,transparent 40%),
+ repeating-linear-gradient(55deg,#6c1e3520 0 1px,transparent 1px 23px),
+ linear-gradient(115deg,#f9e8e4,#f1d8d7 55%,#f7e8dd);
+}
+.invitation.velvet-rose .invitation-section { position:relative; }
+.invitation.velvet-rose .invitation-section::before { content:'❦';position:absolute;top:1rem;right:2%;font-size:clamp(2rem,7cqw,5rem);color:#9e52675c;animation:roseTurn 12s ease-in-out infinite alternate;pointer-events:none; }
+.invitation.velvet-rose .experience-welcome,.invitation.velvet-rose .experience-tale,.invitation.velvet-rose .experience-footer {background:repeating-linear-gradient(0deg,#ffffff38 0 2px,transparent 2px 31px),linear-gradient(125deg,#fff9ee,#f9eadf);}
+.invitation.velvet-rose .experience-gallery figure { background:linear-gradient(140deg,#fffefa,#f7e6e2); }
+@keyframes roseTurn {from{transform:rotate(-12deg) scale(.95)}to{transform:rotate(12deg) scale(1.08)}}
+

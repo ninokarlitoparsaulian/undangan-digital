@@ -1,0 +1,227 @@
+/* azura: continuously animated, independent decorative scene.
+   Always behind functional invitation content; no hit testing or accessible text. */
+.invitation.azura .invitation-hero { isolation:isolate; overflow:hidden; }
+.invitation.azura .theme-atmosphere {
+  position:absolute;inset:0;pointer-events:none;overflow:hidden;
+  z-index:0;contain:layout paint;isolation:isolate;
+}
+.invitation.azura .invitation-hero-copy {position:relative;z-index:2;}
+.invitation.azura .theme-atmosphere-item {
+  display:block;position:absolute;left:50%;top:45%;
+  width:calc(2.35rem * var(--air-size, 1));height:calc(2.35rem * var(--air-size, 1));
+  color:#399bc5;pointer-events:none;opacity:.58;
+}
+.invitation.azura .theme-atmosphere-item:nth-child(3n) {color:#b4dce1;}
+.invitation.azura .theme-atmosphere-item svg {display:block;width:100%;height:100%;}
+.invitation.azura .theme-atmosphere-item:nth-child(1) {left:10%;top:25%;--air-size:0.68;--air-speed:7s;--air-delay:0.00s;}
+.invitation.azura .theme-atmosphere-item:nth-child(2) {left:41%;top:66%;--air-size:1.28;--air-speed:14s;--air-delay:-1.41s;}
+.invitation.azura .theme-atmosphere-item:nth-child(3) {left:72%;top:23%;--air-size:1.88;--air-speed:10s;--air-delay:-2.82s;}
+.invitation.azura .theme-atmosphere-item:nth-child(4) {left:11%;top:64%;--air-size:1.16;--air-speed:17s;--air-delay:-4.23s;}
+.invitation.azura .theme-atmosphere-item:nth-child(5) {left:42%;top:21%;--air-size:1.76;--air-speed:13s;--air-delay:-5.64s;}
+.invitation.azura .theme-atmosphere-item:nth-child(6) {left:73%;top:62%;--air-size:1.04;--air-speed:9s;--air-delay:-7.05s;}
+.invitation.azura .theme-atmosphere-item:nth-child(7) {left:12%;top:19%;--air-size:1.64;--air-speed:16s;--air-delay:-8.46s;}
+.invitation.azura .theme-atmosphere-item:nth-child(8) {left:43%;top:60%;--air-size:0.92;--air-speed:12s;--air-delay:-9.87s;}
+.invitation.azura .theme-atmosphere-item:nth-child(9) {left:74%;top:17%;--air-size:1.52;--air-speed:8s;--air-delay:-11.28s;}
+.invitation.azura .theme-atmosphere-item:nth-child(10) {left:13%;top:58%;--air-size:0.80;--air-speed:15s;--air-delay:-12.69s;}
+.invitation.azura .theme-atmosphere-item:nth-child(11) {left:44%;top:15%;--air-size:1.40;--air-speed:11s;--air-delay:-0.10s;}
+.invitation.azura .theme-atmosphere-item:nth-child(12) {left:75%;top:56%;--air-size:0.68;--air-speed:7s;--air-delay:-1.51s;}
+.invitation.azura .theme-atmosphere-item:nth-child(13) {left:14%;top:13%;--air-size:1.28;--air-speed:14s;--air-delay:-2.92s;}
+.invitation.azura .theme-atmosphere-item:nth-child(14) {left:45%;top:54%;--air-size:1.88;--air-speed:10s;--air-delay:-4.33s;}
+.invitation.azura .theme-atmosphere-item:nth-child(15) {left:76%;top:11%;--air-size:1.16;--air-speed:17s;--air-delay:-5.74s;}
+.invitation.azura .theme-atmosphere-item:nth-child(16) {left:15%;top:52%;--air-size:1.76;--air-speed:13s;--air-delay:-7.15s;}
+.invitation.azura .theme-atmosphere-item:nth-child(17) {left:46%;top:9%;--air-size:1.04;--air-speed:9s;--air-delay:-8.56s;}
+.invitation.azura .theme-atmosphere-item:nth-child(18) {left:77%;top:50%;--air-size:1.64;--air-speed:16s;--air-delay:-9.97s;}
+.invitation.azura .theme-atmosphere-item:nth-child(19) {left:16%;top:91%;--air-size:0.92;--air-speed:12s;--air-delay:-11.38s;}
+.invitation.azura .theme-atmosphere-item:nth-child(20) {left:47%;top:48%;--air-size:1.52;--air-speed:8s;--air-delay:-12.79s;}
+.invitation.azura .theme-atmosphere-item:nth-child(21) {left:78%;top:89%;--air-size:0.80;--air-speed:15s;--air-delay:-0.20s;}
+.invitation.azura .theme-atmosphere-item:nth-child(22) {left:17%;top:46%;--air-size:1.40;--air-speed:11s;--air-delay:-1.61s;}
+.invitation.azura .theme-atmosphere-item:nth-child(23) {left:48%;top:87%;--air-size:0.68;--air-speed:7s;--air-delay:-3.02s;}
+.invitation.azura .theme-atmosphere-item:nth-child(24) {left:79%;top:44%;--air-size:1.28;--air-speed:14s;--air-delay:-4.43s;}
+.invitation.azura .theme-atmosphere-item:nth-child(25) {left:18%;top:85%;--air-size:1.88;--air-speed:10s;--air-delay:-5.84s;}
+.invitation.azura .theme-atmosphere-item:nth-child(26) {left:49%;top:42%;--air-size:1.16;--air-speed:17s;--air-delay:-7.25s;}
+.invitation.azura .theme-atmosphere-item:nth-child(27) {left:80%;top:83%;--air-size:1.76;--air-speed:13s;--air-delay:-8.66s;}
+.invitation.azura .theme-atmosphere-item:nth-child(28) {left:19%;top:40%;--air-size:1.04;--air-speed:9s;--air-delay:-10.07s;}
+.invitation.azura .theme-atmosphere-item:nth-child(29) {left:50%;top:81%;--air-size:1.64;--air-speed:16s;--air-delay:-11.48s;}
+.invitation.azura .theme-atmosphere-item:nth-child(30) {left:81%;top:38%;--air-size:0.92;--air-speed:12s;--air-delay:-12.89s;}
+.invitation.azura .theme-atmosphere-item:nth-child(31) {left:20%;top:79%;--air-size:1.52;--air-speed:8s;--air-delay:-0.30s;}
+.invitation.azura .theme-atmosphere-item:nth-child(32) {left:51%;top:36%;--air-size:0.80;--air-speed:15s;--air-delay:-1.71s;}
+.invitation.azura .theme-atmosphere-item:nth-child(33) {left:82%;top:77%;--air-size:1.40;--air-speed:11s;--air-delay:-3.12s;}
+.invitation.azura .theme-atmosphere-item:nth-child(34) {left:21%;top:34%;--air-size:0.68;--air-speed:7s;--air-delay:-4.53s;}
+.invitation.azura .theme-atmosphere-item--bird {
+  animation:azuraJourney var(--air-speed, 12s) ease-in-out var(--air-delay, 0s) infinite alternate;
+}
+.invitation.azura .theme-atmosphere-item--bird svg {
+  animation:azuraFlutter .92s ease-in-out infinite alternate;
+}
+.invitation.azura .theme-atmosphere-item--bubble,
+.invitation.azura .theme-atmosphere-item--wave,
+.invitation.azura .theme-atmosphere-item--star {
+  animation:azuraFloat var(--air-speed, 12s) ease-in-out var(--air-delay, 0s) infinite alternate;
+}
+.invitation.azura .theme-atmosphere-item--bubble svg,
+.invitation.azura .theme-atmosphere-item--wave svg,
+.invitation.azura .theme-atmosphere-item--star svg {
+  animation:azuraTwinkle 4.5s ease-in-out var(--air-delay, 0s) infinite;
+}
+
+.invitation.azura .theme-atmosphere-item--flower {
+  transform-origin:50% 100%;
+  animation:azuraFlowerSway 3.8s ease-in-out var(--air-delay,0s) infinite alternate;
+}
+.invitation.azura .theme-atmosphere-item--leaf,
+.invitation.azura .theme-atmosphere-item--petal {
+  animation:azuraPetalTumble 9s ease-in-out var(--air-delay,0s) infinite;
+}
+.invitation.azura .theme-atmosphere-item--bubble {
+  animation:azuraBubbleRise 10s ease-in-out var(--air-delay,0s) infinite;
+}
+.invitation.azura .theme-atmosphere-item--star,
+.invitation.azura .theme-atmosphere-item--glint {
+  animation:azuraTwinkle 4.5s ease-in-out var(--air-delay,0s) infinite;
+}
+.invitation.azura .theme-atmosphere-item--orbit,
+.invitation.azura .theme-atmosphere-item--diamond {
+  animation:azuraOrbit 14s linear var(--air-delay,0s) infinite;
+}
+@keyframes azuraJourney {
+  0% {opacity:0;transform:translate3d(-28cqw,20px,0) rotate(-12deg) scale(.8);}
+  18% {opacity:.7;}
+  51% {opacity:.47;transform:translate3d(0,-15px,0) rotate(8deg) scale(1.1);}
+  84% {opacity:.72;}
+  100% {opacity:0;transform:translate3d(30cqw,-28px,0) rotate(14deg) scale(.9);}
+}
+@keyframes azuraFlutter {
+  0% {transform:rotate(-15deg) scaleX(.87);}
+  100% {transform:rotate(16deg) scaleX(1.1);}
+}
+@keyframes azuraFloat {
+  0% {transform:translate3d(-14px,16px,0) rotate(-19deg) scale(.8);opacity:.18;}
+  35% {opacity:.7;}
+  67% {transform:translate3d(9px,-19px,0) rotate(16deg) scale(1.06);opacity:.62;}
+  100% {transform:translate3d(16px,-31px,0) rotate(-12deg) scale(.9);opacity:.23;}
+}
+@keyframes azuraTwinkle {
+  0%,100% {opacity:.18;transform:scale(.78);}
+  45% {opacity:.8;transform:scale(1.15);}
+  76% {opacity:.35;transform:scale(.93);}
+}
+@keyframes azuraMeteor {
+  0%,18% {opacity:0;transform:translate3d(-19cqw,18vh,0) scale(.55);}
+  25% {opacity:.8;}
+  48% {opacity:.5;transform:translate3d(18cqw,-21vh,0) scale(1.13);}
+  52%,100% {opacity:0;transform:translate3d(24cqw,-27vh,0) scale(.85);}
+}
+@keyframes azuraFlowerSway {
+  0% {opacity:.4;transform:rotate(-18deg) translateY(3px) scale(.9);}
+  100% {opacity:.78;transform:rotate(18deg) translateY(-8px) scale(1.06);}
+}
+@keyframes azuraPetalTumble {
+  0% {opacity:0;transform:translate3d(-19px,-14px,0) rotate(-44deg) scale(.8);}
+  22% {opacity:.76;}
+  76% {opacity:.57;}
+  100% {opacity:0;transform:translate3d(28px,46px,0) rotate(215deg) scale(1.06);}
+}
+@keyframes azuraBubbleRise {
+  0% {opacity:0;transform:translate3d(-9px,13vh,0) scale(.58);}
+  18%,72% {opacity:.6;}
+  100% {opacity:0;transform:translate3d(18px,-17vh,0) scale(1.3);}
+}
+@keyframes azuraOrbit {
+  0% {opacity:.17;transform:rotate(0deg) scale(.8);}
+  50% {opacity:.66;transform:rotate(180deg) scale(1.1);}
+  100% {opacity:.17;transform:rotate(360deg) scale(.8);}
+}
+/* The atmosphere never captures clicks, scroll, focus or overlay the floating dock. */
+@container invitation-panel (max-width:48rem) {
+  .invitation.azura .theme-atmosphere-item:nth-child(n+19) {display:none;}
+  .invitation.azura .theme-atmosphere-item {
+    width:calc(1.65rem * var(--air-size,1));height:calc(1.65rem * var(--air-size,1));
+  }
+}
+@container invitation-panel (max-width:28rem) {
+  .invitation.azura .theme-atmosphere-item:nth-child(n+14) {display:none;}
+}
+@media (prefers-reduced-motion:reduce) {
+  .invitation.azura .theme-atmosphere-item,
+  .invitation.azura .theme-atmosphere-item svg {
+    animation:none!important;transition:none!important;transform:none!important;
+  }
+  .invitation.azura .theme-atmosphere-item {opacity:.16;}
+}
+
+
+/* Every populated chapter has its own decorative cast, moving continuously.
+   Both layers are painted underneath actual headings, media, forms and controls. */
+.invitation.azura .invitation-open-content .invitation-section {
+  position:relative;
+  isolation:isolate;
+}
+.invitation.azura .invitation-section > .theme-atmosphere--section {
+  position:absolute;
+  inset:0;
+  z-index:0;
+  contain:paint;
+  pointer-events:none;
+  overflow:hidden;
+  border-radius:inherit;
+}
+.invitation.azura .invitation-section > :not(.theme-atmosphere) {
+  position:relative;
+  z-index:1;
+}
+.invitation.azura .theme-atmosphere--section .theme-atmosphere-item {
+  width:calc(1.72rem * var(--air-size, 1));
+  height:calc(1.72rem * var(--air-size, 1));
+  opacity:.48;
+}
+.invitation.azura .theme-atmosphere--section::before,
+.invitation.azura .theme-atmosphere--section::after {
+  content:'';
+  position:absolute;
+  inset:auto;
+  pointer-events:none;
+  z-index:0;
+  width:clamp(7rem,28cqw,18rem);
+  aspect-ratio:1;
+  border-radius:50%;
+  opacity:.16;
+  background:radial-gradient(circle,#89d1e380,#bfecdf44 35%,transparent 72%);
+  animation:SeaBreezeChapterGlow 14s ease-in-out infinite alternate;
+}
+.invitation.azura .theme-atmosphere--section::before {top:-3rem;left:-5rem;}
+.invitation.azura .theme-atmosphere--section::after {
+  right:-4rem;
+  bottom:-3rem;
+  background:radial-gradient(circle,#bfecdf66,#89d1e335 36%,transparent 72%);
+  animation-delay:-7s;
+  animation-duration:10s;
+}
+@keyframes SeaBreezeChapterGlow {
+  0% {transform:translate3d(-14px,16px,0) scale(.7);opacity:.08;}
+  45% {transform:translate3d(8px,-12px,0) scale(1.16);opacity:.32;}
+  100% {transform:translate3d(22px,-28px,0) scale(.88);opacity:.12;}
+}
+.invitation.azura .theme-atmosphere--section[data-chapter="galeri"] .theme-atmosphere-item,
+.invitation.azura .theme-atmosphere--section[data-chapter="kisah"] .theme-atmosphere-item {
+  animation-duration:calc(var(--air-speed,12s) * 1.12);
+}
+.invitation.azura .theme-atmosphere--section[data-chapter="acara"] .theme-atmosphere-item,
+.invitation.azura .theme-atmosphere--section[data-chapter="ucapan"] .theme-atmosphere-item {
+  animation-duration:calc(var(--air-speed,12s) * .92);
+}
+@container invitation-panel (max-width:48rem) {
+  .invitation.azura .theme-atmosphere--section .theme-atmosphere-item:nth-child(n+10) {display:none;}
+  .invitation.azura .theme-atmosphere--section .theme-atmosphere-item {
+    width:calc(1.26rem * var(--air-size,1));
+    height:calc(1.26rem * var(--air-size,1));
+  }
+  .invitation.azura .theme-atmosphere--section::before,
+  .invitation.azura .theme-atmosphere--section::after {width:7rem;opacity:.08;}
+}
+@container invitation-panel (max-width:28rem) {
+  .invitation.azura .theme-atmosphere--section .theme-atmosphere-item:nth-child(n+7) {display:none;}
+}
+@media (prefers-reduced-motion:reduce) {
+  .invitation.azura .theme-atmosphere--section::before,
+  .invitation.azura .theme-atmosphere--section::after {animation:none!important;opacity:.05;transform:none!important;}
+}

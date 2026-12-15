@@ -1,0 +1,40 @@
+
+.theme {--experience-width:66rem;--paper:#eaf5ff;--surface:#fffefa;--ink:#205172;--accent:#246c91;--line:#a6cadb;background:linear-gradient(#e5f5ff,#f9f8ef);font-family:Trebuchet MS,Arial,sans-serif;}
+.theme :global(.invitation-hero) {background:linear-gradient(#d7f2ff62,#ddf3ff9c),url('/storefront/azura.webp') center/cover;}
+.theme :global(.invitation-hero-copy) {max-width:37rem;padding:clamp(2rem,6cqw,5rem);border-radius:48% 48% 3px 3px / 24% 24% 3px 3px;background:#fffdf0e8;border:2px solid #6aa0b9;box-shadow:0 12px 40px #13567d33;}
+.theme :global(.experience-nav) {background:#fffdf0f5;border-color:#7dafc7;}
+.theme :global(.experience-welcome),.theme :global(.experience-footer) {text-align:center;max-width:50rem;}
+.theme :global(.experience-couple) img {border-radius:10rem 10rem 1rem 1rem;border:7px solid white;}
+.theme :global(.experience-ceremony) {background:#fefcf3;border:2px dashed #7dafc7;max-width:60rem;border-radius:1rem;transform:rotate(-.5deg);text-align:center;}
+.theme :global(.experience-events) article {border:0;border-radius:1rem;background:#e4f3fb;text-align:left;box-shadow:0 8px 15px #20517214;}
+.theme :global(.experience-gallery) {gap:1.5rem;}
+.theme :global(.experience-gallery) figure {padding:.7rem;background:white;box-shadow:0 6px 18px #135a7e24;transform:rotate(2deg);}
+.theme :global(.experience-gallery) figure:nth-child(2n) {transform:rotate(-3deg) translateY(1rem);}
+.theme :global(.experience-gallery) img {border-radius:.15rem;aspect-ratio:4/3;}
+.theme :global(.experience-story) article {border:0;background:#fffdf1;border-radius:1rem;padding:1.5rem;}
+.theme :global(.invitation-open-content:not([hidden])) {animation:azuraSail 1.1s ease-out both;}
+@keyframes azuraSail {from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}
+
+/* The single video is a viewing surface, never a small photo-grid tile. */
+.theme :global(.experience-gallery > figure.experience-gallery-video) {
+  grid-column: 1 / -1;
+  justify-self: center;
+  width: min(100%, 64rem);
+  padding: clamp(.4rem, 1cqw, .85rem);
+  transform: none;
+}
+.theme :global(.experience-gallery > figure.experience-gallery-video video) {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: min(78svh, 48rem);
+  aspect-ratio: auto;
+  object-fit: contain;
+  background: #132b3b;
+  border-radius: .65rem;
+}
+
+@container invitation-panel (max-width: 48rem) {
+  .theme:global(.invitation) :global(.experience-gallery) { gap: clamp(.5rem, 2cqw, 1rem); }
+  .theme:global(.invitation) :global(.experience-gallery > figure:not(.experience-gallery-video)) { padding: .35rem; transform: none; }
+}

@@ -1,0 +1,10 @@
+/* Aturan tampilan velvet-rose dipindah keluar dari stylesheet global. */
+.invitation.velvet-rose {
+  --paper: #fff1ed;
+  --surface: #fffaf7;
+  --ink: #421925;
+  --accent: #74243b;
+  --line: #e5bfc2;
+}
+
+/* Cover styles live in style.module.css so background and text never diverge. */
