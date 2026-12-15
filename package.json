@@ -25,6 +25,7 @@
     "next": "^15.1.6",
     "react": "^19.0.0",
     "react-dom": "^19.0.0",
+    "sanitize-html": "^2.18.2",
     "tailwind-merge": "^2.6.0",
     "zod": "^4.6.7"
   },
@@ -33,6 +34,7 @@
     "@types/node": "^22.10.5",
     "@types/react": "^19.0.6",
     "@types/react-dom": "^19.0.3",
+    "@types/sanitize-html": "^2.16.2",
     "eslint": "^9.18.0",
     "eslint-config-next": "^15.1.6",
     "prisma": "^6.2.1",

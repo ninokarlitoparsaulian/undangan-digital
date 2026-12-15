@@ -13,6 +13,20 @@ export class ApiError extends Error {
 
 const noStore = { "cache-control": "no-store" };
 
+// First hop from the proxy (Vercel sets x-forwarded-for).
+export function clientIp(request: Request) {
+  return request.headers.get("x-forwarded-for")?.split(",")[0]?.trim() || "unknown";
+}
+
+export function pagination(url: string) {
+  const params = new URL(url).searchParams;
+  const offset = Number(params.get("offset") ?? 0);
+  const limit = Number(params.get("limit") ?? 20);
+  if (!Number.isInteger(offset) || offset < 0 || offset > 1_000_000) throw new ApiError(400, "INVALID_INPUT", "Invalid request input");
+  if (!Number.isInteger(limit) || limit < 1 || limit > 50) throw new ApiError(400, "INVALID_INPUT", "Invalid request input");
+  return { skip: offset, take: limit };
+}
+
 export function ok<T>(data: T, status = 200) {
   return NextResponse.json({ success: true, data }, { status, headers: noStore });
 }
