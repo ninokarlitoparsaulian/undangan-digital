@@ -1,0 +1,22 @@
+/* Plain, accessible styles for the wedding dashboards. Theme styles live with each theme. */
+:root { --wed-ink: #1f1a17; --wed-muted: #6b625b; --wed-line: #e6dfd8; --wed-accent: #7c293c; --wed-bg: #faf7f4; }
+.wed-shell { min-height: 100vh; background: var(--wed-bg); color: var(--wed-ink); font-family: system-ui, sans-serif; }
+.wed-header { display: flex; justify-content: space-between; align-items: center; padding: 1rem 1.5rem; border-bottom: 1px solid var(--wed-line); background: #fff; }
+.wed-header nav { display: flex; gap: 1rem; }
+.wed-brand { font-weight: 700; color: var(--wed-ink); text-decoration: none; }
+.wed-main { max-width: 960px; margin: 0 auto; padding: 2rem 1.25rem; }
+.wed-card { background: #fff; border: 1px solid var(--wed-line); border-radius: 12px; padding: 1.5rem; margin-bottom: 1.5rem; }
+.wed-form { display: grid; gap: 0.75rem; max-width: 420px; }
+.wed-form label { display: grid; gap: 0.25rem; font-size: 0.9rem; color: var(--wed-muted); }
+.wed-form input, .wed-form select, .wed-form textarea { padding: 0.55rem 0.7rem; border: 1px solid var(--wed-line); border-radius: 8px; font: inherit; color: var(--wed-ink); }
+.wed-form textarea { min-height: 6rem; }
+.wed-form button, .wed-button { justify-self: start; padding: 0.6rem 1.1rem; border: 0; border-radius: 8px; background: var(--wed-accent); color: #fff; font: inherit; cursor: pointer; text-decoration: none; display: inline-block; }
+.wed-form button:disabled { opacity: 0.6; cursor: progress; }
+.wed-table { width: 100%; border-collapse: collapse; }
+.wed-table th, .wed-table td { text-align: left; padding: 0.6rem; border-bottom: 1px solid var(--wed-line); vertical-align: top; }
+.wed-error { color: #9b1c1c; margin: 0; }
+.wed-badge { display: inline-block; padding: 0.15rem 0.5rem; border-radius: 999px; font-size: 0.8rem; background: #efe7e1; }
+.wed-hp { position: absolute; left: -10000px; width: 1px; height: 1px; opacity: 0; }
+.wed-grid { display: grid; gap: 1rem; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); }
+.wed-guestbook { margin-top: 1.5rem; display: grid; gap: 1.5rem; }
+.wed-expired { padding: 4rem 1rem; text-align: center; }
