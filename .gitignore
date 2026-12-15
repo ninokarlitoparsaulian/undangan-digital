@@ -10,3 +10,7 @@ dist
 .DS_Store
 *.log
 *.tsbuildinfo
+
+# Playwright output
+test-results/
+playwright-report/
