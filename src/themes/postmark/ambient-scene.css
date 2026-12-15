@@ -1,0 +1,56 @@
+.invitation.postmark .theme-atmosphere {position:absolute;inset:0;z-index:0;overflow:hidden;contain:paint;pointer-events:none;}
+.invitation.postmark .invitation-section > :not(.theme-atmosphere) {position:relative;z-index:1;}
+.invitation.postmark .theme-atmosphere-item {position:absolute;width:2.5rem;height:2.5rem;color:#7c293c;opacity:.36;animation:PostmarkFloat 6s ease-in-out infinite alternate;}
+.invitation.postmark .theme-atmosphere-item svg {width:100%;height:100%;}
+.invitation.postmark .theme-atmosphere-item--stamp {color:#65715b;animation-name:PostmarkStamp;}
+.invitation.postmark .theme-atmosphere-item--ink {animation-name:PostmarkInk;}
+.invitation.postmark .theme-atmosphere-item--ribbon {animation-name:PostmarkRibbon;}
+.invitation.postmark .theme-atmosphere--section[data-chapter="acara"] .theme-atmosphere-item {animation-duration:5s;}
+.invitation.postmark .theme-atmosphere--section[data-chapter="galeri"] .theme-atmosphere-item {animation-duration:7s;}
+.invitation.postmark .theme-atmosphere--section::before,.invitation.postmark .theme-atmosphere--section::after {content:'';position:absolute;inset:0;opacity:.08;background:repeating-linear-gradient(120deg,transparent 0 14px,#b79c7c 15px,transparent 16px);animation:PostmarkGrain 18s ease-in-out infinite alternate;}
+.invitation.postmark .theme-atmosphere--section::after {background:radial-gradient(ellipse at 10% 90%,#7c293c,transparent 35%);animation-name:PostmarkWash;}
+.invitation.postmark .theme-atmosphere-item--ribbon svg {animation:PostmarkTwirl 7s ease-in-out infinite alternate;}
+.invitation.postmark .theme-atmosphere-item:nth-child(1) {left:37%;top:23%;animation-delay:-0.61s;}
+.invitation.postmark .theme-atmosphere-item:nth-child(2) {left:74%;top:46%;animation-delay:-1.22s;}
+.invitation.postmark .theme-atmosphere-item:nth-child(3) {left:19%;top:69%;animation-delay:-1.83s;}
+.invitation.postmark .theme-atmosphere-item:nth-child(4) {left:56%;top:92%;animation-delay:-2.44s;}
+.invitation.postmark .theme-atmosphere-item:nth-child(5) {left:1%;top:21%;animation-delay:-3.05s;}
+.invitation.postmark .theme-atmosphere-item:nth-child(6) {left:38%;top:44%;animation-delay:-3.66s;}
+.invitation.postmark .theme-atmosphere-item:nth-child(7) {left:75%;top:67%;animation-delay:-4.27s;}
+.invitation.postmark .theme-atmosphere-item:nth-child(8) {left:20%;top:90%;animation-delay:-4.88s;}
+.invitation.postmark .theme-atmosphere-item:nth-child(9) {left:57%;top:19%;animation-delay:-5.49s;}
+.invitation.postmark .theme-atmosphere-item:nth-child(10) {left:2%;top:42%;animation-delay:-6.1s;}
+.invitation.postmark .theme-atmosphere-item:nth-child(11) {left:39%;top:65%;animation-delay:-6.71s;}
+.invitation.postmark .theme-atmosphere-item:nth-child(12) {left:76%;top:88%;animation-delay:-7.32s;}
+.invitation.postmark .theme-atmosphere-item:nth-child(13) {left:21%;top:17%;animation-delay:-7.93s;}
+.invitation.postmark .theme-atmosphere-item:nth-child(14) {left:58%;top:40%;animation-delay:-8.54s;}
+.invitation.postmark .theme-atmosphere-item:nth-child(15) {left:3%;top:63%;animation-delay:-9.15s;}
+.invitation.postmark .theme-atmosphere-item:nth-child(16) {left:40%;top:86%;animation-delay:-9.76s;}
+.invitation.postmark .theme-atmosphere-item:nth-child(17) {left:77%;top:15%;animation-delay:-10.37s;}
+.invitation.postmark .theme-atmosphere-item:nth-child(18) {left:22%;top:38%;animation-delay:-10.98s;}
+.invitation.postmark .theme-atmosphere-item:nth-child(19) {left:59%;top:61%;animation-delay:-11.59s;}
+.invitation.postmark .theme-atmosphere-item:nth-child(20) {left:4%;top:84%;animation-delay:-12.2s;}
+.invitation.postmark .theme-atmosphere-item:nth-child(21) {left:41%;top:13%;animation-delay:-12.81s;}
+.invitation.postmark .theme-atmosphere-item:nth-child(22) {left:78%;top:36%;animation-delay:-13.42s;}
+.invitation.postmark .theme-atmosphere-item:nth-child(23) {left:23%;top:59%;animation-delay:-14.03s;}
+.invitation.postmark .theme-atmosphere-item:nth-child(24) {left:60%;top:82%;animation-delay:-14.64s;}
+.invitation.postmark .theme-atmosphere-item:nth-child(25) {left:5%;top:11%;animation-delay:-15.25s;}
+.invitation.postmark .theme-atmosphere-item:nth-child(26) {left:42%;top:34%;animation-delay:-15.86s;}
+.invitation.postmark .theme-atmosphere-item:nth-child(27) {left:79%;top:57%;animation-delay:-16.47s;}
+.invitation.postmark .theme-atmosphere-item:nth-child(28) {left:24%;top:80%;animation-delay:-17.08s;}
+.invitation.postmark .theme-atmosphere-item:nth-child(29) {left:61%;top:9%;animation-delay:-17.69s;}
+.invitation.postmark .theme-atmosphere-item:nth-child(30) {left:6%;top:32%;animation-delay:-18.3s;}
+.invitation.postmark .theme-atmosphere-item:nth-child(31) {left:43%;top:55%;animation-delay:-18.91s;}
+.invitation.postmark .theme-atmosphere-item:nth-child(32) {left:80%;top:78%;animation-delay:-19.52s;}
+@keyframes PostmarkFloat {from{transform:translateY(0) rotate(-9deg)}to{transform:translate(13px,-38px) rotate(14deg)}}
+@keyframes PostmarkStamp {from{transform:translateX(0) rotate(-10deg)}to{transform:translate(22px,-25px) rotate(16deg)}}
+@keyframes PostmarkInk {from{transform:scale(.78)}to{transform:scale(1.18)}}
+@keyframes PostmarkRibbon {from{transform:translateY(0)}to{transform:translateY(30px) rotate(12deg)}}
+@keyframes PostmarkGrain {from{transform:translateX(-3px)}to{transform:translateX(3px)}}
+@keyframes PostmarkWash {from{transform:scale(.98)}to{transform:scale(1.02)}}
+@keyframes PostmarkTwirl {from{transform:rotate(-7deg)}to{transform:rotate(7deg)}}
+@container invitation-panel (max-width:48rem) {.invitation.postmark .theme-atmosphere-item:nth-child(n+9){display:none;}}
+@media (prefers-reduced-motion:reduce) {.invitation.postmark .theme-atmosphere *,.invitation.postmark .theme-atmosphere::before,.invitation.postmark .theme-atmosphere::after{animation:none!important;}}
+
+.invitation.postmark .invitation-hero > .theme-atmosphere {opacity:.15;}
+@container invitation-panel (max-width:48rem) {.invitation.postmark .theme-atmosphere-item {width:1.85rem;height:1.85rem;}}

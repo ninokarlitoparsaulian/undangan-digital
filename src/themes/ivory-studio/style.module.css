@@ -1,0 +1,67 @@
+
+.theme {--gallery-desktop-columns:6;--experience-width:83rem;--paper:#faf7ef;--surface:#fffdfa;--ink:#302923;--accent:#554539;--line:#d2cabd;font-family:Arial,Helvetica,sans-serif;background:var(--paper);}
+.theme :global(h1),.theme :global(h2),.theme :global(h3) {font-family:Arial,Helvetica,sans-serif;letter-spacing:-.055em;font-weight:500;}
+.theme :global(.invitation-hero) {background:#f5f2eb;grid-template-columns:1fr 1fr;padding:0;border:0;min-height:88svh;}
+.theme :global(.invitation-hero)::after {content:'';height:100%;width:100%;background:url('/storefront/ivory-studio.webp') center/cover;}
+.theme :global(.invitation-hero-copy) {padding:clamp(2rem,7cqw,6rem);text-align:left;width:100%;}
+.theme :global(.invitation-hero h1) {font-size:clamp(3.5rem,7cqw,7rem);line-height:.95;}
+.theme :global(.experience-nav) {background:#fffdfaee;border-color:#302923;text-transform:uppercase;}
+.theme :global(.invitation-section) {border-bottom:1px solid var(--line);display:grid;grid-template-columns:minmax(7rem,1fr) minmax(0,2fr);column-gap:clamp(1rem,5cqw,5rem);}
+.theme :global(.invitation-section > .eyebrow) {grid-column:1;}
+.theme :global(.invitation-section > h2) {grid-column:2;text-align:left;}
+.theme :global(.invitation-section > :not(.eyebrow):not(h2)) {grid-column:2;}
+.theme :global(.experience-welcome),.theme :global(.experience-footer) {display:block;}
+.theme :global(.experience-couple) img {border-radius:0;filter:grayscale(.3);}
+.theme :global(.experience-gallery) {gap:.5rem;}
+.theme :global(.experience-gallery) figure {grid-column:span 2;}
+.theme :global(.experience-gallery) figure:nth-child(4n+1) {grid-column:span 4;}
+.theme :global(.experience-gallery) img {border-radius:0;}
+.theme :global(.experience-events) article {background:transparent;border:0;border-top:2px solid #302923;padding:1rem 0;}
+.theme :global(.experience-story) article {border:0;border-bottom:1px solid var(--line);padding:1rem 0;}
+.theme :global(.invitation-open-content:not([hidden])) {animation:ivoryEnter .8s ease both;}
+@keyframes ivoryEnter {from{opacity:0;transform:translateX(20px)}to{opacity:1;transform:none}}
+@container invitation-panel (max-width:48rem){.theme :global(.invitation-hero){grid-template-columns:1fr;}.theme :global(.invitation-hero)::after{height:12rem;}.theme :global(.invitation-section){display:block;}}
+
+
+/* Closing salutation is one centered composition, unlike the editorial columns above. */
+.theme :global(.experience-footer) {
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  gap:.75rem;
+  text-align:center;
+}
+.theme :global(.experience-footer > h2),
+.theme :global(.experience-footer > strong) {
+  display:block;
+  width:100%;
+  margin-inline:auto;
+  text-align:center;
+  grid-column:1 / -1;
+}
+
+/* The single video is a viewing surface, never a small photo-grid tile. */
+.theme :global(.experience-gallery > figure.experience-gallery-video) {
+  grid-column: 1 / -1;
+  justify-self: center;
+  width: min(100%, 64rem);
+  padding: clamp(.4rem, 1cqw, .85rem);
+  transform: none;
+}
+.theme :global(.experience-gallery > figure.experience-gallery-video video) {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: min(78svh, 48rem);
+  aspect-ratio: auto;
+  object-fit: contain;
+  background: #181818;
+  border-radius: 0;
+}
+
+@container invitation-panel (max-width: 48rem) {
+  .theme:global(.invitation) :global(.experience-gallery > figure:not(.experience-gallery-video)) { grid-column: span 1; }
+  .theme :global(.invitation-hero h1) { font-size: clamp(2.25rem, 8cqw, 3.5rem); }
+}
+.theme:global(.invitation) :global(#acara > h2) { text-align: center; }

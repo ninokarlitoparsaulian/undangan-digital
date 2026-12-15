@@ -1,0 +1,107 @@
+.invitation { background: var(--paper); color: var(--ink); min-height: 100vh; padding-bottom: 2rem; }
+
+.invitation-hero { text-align: center; padding: clamp(3rem, 12cqw, 8rem) 1rem; border-bottom: 1px solid var(--line); }
+
+.invitation-hero h1 { margin-bottom: 1.6rem; overflow-wrap: anywhere; }
+
+.invitation-hero h1 span { color: var(--accent); font-style: italic; }
+
+.invitation-hero .recipient { font-family: Georgia, serif; font-size: 1.5rem; margin-bottom: 1.6rem; overflow-wrap: anywhere; }
+
+.invitation-family { max-width: 38rem; margin-inline: auto; font-size: .95rem; }
+
+.invitation-section { width: min(58rem, calc(100% - 2rem)); margin: 2.5rem auto 0; }
+
+/* The event section shares centered alignment in published and demo invitations. */
+.invitation #acara { text-align: center; }
+
+.invitation #acara .invitation-countdown { justify-content: center; }
+
+.invitation-section img, .invitation-section video { width: 100%; border-radius: .4rem; }
+
+
+.invitation-intro { text-align: center; }
+.invitation-message { white-space: pre-wrap; overflow-wrap: anywhere; }
+.invitation-portraits { margin-block-start: 2rem; }
+.invitation-portraits article { overflow-wrap: anywhere; }
+.invitation-portraits img {
+  width: min(100%, 10rem);
+  aspect-ratio: 1;
+  object-fit: cover;
+  border-radius: 50%;
+  margin-block-end: 1rem;
+}
+.invitation-timeline { border-inline-start: 2px solid var(--accent); padding-inline-start: 1.2rem; }
+.invitation-countdown {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .75rem;
+  margin-block: 1rem;
+}
+.invitation-countdown > div {
+  min-width: 3.5rem;
+  text-align: center;
+  padding: .6rem;
+  border: 1px solid var(--line);
+  border-radius: .5rem;
+}
+.invitation-countdown dd { margin: 0; font-size: 1.35rem; font-weight: 700; }
+.invitation-open-content:focus { outline: none; }
+
+/* Optional scripture/quotation: the same semantic markup in demo and live. */
+.invitation .experience-verse {
+  position: relative;
+  width: min(100%, 46rem);
+  margin: clamp(1.25rem, 4cqw, 2rem) auto;
+  padding: clamp(1.5rem, 5cqw, 3rem) clamp(1rem, 4cqw, 2.5rem);
+  text-align: center;
+  border: 1px solid color-mix(in srgb, currentColor 22%, transparent);
+  border-radius: 1.2rem;
+  background: color-mix(in srgb, currentColor 5%, transparent);
+  box-shadow: 0 1.2rem 3rem #0000000d;
+}
+.invitation .experience-verse::before {
+  content: '✧';
+  display: block;
+  margin-bottom: .5rem;
+  font-size: 1.5rem;
+  opacity: .6;
+}
+.invitation .experience-verse-original {
+  font-family: 'Noto Naskh Arabic', 'Amiri', 'Times New Roman', serif;
+  font-size: clamp(1.35rem, 3.5cqw, 2rem);
+  font-weight: 400;
+  line-height: 2.15;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  text-align: center;
+  unicode-bidi: plaintext;
+}
+.invitation .experience-verse-translation {
+  max-width: 38rem;
+  margin: 1.25rem auto 0;
+  font-size: clamp(.95rem, 2.3cqw, 1.1rem);
+  line-height: 1.85;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  text-wrap: pretty;
+}
+.invitation .experience-verse-source {
+  display: block;
+  margin-top: 1.25rem;
+  font-style: normal;
+  font-size: .85rem;
+  letter-spacing: .065em;
+  opacity: .85;
+}
+.invitation .experience-verse + .invitation-message { margin-top: 1.5rem; }
+.invitation.botanical .experience-verse { border-radius: 45% 45% 1.4rem 1.4rem / 10% 10% 1.4rem 1.4rem; }
+.invitation.nocturne .experience-verse { border-radius: .35rem; box-shadow: 0 1.5rem 3rem #0000001c; }
+.invitation.velvet-rose .experience-verse { border-radius: 2rem .65rem 2rem .65rem; }
+.invitation.puspa-jawa .experience-verse { border-radius: .4rem; border-style: double; border-width: 3px; }
+.invitation.ivory-studio .experience-verse { border-radius: .35rem; }
+.invitation.azura .experience-verse { border-radius: 2rem; }
+@container invitation-panel (max-width: 44rem) {
+  .invitation .experience-verse { margin-inline: auto; }
+  .invitation .experience-verse-original { line-height: 2.05; }
+}

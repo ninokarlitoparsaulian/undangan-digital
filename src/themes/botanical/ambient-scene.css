@@ -1,0 +1,74 @@
+/* Air particles are petals, butterflies and light only. Rooted plants sway in place. */
+.invitation.botanical .theme-atmosphere {position:absolute;inset:0;z-index:0;pointer-events:none;overflow:hidden;border-radius:inherit;}
+.invitation.botanical .invitation-hero > .theme-atmosphere {z-index:2;}
+.invitation.botanical .garden-object {position:absolute;pointer-events:none;}
+.invitation.botanical .garden-object-entry {width:100%;transform-origin:100% 100%;}
+.invitation.botanical .garden-object svg {display:block;width:100%;height:auto;}
+.invitation.botanical .garden-corner {width:clamp(3rem,17cqw,6.2rem);aspect-ratio:156 / 196;}
+.invitation.botanical .garden-object--top-left {top:0;left:0;transform:scale(-1,-1);}
+.invitation.botanical .garden-object--top-right {top:0;right:0;transform:scaleY(-1);}
+.invitation.botanical .garden-object--bottom-left {bottom:0;left:0;transform:scaleX(-1);}
+.invitation.botanical .garden-object--bottom-right {bottom:0;right:0;}
+.invitation.botanical .garden-object--crown {top:.25rem;left:50%;translate:-50% 0;width:clamp(7rem,44cqw,13rem);}
+.invitation.botanical .garden-object--crown svg {max-height:clamp(3.5rem,15cqw,5.3rem);}
+.invitation.botanical .garden-object--hem {bottom:.4rem;left:50%;translate:-50% 0;width:clamp(4rem,27cqw,8rem);}
+.invitation.botanical :is(.garden-object--crown,.garden-object--hem) .garden-object-entry {transform-origin:center;}
+.invitation.botanical .invitation-hero .garden-corner {width:clamp(2.7rem,13cqw,5rem);}
+.invitation.botanical .experience-footer .garden-corner {width:clamp(4rem,22cqw,8rem);}
+.invitation.botanical .theme-atmosphere[data-chapter="mempelai"] .garden-object--crown {width:clamp(7rem,46cqw,13rem);}
+.invitation.botanical .theme-atmosphere[data-chapter="penutup"] .garden-object--hem {width:clamp(6rem,35cqw,10rem);}
+@media (prefers-reduced-motion:no-preference) {
+  .invitation.botanical [data-garden-art-pending] {opacity:0;}
+  .invitation.botanical [data-garden-art-enter] .garden-object-entry {animation:BotanicalRootedEntrance .95s var(--garden-ease) backwards;}
+  .invitation.botanical :is(.garden-object--crown,.garden-object--hem)[data-garden-art-enter] .garden-object-entry {animation-name:BotanicalGarlandEntrance;}
+  .invitation.botanical [data-garden-art-order="1"] .garden-object-entry {animation-delay:90ms;}
+  .invitation.botanical [data-garden-art-order="2"] .garden-object-entry {animation-delay:180ms;}
+  .invitation.botanical [data-garden-art-order="3"] .garden-object-entry {animation-delay:270ms;}
+  .invitation.botanical [data-garden-art-order="4"] .garden-object-entry {animation-delay:90ms;}
+  .invitation.botanical [data-garden-art-order="5"] .garden-object-entry {animation-delay:180ms;}
+  .invitation.botanical [data-garden-opening="true"] .garden-corner .garden-object-entry {animation:BotanicalOpeningBloom .85s var(--garden-ease) both;}
+}
+@keyframes BotanicalRootedEntrance {from{opacity:0;scale:.45}to{opacity:1;scale:1}}
+@keyframes BotanicalGarlandEntrance {from{opacity:0;scale:.65 1}to{opacity:1;scale:1}}
+@keyframes BotanicalOpeningBloom {0%,100%{scale:1}40%{scale:.75;opacity:.65}}
+.invitation.botanical .garden-leaf {transform-box:fill-box;transform-origin:50% 100%;animation:BotanicalLeafSway 3.8s ease-in-out infinite alternate;}
+.invitation.botanical .garden-blossom {transform-box:fill-box;transform-origin:center;animation:BotanicalBlossom 4.6s ease-in-out infinite;}
+.invitation.botanical .garden-phase-1 {animation-delay:-.8s;}
+.invitation.botanical .garden-phase-2 {animation-delay:-1.6s;}
+.invitation.botanical .garden-phase-3 {animation-delay:-2.4s;}
+.invitation.botanical .garden-phase-4 {animation-delay:-3.2s;}
+.invitation.botanical .garden-phase-5 {animation-delay:-4s;}
+@keyframes BotanicalLeafSway {from{rotate:-5deg}to{rotate:5deg}}
+@keyframes BotanicalBlossom {0%,100%{scale:.87}50%{scale:1.05}}
+.invitation.botanical .garden-air {position:absolute;inset:0;pointer-events:none;}
+.invitation.botanical .garden-petal,.invitation.botanical .garden-light {position:absolute;display:block;pointer-events:none;}
+.invitation.botanical .garden-air-0 {left:12%;top:26%;}
+.invitation.botanical .garden-air-1 {left:80%;top:18%;animation-delay:-3s!important;}
+.invitation.botanical .garden-air-2 {left:76%;top:64%;animation-delay:-5s!important;}
+.invitation.botanical .garden-air-3 {left:18%;top:74%;animation-delay:-7s!important;}
+.invitation.botanical .garden-petal {width:7px;height:11px;border-radius:70% 30% 70% 30%;background:#dfd7b1;animation:BotanicalPetalDrift 9s linear infinite;}
+.invitation.botanical .garden-light {width:6px;height:6px;border-radius:50%;background:#d7b76e;box-shadow:0 0 10px #e6cf8d;animation:BotanicalLight 5s ease-in-out infinite;}
+.invitation.botanical .garden-butterfly {position:absolute;left:62%;top:24%;width:1.3rem;animation:BotanicalButterflyFlight 9s ease-in-out infinite;}
+.invitation.botanical .garden-wing {transform-box:view-box;transform-origin:20px 17px;animation:BotanicalWingFlutter .8s ease-in-out infinite alternate;}
+@keyframes BotanicalPetalDrift {0%{opacity:0;translate:-8px -24px;rotate:0deg}20%{opacity:.8}80%{opacity:.7}100%{opacity:0;translate:15px 48px;rotate:150deg}}
+@keyframes BotanicalLight {0%,100%{opacity:.1;scale:.6}50%{opacity:.9;scale:1.2}}
+@keyframes BotanicalButterflyFlight {0%,100%{translate:0 0;rotate:-12deg}50%{translate:-28px 22px;rotate:12deg}}
+@keyframes BotanicalWingFlutter {from{scale:.55 1}to{scale:1 1}}
+.invitation.botanical .experience-footer .garden-air {opacity:.7;}
+@container invitation-panel (max-width:48rem) {
+  .invitation.botanical .garden-corner {width:clamp(3rem,17cqw,5.5rem);}
+  .invitation.botanical .experience-footer .garden-corner {width:clamp(4rem,22cqw,7rem);}
+}
+/* Looping decorative layers only; entrance animations are never frozen half-visible. */
+.invitation.botanical[data-garden-observed] :is(.invitation-hero,.invitation-section):not([data-garden-active]) :is(.garden-leaf,.garden-blossom,.garden-petal,.garden-light,.garden-butterfly,.garden-wing,.experience-story-dot,.garden-lantern,.garden-gift-ribbon),
+.invitation.botanical[data-garden-observed] .invitation-section:not([data-garden-active]) .experience-story-item::before,
+.invitation.botanical[data-garden-observed] .invitation-section:not([data-garden-active]) h2::after,
+.invitation.botanical[data-garden-hidden] :is(.garden-leaf,.garden-blossom,.garden-petal,.garden-light,.garden-butterfly,.garden-wing,.experience-story-dot,.garden-lantern,.garden-gift-ribbon),
+.invitation.botanical[data-garden-hidden] .experience-story-item::before,
+.invitation.botanical[data-garden-hidden] h2::after {animation-play-state:paused!important;}
+@media (prefers-reduced-motion:reduce) {
+  .invitation.botanical :is(.garden-leaf,.garden-blossom,.garden-petal,.garden-light,.garden-butterfly,.garden-wing,.experience-story-dot,.garden-lantern,.garden-gift-ribbon),
+  .invitation.botanical .experience-story-item::before,
+  .invitation.botanical h2::after {animation:none!important;}
+  .invitation.botanical .garden-air {display:none;}
+}

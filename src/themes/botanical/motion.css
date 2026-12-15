@@ -1,0 +1,34 @@
+/* Content, art entrance and ambient motion are separate layers.
+ * Once shown, a target is never hidden again by scrolling. */
+@keyframes BotanicalCoverReveal {from{opacity:.4;translate:0 22px}to{opacity:1;translate:0 0}}
+@keyframes BotanicalGreetingReveal {from{opacity:0;translate:0 28px}to{opacity:1;translate:0 0}}
+@keyframes BotanicalHeadingReveal {from{opacity:0;translate:0 20px}to{opacity:1;translate:0 0}}
+@keyframes BotanicalCoupleReveal {from{opacity:0;translate:0 24px}to{opacity:1;translate:0 0}}
+@keyframes BotanicalEventReveal {from{opacity:0;scale:.98;translate:0 24px}to{opacity:1;scale:1;translate:0 0}}
+@keyframes BotanicalGalleryReveal {from{opacity:0;translate:0 20px}to{opacity:1;translate:0 0}}
+@keyframes BotanicalAlbumReveal {from{opacity:0}to{opacity:1}}
+@keyframes BotanicalStoryReveal {from{opacity:0;translate:-16px 20px}to{opacity:1;translate:0 0}}
+@keyframes BotanicalGiftReveal {from{opacity:0;scale:.96}to{opacity:1;scale:1}}
+@keyframes BotanicalClosingReveal {from{opacity:0;translate:0 24px}to{opacity:1;translate:0 0}}
+@media (prefers-reduced-motion:no-preference) {
+  .invitation.botanical [data-garden-pending]:not(:focus-within) {opacity:0;}
+  .invitation.botanical [data-garden-reveal] {animation-duration:.95s;animation-timing-function:var(--garden-ease);animation-fill-mode:backwards;}
+  .invitation.botanical [data-garden-reveal="BotanicalCoverReveal"] {animation-name:BotanicalCoverReveal;}
+  .invitation.botanical [data-garden-reveal="BotanicalGreetingReveal"] {animation-name:BotanicalGreetingReveal;}
+  .invitation.botanical [data-garden-reveal="BotanicalHeadingReveal"] {animation-name:BotanicalHeadingReveal;}
+  .invitation.botanical [data-garden-reveal="BotanicalCoupleReveal"] {animation-name:BotanicalCoupleReveal;}
+  .invitation.botanical [data-garden-reveal="BotanicalEventReveal"] {animation-name:BotanicalEventReveal;}
+  .invitation.botanical [data-garden-reveal="BotanicalGalleryReveal"] {animation-name:BotanicalGalleryReveal;}
+  .invitation.botanical [data-garden-reveal="BotanicalAlbumReveal"] {animation-name:BotanicalAlbumReveal;}
+  .invitation.botanical [data-garden-reveal="BotanicalStoryReveal"] {animation-name:BotanicalStoryReveal;}
+  .invitation.botanical [data-garden-reveal="BotanicalGiftReveal"] {animation-name:BotanicalGiftReveal;}
+  .invitation.botanical [data-garden-reveal="BotanicalClosingReveal"] {animation-name:BotanicalClosingReveal;}
+  .invitation.botanical [data-garden-reveal][data-garden-delay="0"] {animation-delay:0ms;}
+  .invitation.botanical [data-garden-reveal][data-garden-delay="1"] {animation-delay:95ms;}
+  .invitation.botanical [data-garden-reveal][data-garden-delay="2"] {animation-delay:190ms;}
+  .invitation.botanical [data-garden-reveal][data-garden-delay="3"] {animation-delay:285ms;}
+  .invitation.botanical [data-garden-reveal]:focus-within {animation:none;opacity:1;}
+}
+@media (prefers-reduced-motion:reduce) {
+  .invitation.botanical [data-garden-reveal] {animation:none!important;}
+}

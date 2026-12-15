@@ -1,0 +1,92 @@
+/* Botanical layout and typography only. All selectors belong to this theme. */
+.invitation.botanical {
+  --experience-width:55rem;--paper:#f7f5eb;--surface:#fffdf7;--ink:#26483b;--accent:#26483b;--line:#a5b49a;--button-text:#fffdf7;
+  --garden-gold:#b99b62;--garden-ease:cubic-bezier(.22,.8,.22,1);
+  font-family:Georgia,serif;
+  background:radial-gradient(ellipse at 8% 8%,#d8e4ca75,transparent 35%),radial-gradient(ellipse at 95% 68%,#eadbbd55,transparent 40%),linear-gradient(#faf7ed,#f3f2e6,#faf7ed);
+}
+.invitation.botanical .experience-motion-root > .invitation-hero {
+  border:0;padding:clamp(1rem,4cqw,2rem);background:linear-gradient(#e9f2e1,#e1ebd9);
+}
+.invitation.botanical .experience-motion-root > .invitation-hero:has(> .invitation-hero-demo-photo) {align-items:end;padding:clamp(1rem,5cqw,2rem);}
+.invitation.botanical .invitation-hero > .invitation-hero-demo-shade {background:linear-gradient(180deg,transparent 0 41%,#18382d30 58%,#18382dd9 87%,#18382d 100%);}
+.invitation.botanical .invitation-hero-copy {
+  max-width:37rem;padding:clamp(1.5rem,6cqw,4rem);background:#fffdf5e8;border:1px solid #a5b49a;
+  border-radius:48% 48% 4% 4% / 20% 20% 3% 3%;position:relative;z-index:3;
+}
+.invitation.botanical .invitation-hero:has(> .invitation-hero-demo-photo) > .invitation-hero-copy {border:0;border-radius:0;padding:.6rem 0 1.8rem;background:none;box-shadow:none;}
+.invitation.botanical .invitation-hero-copy h1 {font-style:italic;font-size:clamp(2.35rem,10cqw,3.4rem);line-height:1.14;margin-block:.55rem 1rem;}
+.invitation.botanical .invitation-hero-copy .eyebrow {letter-spacing:.12em;}
+.invitation.botanical .invitation-hero-copy > button {background:#f7f5eb;color:#26483b;border:1px solid #b99b62;border-radius:999px;min-height:46px;}
+.invitation.botanical .experience-nav {background:#fffdf5f5;border-color:#8da98e;}
+.invitation.botanical .invitation-section {
+  box-sizing:border-box;position:relative;isolation:isolate;
+  padding:clamp(4.5rem,16cqw,6rem) clamp(.85rem,4cqw,1.8rem) clamp(3.7rem,12cqw,5rem);
+  margin:.7rem auto;border:1px solid #c1c9ad;border-radius:1rem;background-color:#fffdf7;
+  background-image:radial-gradient(ellipse at 0 0,#e7ebd477,transparent 45%),radial-gradient(ellipse at 100% 100%,#e8d9b847,transparent 40%);
+  box-shadow:0 4px 16px #26483b0c;text-align:center;
+}
+.invitation.botanical .invitation-section > :not(.theme-atmosphere) {position:relative;z-index:1;}
+/* Keep native dialog positioning from the shared lightbox stylesheet. */
+.invitation.botanical .invitation-section > dialog.gallery-lightbox {position:fixed;}
+.invitation.botanical .invitation-section h2 {font-size:clamp(1.8rem,7cqw,2.5rem);line-height:1.2;font-style:italic;text-align:center;}
+.invitation.botanical .experience-welcome {max-width:44rem;}
+.invitation.botanical .experience-welcome .invitation-message {line-height:1.8;}
+.invitation.botanical .experience-verse {border:1px solid #cbb98d;border-radius:1rem;box-shadow:0 5px 15px #26483b0d;background:#fffdf7;padding:1.4rem clamp(.8rem,4cqw,1.6rem);}
+.invitation.botanical .experience-couple {display:grid;grid-template-columns:minmax(0,1fr);gap:1.6rem;}
+.invitation.botanical .garden-person {display:grid;grid-template-columns:minmax(0,1fr);align-items:center;justify-items:center;gap:.8rem;min-width:0;padding:.35rem 0;text-align:center;}
+.invitation.botanical .garden-portrait {position:relative;isolation:isolate;width:min(100%,15.8rem);min-width:0;box-sizing:border-box;padding-inline:2.6rem .2rem;padding-bottom:.3rem;}
+.invitation.botanical .garden-portrait img {display:block;box-sizing:border-box;width:100%;max-width:none;aspect-ratio:3/4;object-fit:cover;margin:0;border:4px solid #fffdf7;border-radius:50% 50% .45rem .45rem / 35% 35% .45rem .45rem;box-shadow:0 0 0 1px #b99b62,0 5px 18px #26483b26;}
+.invitation.botanical [data-garden-person="groom"] .garden-portrait {padding-inline:.2rem 2.6rem;}
+.invitation.botanical .garden-person-copy {min-width:0;max-width:100%;overflow-wrap:anywhere;}
+.invitation.botanical .garden-person-copy .eyebrow {color:#46624a;font-size:.8rem;line-height:1.5;letter-spacing:0;margin:.2rem 0;}
+.invitation.botanical .garden-person-copy h3 {color:#26483b;font-style:italic;font-size:clamp(1.55rem,7cqw,2.5rem);line-height:1.15;margin:.1rem 0 .3rem;}
+.invitation.botanical .garden-person-copy p:not(.eyebrow) {font-size:.95rem;line-height:1.55;margin:0;}
+@container invitation-panel (min-width:360px) {
+  .invitation.botanical .garden-person--photo {grid-template-columns:minmax(0,48%) minmax(0,1fr);gap:.65rem;}
+  .invitation.botanical .garden-person--photo .garden-portrait {grid-column:1;grid-row:1;width:100%;padding-inline:1.55rem .15rem;}
+  .invitation.botanical .garden-person--photo .garden-person-copy {grid-column:2;grid-row:1;}
+  .invitation.botanical .garden-person--photo[data-garden-person="groom"] {grid-template-columns:minmax(0,1fr) minmax(0,48%);}
+  .invitation.botanical .garden-person--photo[data-garden-person="groom"] .garden-portrait {grid-column:2;padding-inline:.15rem 1.55rem;}
+  .invitation.botanical .garden-person--photo[data-garden-person="groom"] .garden-person-copy {grid-column:1;}
+  .invitation.botanical .garden-person-copy p:not(.eyebrow) {font-size:.88rem;}
+}
+.invitation.botanical .experience-events {position:relative;grid-template-columns:minmax(0,1fr);gap:.75rem;padding:.25rem .25rem .5rem;margin:.6rem auto 0;}
+.invitation.botanical .experience-events article {position:relative;isolation:isolate;background:linear-gradient(145deg,#fffdf7,#f4f4e9);border:1px solid #cbb98d;border-radius:.9rem;text-align:center;padding:1rem .55rem;box-shadow:0 3px 10px #26483b13;}
+.invitation.botanical .experience-events h3 {font-size:clamp(1.15rem,5cqw,1.65rem);overflow-wrap:anywhere;line-height:1.25;}
+.invitation.botanical .experience-events article > :is(p,strong) {font-size:.9rem;line-height:1.5;overflow-wrap:anywhere;}
+@container invitation-panel (min-width:390px) {
+  .invitation.botanical .experience-events:has(> article:nth-child(2)) {grid-template-columns:repeat(2,minmax(0,1fr));}
+  .invitation.botanical .experience-events > article:last-child:nth-child(odd) {grid-column:1 / -1;}
+}
+.invitation.botanical .experience-map-link {background:#26483b;color:#fffdf7;border-color:#26483b;max-width:100%;font-size:.86rem;padding:.55rem .65rem;}
+.invitation.botanical .invitation-countdown > div {background:#e4eadd;border:1px solid #a5b49a;border-radius:.8rem;}
+.invitation.botanical .invitation-countdown dd {font-variant-numeric:tabular-nums;}
+.invitation.botanical .experience-memories .experience-gallery {grid-template-columns:repeat(2,minmax(0,1fr));gap:.45rem;}
+.invitation.botanical .experience-gallery > figure:not(.experience-gallery-video) {overflow:hidden;border:1px solid #cbb98d;border-radius:.65rem;padding:3px;background:#fffdf7;}
+.invitation.botanical .experience-gallery > figure:not(.experience-gallery-video) img {border-radius:.5rem;filter:none;opacity:1;transform:none;animation:none;}
+.invitation.botanical .experience-gallery > figure:first-child:not(.experience-gallery-video) {grid-column:1 / -1;}
+.invitation.botanical .experience-gallery > figure:first-child:not(.experience-gallery-video) img {aspect-ratio:4 / 3;}
+.invitation.botanical .experience-gallery > figure.experience-gallery-video {grid-column:1 / -1;justify-self:center;width:min(100%,64rem);padding:clamp(.4rem,1cqw,.85rem);}
+.invitation.botanical .experience-gallery > figure.experience-gallery-video video {display:block;width:100%;height:auto;max-height:min(78svh,48rem);aspect-ratio:auto;object-fit:contain;background:#17251c;border-radius:1.2rem;}
+.invitation.botanical .experience-story-card {width:100%;max-width:54rem;margin:0 auto;color:#26483b;}
+.invitation.botanical .experience-story-card > h2 {margin:0 0 1.2rem;color:#26483b;}
+.invitation.botanical .experience-story {position:relative;display:grid;gap:1.5rem;padding:0 0 0 2.5rem;text-align:left;}
+.invitation.botanical .experience-story > .experience-story-item {position:relative;display:block;min-width:0;padding:0;margin:0;border:0;background:none;box-shadow:none;color:#26483b;text-align:left;}
+.invitation.botanical .experience-story-body {display:grid;gap:.65rem;min-width:0;}
+.invitation.botanical .experience-story-moment {margin:0;font-size:1.15rem;font-weight:600;line-height:1.35;overflow-wrap:anywhere;}
+.invitation.botanical .experience-story .invitation-message {margin:0;font-size:.95rem;line-height:1.65;white-space:pre-wrap;overflow-wrap:anywhere;}
+.invitation.botanical .experience-guestbook .panel {border:1px solid #a5b49a;border-radius:1.2rem;background:#fffdf7;box-shadow:0 3px 12px #26483b0d;}
+.invitation.botanical .experience-guestbook .success-text {border-inline-start:2px solid #b99b62;padding-inline-start:.65rem;}
+.invitation.botanical .experience-guestbook textarea {resize:none;}
+.invitation.botanical .experience-gift > p {border:1px solid #cbb98d;border-radius:.65rem;padding:.75rem;margin:.45rem 0;background:#fffdf7;overflow-wrap:anywhere;}
+.invitation.botanical .experience-footer {width:100%;margin-bottom:0;border-radius:2rem 2rem 0 0;border:0;background:radial-gradient(ellipse at 0 0,#52734d66,transparent 55%),linear-gradient(145deg,#26483b,#142f25);padding:5.3rem 1.25rem 6rem;box-shadow:none;color:#fffdf7;}
+.invitation.botanical .experience-footer h2,.invitation.botanical .experience-footer strong {color:#fffdf7;font-style:italic;}
+.invitation.botanical .experience-footer strong {display:block;overflow-wrap:anywhere;}
+.invitation.botanical :is(.invitation-hero-copy > button,.experience-map-link,.experience-guestbook button,.gallery-photo-trigger):focus-visible {outline:2px solid #b99b62;outline-offset:3px;}
+
+.invitation.botanical :is(.experience-ceremony,.experience-gift) {display:flex;flex-direction:column;align-items:stretch;}
+.invitation.botanical :is(.experience-ceremony,.experience-gift) > h2 {order:0;}
+.invitation.botanical .experience-ceremony > :is(.invitation-countdown,p) {order:1;}
+.invitation.botanical :is(.garden-gate,.garden-gift-art) {order:2;align-self:center;pointer-events:none;}
+.invitation.botanical :is(.experience-ceremony > .experience-events,.experience-gift > p) {order:3;}

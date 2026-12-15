@@ -1,0 +1,30 @@
+/* Aturan tampilan ivory-studio dipindah keluar dari stylesheet global. */
+.invitation.ivory-studio {
+  --paper: #faf7ef;
+  --surface: #fffdfa;
+  --ink: #302923;
+  --accent: #554539;
+  --line: #ddd3c5;
+}
+
+.ivory-studio .invitation-hero {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  padding: 0;
+  min-height: 30rem;
+  background: var(--surface);
+}
+
+.ivory-studio .invitation-hero::after {
+  content: '';
+  background: url('/storefront/ivory-studio.webp') center / cover;
+}
+
+.ivory-studio .invitation-hero-copy { align-self: center; padding: clamp(1.3rem, 5cqw, 4rem); }
+
+.ivory-studio .invitation-hero h1 { font-family: system-ui, sans-serif; font-weight: 450; }
+
+@container invitation-panel (max-width: 38rem) {
+  .ivory-studio .invitation-hero { grid-template-columns: 1fr; }
+  .ivory-studio .invitation-hero::after { min-height: 14rem; }
+}

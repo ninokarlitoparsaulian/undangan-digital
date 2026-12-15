@@ -1,0 +1,20 @@
+@keyframes postmarkLetterTitle {from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:none}}
+.invitation.postmark [data-gerak="postmarkLetterTitle"].terlihat {animation:postmarkLetterTitle .9s cubic-bezier(.22,.75,.25,1) both;}
+@keyframes postmarkLetterHeading {from{opacity:0;transform:translateY(26px)}to{opacity:1;transform:none}}
+.invitation.postmark [data-gerak="postmarkLetterHeading"].terlihat {animation:postmarkLetterHeading .9s cubic-bezier(.22,.75,.25,1) both;}
+@keyframes postmarkLetterVerse {from{opacity:0;transform:translateY(30px)}to{opacity:1;transform:none}}
+.invitation.postmark [data-gerak="postmarkLetterVerse"].terlihat {animation:postmarkLetterVerse .9s cubic-bezier(.22,.75,.25,1) both;}
+@keyframes postmarkLetterNames {from{opacity:0;transform:translateY(34px)}to{opacity:1;transform:none}}
+.invitation.postmark [data-gerak="postmarkLetterNames"].terlihat {animation:postmarkLetterNames .9s cubic-bezier(.22,.75,.25,1) both;}
+@keyframes postmarkPostcardTitle {from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:none}}
+.invitation.postmark [data-gerak="postmarkPostcardTitle"].terlihat {animation:postmarkPostcardTitle .9s cubic-bezier(.22,.75,.25,1) both;}
+@keyframes postmarkPostcardStamp {from{opacity:0;transform:translateY(26px)}to{opacity:1;transform:none}}
+.invitation.postmark [data-gerak="postmarkPostcardStamp"].terlihat {animation:postmarkPostcardStamp .9s cubic-bezier(.22,.75,.25,1) both;}
+@keyframes postmarkLetterStory {from{opacity:0;transform:translateY(30px)}to{opacity:1;transform:none}}
+.invitation.postmark [data-gerak="postmarkLetterStory"].terlihat {animation:postmarkLetterStory .9s cubic-bezier(.22,.75,.25,1) both;}
+@keyframes postmarkAlbumTitle {from{opacity:0;transform:translateY(34px)}to{opacity:1;transform:none}}
+.invitation.postmark [data-gerak="postmarkAlbumTitle"].terlihat {animation:postmarkAlbumTitle .9s cubic-bezier(.22,.75,.25,1) both;}
+@keyframes postmarkReplyTitle {from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:none}}
+.invitation.postmark [data-gerak="postmarkReplyTitle"].terlihat {animation:postmarkReplyTitle .9s cubic-bezier(.22,.75,.25,1) both;}
+@keyframes postmarkLetterSignature {from{opacity:0;transform:translateY(26px)}to{opacity:1;transform:none}}
+.invitation.postmark [data-gerak="postmarkLetterSignature"].terlihat {animation:postmarkLetterSignature .9s cubic-bezier(.22,.75,.25,1) both;}

@@ -1,0 +1,106 @@
+/* Postmark only: ornaments stay at the edges or in dedicated decorative space. */
+.invitation.postmark {
+  --postal-stripe:repeating-linear-gradient(125deg,#9f5862 0 9px,#f7f0e3 9px 17px,#778b92 17px 26px,#f7f0e3 26px 34px);
+  background-image:radial-gradient(ellipse at 0 0,#c8b39b38,transparent 55%),repeating-linear-gradient(116deg,transparent 0 7px,#a88a7010 8px,transparent 9px 15px);
+}
+.invitation.postmark .invitation-hero::after {
+  content:"";position:absolute;inset:0;z-index:2;pointer-events:none;
+  border:4px solid transparent;border-image:var(--postal-stripe) 4;
+  opacity:.7;
+}
+.invitation.postmark .invitation-section {
+  background-color:var(--surface);
+  border:1px solid var(--line);
+  border-radius:.75rem;
+  margin-block:1rem;
+  box-shadow:0 4px 14px #30292212;
+}
+.invitation.postmark .invitation-section::before,
+.invitation.postmark .invitation-section::after {
+  content:"";position:absolute;left:.65rem;right:.65rem;height:4px;
+  background:var(--postal-stripe);opacity:.66;pointer-events:none;z-index:0;
+}
+.invitation.postmark .invitation-section::before {top:.5rem;}
+.invitation.postmark .invitation-section::after {bottom:.5rem;}
+.invitation.postmark .experience-people,
+.invitation.postmark .experience-memories {
+  background-image:radial-gradient(ellipse at 0 0,#d9bb9340,transparent 55%),radial-gradient(ellipse at 100% 100%,#d9bb9333,transparent 52%);
+}
+.invitation.postmark .experience-ceremony,
+.invitation.postmark .experience-tale {
+  background-image:repeating-linear-gradient(transparent 0 30px,#c8b39b19 30px 31px);
+}
+.invitation.postmark .experience-footer {background-image:radial-gradient(ellipse at center,#fff9ef,#ecd9bf);}
+.invitation.postmark .postmark-botanical {
+  transform-origin:center bottom;
+  transform-box:fill-box;
+  animation:PostmarkSprig 5s ease-in-out infinite;
+}
+@keyframes PostmarkSprig {0%,100%{transform:rotate(-1deg)}50%{transform:rotate(1deg)}}
+.invitation.postmark .experience-people > h2 {margin:.15rem 0 1.35rem;font-style:italic;}
+.invitation.postmark .experience-people > h2::after {
+  content:"";display:block;width:min(8rem,55%);height:1rem;margin:.2rem auto 0;
+  background:url('/storefront/postmark-flourish.svg') center / contain no-repeat;
+}
+.invitation.postmark .experience-couple {grid-template-columns:minmax(0,1fr);gap:1rem;}
+.invitation.postmark .experience-couple article {
+  background-image:url('/storefront/postmark-dried-flower.svg'),radial-gradient(ellipse at 10% 90%,#d8ba8e2b,transparent 50%),linear-gradient(145deg,#fff9ef,#f6ead8);
+  background-size:3.5rem auto,100% 100%,100% 100%;
+  background-position:left .25rem bottom .3rem,center,center;
+  background-repeat:no-repeat;
+  outline:1px solid #c8b39b80;outline-offset:-6px;
+}
+.invitation.postmark .experience-couple article:nth-child(2) {background-position:right .25rem bottom .3rem,center,center;}
+.invitation.postmark .experience-couple article:has(> img)::before {width:min(3.5rem,22%);}
+.invitation.postmark .experience-couple article > .eyebrow {
+  color:var(--accent);letter-spacing:.1em;line-height:1.45;
+  margin:.25rem 0;
+}
+.invitation.postmark .experience-couple article > .eyebrow::before {
+  content:"";display:block;width:4.1rem;height:2.1rem;margin:0 auto .45rem;
+  background:url('/storefront/postmark-stamp.svg') center / contain no-repeat;
+  animation:PostmarkStampSway 4.5s ease-in-out infinite;
+}
+.invitation.postmark .experience-couple article:nth-child(2) > .eyebrow::before {
+  filter:hue-rotate(145deg);animation-delay:-2s;
+}
+@keyframes PostmarkStampSway {0%,100%{transform:rotate(-3deg)}50%{transform:rotate(3deg)}}
+.invitation.postmark .experience-couple article > h3 {
+  font-style:italic;line-height:1.1;margin:.2rem 0 .6rem;
+  text-decoration:underline;text-decoration-color:#aa777a60;text-decoration-thickness:3px;text-underline-offset:.15em;
+}
+.invitation.postmark .experience-couple article > p:not(.eyebrow) {line-height:1.55;margin:.25rem 0;}
+.invitation.postmark .experience-couple article > :is(p,h3):last-child::after {
+  content:"";display:block;width:5rem;height:1.1rem;margin:.65rem auto .15rem;
+  background:url('/storefront/postmark-flourish.svg') center / contain no-repeat;
+}
+/* A postcard composition when the real invitation panel is wide enough.
+   Narrow mobile panels keep the full-sized portrait above readable biodata. */
+@container invitation-panel (min-width: 390px) {
+  .invitation.postmark .experience-couple article:has(> img) {
+    display:grid;grid-template-columns:minmax(0,42%) minmax(0,1fr);
+    grid-template-rows:auto auto auto;column-gap:.7rem;row-gap:.2rem;
+    align-content:start;align-items:center;
+    --portrait-half:calc((100% - 2rem) * .21);
+    --tape-position:calc(1rem + 1.15rem);
+  }
+  .invitation.postmark .experience-couple article:nth-child(2):has(> img) {
+    --tape-position:calc(1rem + var(--portrait-half) * 2 - 1.15rem);
+  }
+  .invitation.postmark .experience-couple article > img {
+    grid-column:1;grid-row:1 / span 3;align-self:start;
+    width:100%;max-width:100%;margin:0;
+  }
+  .invitation.postmark .experience-couple article:has(> img) > :is(p,h3) {grid-column:2;min-width:0;overflow-wrap:anywhere;}
+  .invitation.postmark .experience-couple article:has(> img) > .eyebrow {grid-row:1;font-size:.68rem;}
+  .invitation.postmark .experience-couple article:has(> img) > h3 {grid-row:2;font-size:clamp(1.25rem,5.2cqw,2.1rem);}
+  .invitation.postmark .experience-couple article:has(> img) > p:not(.eyebrow) {grid-row:3;font-size:.85rem;}
+  .invitation.postmark .experience-couple article:nth-child(2) {background-position:left .25rem bottom .3rem,center,center;}
+}
+.invitation.postmark .experience-events article {border-radius:.35rem;}
+.invitation.postmark .experience-story article {border-radius:.25rem;}
+.invitation.postmark .experience-gallery > figure:not(.experience-gallery-video) {border-bottom:5px solid #e9d7bc;}
+@media (prefers-reduced-motion:reduce) {
+  .invitation.postmark .postmark-botanical,
+  .invitation.postmark .experience-couple article > .eyebrow::before {animation:none!important;}
+}

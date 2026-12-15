@@ -1,0 +1,438 @@
+/* Shared accessibility and functional presentation only. Art direction lives in theme modules. */
+.invitation { --experience-width: 62rem; overflow-x: clip; padding-bottom: 0; }
+.invitation .invitation-hero { min-height: min(92svh, 62rem); display: grid; place-items: center; position: relative; isolation: isolate; }
+.invitation .invitation-hero-copy { position: relative; z-index: 1; }
+/* Nav is outside the animated content, so position:fixed remains viewport-relative. */
+/* Compact, understated bottom dock: inactive destinations show icons only.
+   Active destination expands to its database-provided label. */
+.invitation .experience-nav {
+  position: fixed;
+  z-index: 1000;
+  left: 50%;
+  bottom: max(1rem, env(safe-area-inset-bottom));
+  transform: translateX(-50%);
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  flex-wrap: nowrap;
+  gap: .16rem;
+  overflow-anchor: none;
+  width: max-content;
+  max-width: min(28rem, calc(100cqw - 1.5rem));
+  margin: 0;
+  padding: .32rem;
+  overflow-x: auto;
+  overflow-y: hidden;
+  overscroll-behavior-inline: contain;
+  scroll-padding-inline: .32rem;
+  scrollbar-width: none;
+  -webkit-overflow-scrolling: touch;
+  border: 1px solid color-mix(in srgb, var(--accent) 20%, var(--line));
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--surface) 94%, transparent);
+  color: var(--ink);
+  box-shadow: 0 8px 28px #00000021, 0 2px 8px #0000000d;
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+}
+.invitation .experience-nav::-webkit-scrollbar { display: none; }
+.invitation .experience-nav a {
+  display: inline-flex;
+  /* Keep intrinsic sizing in both states: fixed-to-auto flex-basis cannot interpolate. */
+  flex: 0 0 auto;
+  box-sizing: border-box;
+  align-items: center;
+  justify-content: center;
+  min-width: 2.55rem;
+  height: 2.55rem;
+  gap: 0;
+  padding: 0 .62rem;
+  border: 1px solid transparent;
+  border-radius: 999px;
+  background: transparent;
+  color: inherit;
+  text-decoration: none;
+  font-size: .78rem;
+  font-weight: 600;
+  line-height: 1.1;
+  white-space: nowrap;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+  transition: gap .36s cubic-bezier(.22,.8,.22,1), padding .36s cubic-bezier(.22,.8,.22,1),
+    background-color .32s ease, color .26s ease, box-shadow .32s ease;
+}
+@media (hover: hover) and (pointer: fine) {
+  .invitation .experience-nav a:hover:not([aria-current="location"]) {
+    background: color-mix(in srgb, var(--accent) 10%, transparent);
+  }
+}
+.invitation .experience-nav a[aria-current="location"],
+.invitation .experience-nav a:focus-visible {
+  gap: .38rem;
+  padding-inline: .78rem;
+}
+.invitation .experience-nav a[aria-current="location"] {
+  background: var(--accent);
+  color: var(--button-text);
+  box-shadow: 0 3px 10px color-mix(in srgb, var(--accent) 24%, transparent);
+}
+.invitation .experience-nav a:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: -2px;
+}
+.invitation .experience-nav a[aria-current="location"]:focus-visible {
+  outline-color: var(--button-text);
+}
+.invitation .experience-nav-icon {
+  display: block;
+  flex: 0 0 auto;
+  width: 1.15rem;
+  height: 1.15rem;
+  opacity: .82;
+  transition: opacity .26s ease;
+}
+.invitation .experience-nav a[aria-current="location"] .experience-nav-icon { opacity: 1; }
+.invitation .experience-nav-label {
+  display: block;
+  overflow: hidden;
+  max-width: 0;
+  opacity: 0;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  transition: max-width .36s cubic-bezier(.22,.8,.22,1), opacity .18s ease;
+}
+.invitation .experience-nav a[aria-current="location"] .experience-nav-label,
+.invitation .experience-nav a:focus-visible .experience-nav-label {
+  max-width: min(10rem, 38cqw);
+  opacity: 1;
+  transition-delay: 0s, .08s;
+}
+.invitation .invitation-open-content { padding-bottom: calc(5.5rem + env(safe-area-inset-bottom)); }
+.invitation .invitation-section { width: min(var(--experience-width), calc(100% - 2rem)); margin: 0 auto; padding: clamp(3rem, 8cqw, 7rem) clamp(.5rem, 3cqw, 2rem); scroll-margin-top: 1.5rem; }
+.invitation .invitation-section h2 { font-size: clamp(2rem, 6cqw, 4rem); margin: .5rem 0 1.5rem; }
+.invitation .experience-couple { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(1rem, 4cqw, 4rem); }
+.invitation .experience-couple article { min-width: 0; text-align: center; }
+.invitation .experience-couple img { display: block; width: min(100%, 18rem); aspect-ratio: 3/4; object-fit: cover; margin: 0 auto 1.5rem; }
+.invitation .experience-couple h3 { font-size: clamp(1.8rem, 5cqw, 3rem); }
+.invitation .experience-events { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr)); gap: 1.5rem; margin: 2rem auto; }
+.invitation .experience-events article { min-width: 0; padding: clamp(1.25rem, 4cqw, 2.5rem); border: 1px solid var(--line); background: var(--surface); }
+.invitation .experience-map-link { display: inline-flex; align-items: center; justify-content: center; gap: .5rem; margin-top: 1rem; padding: .75rem 1rem; min-height: 44px; max-width: 100%; border: 1px solid currentColor; border-radius: 999px; color: inherit; text-decoration: none; transition: background-color .2s, opacity .2s; }
+.invitation .experience-map-link:hover { background-color: var(--surface); opacity: .8; }
+.invitation .experience-map-link:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
+.invitation .experience-events h3 { font-size: clamp(1.5rem, 4cqw, 2.5rem); }
+.invitation .experience-gallery { display: grid; grid-template-columns: repeat(var(--gallery-desktop-columns, 3), minmax(0, 1fr)); gap: 1rem; }
+.invitation .experience-gallery figure { min-width: 0; margin: 0; }
+.invitation .experience-gallery img, .invitation .experience-gallery video { display: block; width: 100%; height: 100%; max-height: 34rem; object-fit: cover; aspect-ratio: 3/4; }
+.invitation .experience-story { display: grid; gap: 1.5rem; }
+.invitation .experience-story article { padding: 1rem 1.25rem; border-inline-start: 2px solid var(--accent); }
+.invitation .experience-guestbook, .invitation .experience-gift { overflow-wrap: anywhere; }
+.invitation .experience-footer { text-align: center; }
+.invitation .experience-footer strong { font-size: clamp(1.5rem, 5cqw, 3rem); }
+.invitation .invitation-open-content:not([hidden]) { animation: experience-reveal .7s ease-out both; }
+@keyframes experience-reveal { from { opacity: 0; } to { opacity: 1; } }
+@container invitation-panel (max-width: 48rem) {
+ .invitation .experience-couple, .invitation .experience-events { grid-template-columns: minmax(0, 1fr); }
+ .invitation .experience-gallery { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(.5rem, 2cqw, 1rem); }
+}
+@container invitation-panel (max-width: 42rem) {
+ .invitation .experience-nav { gap: .12rem; padding: .28rem; }
+ .invitation .experience-nav a { min-width: 2.5rem; height: 2.5rem; font-size: .74rem; padding: 0 .60rem; }
+ .invitation .experience-nav a[aria-current="location"],
+ .invitation .experience-nav a:focus-visible { gap: .32rem; padding-inline: .7rem; }
+ .invitation .experience-nav-icon { width: 1.1rem; height: 1.1rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+ .invitation *, .invitation *::before, .invitation *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; scroll-behavior: auto !important; transition-duration: .01ms !important; }
+ .invitation .experience-nav { animation: none !important; }
+ .invitation .experience-nav * { transition-delay: 0s !important; }
+}
+
+/* Konten hanya disembunyikan jika JavaScript dan IntersectionObserver sudah aktif. */
+@media (prefers-reduced-motion: no-preference) {
+ .invitation[data-animasi-aktif="true"] [data-gerak]:not(.terlihat) { opacity: 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+ .invitation [data-gerak] { animation: none !important; opacity: 1 !important; }
+}
+
+/* A supplied cover is the only photographic background. Never blend it with
+   the legacy stock photograph behind a translucent image. Keep the theme's
+   fallback only when no cover is supplied. The neutral base also preserves
+   the approved Nocturne contrast without showing an unrelated couple. */
+.invitation .experience-motion-root > .invitation-hero:has(> .invitation-hero-demo-photo) {
+  background-image: none;
+  background-color: var(--paper);
+}
+/* Photo layer shared by DEMO and LIVE; Nocturne keeps its approved styling. */
+.invitation .invitation-hero-demo-photo {
+  position: absolute;
+  inset: 0 0 auto;
+  z-index: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  /* Size to the large viewport, not the changing browser chrome.
+     The hero clips the extra image; long covers still have full coverage. */
+  min-height: 100lvh;
+  max-height: none;
+  object-fit: cover;
+  transform: none;
+  animation: none;
+  transition: none;
+  object-position: center 32%;
+  opacity: .43;
+  pointer-events: none;
+}
+.invitation .invitation-hero-demo-shade {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background: linear-gradient(180deg, #090c181a 0%, transparent 25%, #090c1817 75%, #090c1826 100%);
+  pointer-events: none;
+}
+.invitation .invitation-hero:has(.invitation-hero-demo-photo) .invitation-hero-copy { z-index: 3; }
+
+/* The layout owns the viewport height. The closed hero grows to fill it,
+   but remains scrollable when long names or a short landscape viewport
+   require more room. Hidden sections never contribute to its size. */
+.invitation-layout { min-height: 100vh; min-height: 100dvh; display: grid; }
+.invitation-column { display: flex; flex-direction: column; }
+.invitation-column > .invitation {
+  flex: 1 0 auto;
+  min-height: 0;
+  min-width: 0;
+}
+.invitation .experience-motion-root > .invitation-hero {
+  width: 100%;
+  min-height: 100vh;
+  /* Once opened, keep the document offset of the first section independent
+     of browser chrome. The closed-state flex rule below still fills the
+     current dynamic viewport, and long cover content may grow naturally. */
+  min-height: 100lvh;
+  margin: 0;
+  overflow: hidden;
+}
+.invitation:has(.invitation-open-content[hidden]) {
+  display: flex;
+  flex-direction: column;
+  padding-bottom: 0;
+}
+.invitation:has(.invitation-open-content[hidden]) > .experience-motion-root {
+  display: flex;
+  flex: 1 0 auto;
+  flex-direction: column;
+}
+.invitation:has(.invitation-open-content[hidden]) .experience-motion-root > .invitation-hero {
+  flex: 1 0 auto;
+  min-height: 0;
+}
+/* Mobile DEMO retains its accessible in-flow header; the cover fills the
+   remaining dynamic viewport without a second viewport-sized spacer. */
+@media (width <= 48rem) {
+  body:has(> .mumix-navigation + .invitation-layout .invitation-open-content[hidden]) {
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+    min-height: 100dvh;
+  }
+  .mumix-navigation:has(+ .invitation-layout .invitation-open-content[hidden]) {
+    flex: 0 0 auto;
+  }
+  .mumix-navigation + .invitation-layout:has(.invitation-open-content[hidden]) {
+    flex: 1 0 auto;
+    min-height: 0;
+  }
+}
+/* Match the unobstructed, centered Nocturne composition, preserving each
+   theme's typography, ornament shapes and button styling. */
+.invitation:not(.nocturne) .experience-motion-root > .invitation-hero:has(> .invitation-hero-demo-photo) {
+  grid-template-columns: minmax(0, 1fr);
+  place-items: center;
+  text-align: center;
+  padding: clamp(1rem, 4cqw, 3rem);
+  border-width: 1px;
+  overflow: hidden;
+}
+.invitation:not(.nocturne) .invitation-hero > .invitation-hero-demo-photo {
+  opacity: 1;
+  object-position: center 32%;
+}
+.invitation:not(.nocturne) .invitation-hero > .invitation-hero-demo-shade {
+  background: linear-gradient(180deg, #090c1833 0%, #090c1826 38%, #090c1859 100%);
+}
+.invitation:not(.nocturne) .invitation-hero:has(> .invitation-hero-demo-photo) > .invitation-hero-copy {
+  width: min(100%, 45rem);
+  max-width: 45rem;
+  margin: 0;
+  padding: clamp(1rem, 4cqw, 3rem);
+  background: transparent;
+  border-width: 1px;
+  border-color: #fff7e680;
+  box-shadow: none;
+  color: #fffaf2;
+  text-align: center;
+  text-shadow: 0 2px 5px #090c18, 0 0 16px #090c18d9;
+  clip-path: none;
+  transform: none;
+}
+.invitation:not(.nocturne) .invitation-hero:has(> .invitation-hero-demo-photo) .invitation-hero-copy :is(h1, h1 span, p) {
+  color: inherit;
+  text-shadow: inherit;
+}
+/* Ivory's fallback artwork is a grid item, not an overlay. Remove it only
+   when a real cover photo is present to avoid an extra row or column. */
+.invitation.ivory-studio .invitation-hero:has(> .invitation-hero-demo-photo)::after {
+  content: none;
+}
+/* The pre-open state must not reserve space for hidden invitation sections. */
+.invitation .invitation-open-content[hidden] { display: none !important; }
+
+/* Guest wish textarea stays fixed in both dimensions; long text scrolls inside. */
+.invitation .experience-guestbook .guest-wish-field {
+  min-width: 0;
+  grid-template-columns: minmax(0, 1fr);
+}
+.invitation .experience-guestbook textarea.guest-wish-message {
+  box-sizing: border-box;
+  width: 100%;
+  min-width: 0;
+  max-width: 100%;
+  resize: none;
+  overflow: auto;
+}
+
+/* Long customer-entered content must not expand a grid track. */
+.invitation .invitation-section > :not(.theme-atmosphere--section),
+.invitation .experience-couple article, .invitation .experience-events article {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.invitation .experience-gallery > figure.experience-gallery-video { grid-column: 1 / -1; }
+
+/* Keep one real invitation and one page scroll. The right-hand panel provides
+   the responsive width for every theme, independent of desktop viewport width. */
+.invitation-column { min-width: 0; container: invitation-panel / inline-size; }
+.invitation-desktop-photo { display: none; }
+.invitation h1 { font-size: clamp(2.5rem, 6.5cqw, 5rem); }
+.invitation h2 { font-size: clamp(1.55rem, 3cqw, 2rem); }
+
+/* Desktop-site mode on phones commonly exposes a 980px layout viewport.
+   Keep the split immediately above the existing compact/tablet breakpoint. */
+@media (width > 48rem) {
+  .invitation-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 430px;
+    align-items: stretch;
+    gap: 0;
+    min-height: 100dvh;
+  }
+  /* DEMO chrome overlays the photo, not the invitation or the grid.
+     It must never change the dimensions of either panel. */
+  .mumix-navigation:has(+ .invitation-layout) {
+    position: absolute;
+    inset: 0 430px auto 0;
+    z-index: 2;
+    padding-inline: 1rem;
+    flex-wrap: wrap;
+    overflow-wrap: anywhere;
+  }
+  /* Pin the photo to the viewport, not to the scrolling grid's bounds.
+     Dynamic viewport height also fills the area revealed by collapsing
+     browser chrome in Android desktop-site mode. */
+  .invitation-desktop-photo {
+    display: block;
+    position: fixed;
+    inset: 0 430px 0 0;
+    height: 100dvh;
+    overflow: hidden;
+    background: #211e1b;
+  }
+  .invitation-desktop-photo > img {
+    position: absolute;
+    inset: 0 0 auto;
+    width: 100%;
+    height: 100%;
+    /* Keep one top-anchored crop while the dynamic frame expands/contracts. */
+    min-height: 100lvh;
+    max-height: none;
+    object-fit: cover;
+    object-position: center;
+    display: block;
+    transform: none;
+    animation: none;
+    transition: none;
+  }
+  .invitation-column { grid-column: 2; grid-row: 1; }
+  .invitation-column .invitation .experience-nav {
+    left: auto;
+    right: 215px;
+    transform: translateX(50%);
+  }
+}
+
+.invitation-music {
+  position: fixed;
+  z-index: 900;
+  top: calc(1rem + env(safe-area-inset-top));
+  right: calc(1rem + env(safe-area-inset-right));
+  display: grid;
+  justify-items: end;
+  gap: .25rem;
+}
+
+.invitation .invitation-music > button {
+  display: grid;
+  place-items: center;
+  box-sizing: border-box;
+  width: 44px;
+  height: 44px;
+  min-width: 44px;
+  min-height: 44px;
+  padding: 0;
+  margin: 0;
+  border: 1px solid var(--accent);
+  border-radius: 50%;
+  background: var(--surface);
+  color: var(--accent);
+  box-shadow: 0 2px 6px color-mix(in srgb, var(--ink) 16%, transparent);
+  cursor: pointer;
+  touch-action: manipulation;
+}
+.invitation .invitation-music > button[data-enabled="true"] {
+  background: var(--accent);
+  color: var(--button-text, #fff);
+}
+.invitation .invitation-music > button:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+.invitation .invitation-music-icon {
+  display: block;
+  flex: none;
+  transform-origin: center;
+}
+.invitation .invitation-music-slash-underlay { stroke: var(--surface); }
+.invitation .invitation-music > button[data-playing="true"][data-enabled="true"] .invitation-music-icon {
+  animation: invitation-music-spin 8s linear infinite;
+}
+@keyframes invitation-music-spin { to { transform: rotate(360deg); } }
+@media (prefers-reduced-motion: reduce) {
+  .invitation .invitation-music > button[data-playing="true"][data-enabled="true"] .invitation-music-icon {
+    animation: none;
+  }
+}
+
+.invitation-music [role="status"] {
+  max-width: min(15rem, calc(100vw - 2rem));
+  padding: .35rem .65rem;
+  border-radius: .5rem;
+  background: var(--surface, #fff);
+  color: var(--ink, #252323);
+  font-size: .75rem;
+  overflow-wrap: anywhere;
+}
+
+.mumix-navigation + .invitation-layout .invitation-music {
+  top: calc(3.75rem + env(safe-area-inset-top));
+}

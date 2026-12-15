@@ -1,0 +1,11 @@
+/* Dekorasi khusus ivory-studio, hanya diimpor oleh renderer-nya. */
+.invitation.ivory-studio {
+ background-image:repeating-linear-gradient(90deg,#5d534d0b 0 1px,transparent 1px 90px),
+ linear-gradient(115deg,#fdfbf6,#eee8df 58%,#fffdf8);
+}
+.invitation.ivory-studio .invitation-hero,.invitation.ivory-studio .experience-events article {background:repeating-linear-gradient(0deg,#746b6010 0 1px,transparent 1px 21px),linear-gradient(140deg,#faf7f0,#eee8df);}
+.invitation.ivory-studio .invitation-section {position:relative;}
+.invitation.ivory-studio .invitation-section::before {content:'✳';position:absolute;top:1rem;right:1%;font-size:2rem;font-weight:200;color:#786d603b;pointer-events:none;}
+.invitation.ivory-studio .issue {animation:editorialTrack 1.4s ease-out both;}
+@keyframes editorialTrack {from{opacity:0;letter-spacing:.65em}to{opacity:1;letter-spacing:.18em}}
+

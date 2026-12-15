@@ -1,0 +1,80 @@
+.theme:global(.invitation) {
+  --paper:#f7f0e3; --surface:#fff9ef; --ink:#302922; --accent:#7c293c; --line:#c8b39b; --button-text:#fff9ef;
+  --gallery-desktop-columns:2; --experience-width:48rem;
+  background:var(--paper); color:var(--ink); font-family:Georgia, 'Times New Roman', serif;
+}
+.theme:global(.invitation) :global(h1), .theme:global(.invitation) :global(h2), .theme:global(.invitation) :global(h3) {font-family:Georgia, 'Times New Roman', serif; font-weight:400; letter-spacing:-.035em;}
+.theme:global(.invitation) :global(.invitation-hero) {background:linear-gradient(155deg,#f7f0e3,#e8d8be);}
+.theme:global(.invitation) :global(.invitation-hero h1) {font-size:clamp(2.25rem,10cqw,4rem); line-height:1.03; margin-block:.7rem 1rem;}
+.theme:global(.invitation) :global(.invitation-hero .recipient) {margin-block:.35rem .75rem;}
+.theme:global(.invitation) :global(.invitation-hero button) {background:var(--accent);color:var(--button-text);border:1px solid var(--accent);border-radius:3px;min-height:44px;padding:.8rem 1.35rem;}
+.theme:global(.invitation) :global(.invitation-section) {position:relative;isolation:isolate; width:min(calc(100% - 1.5rem),var(--experience-width)); padding:clamp(2rem,8cqw,3.8rem) clamp(.75rem,4cqw,2rem); border-bottom:1px solid var(--line); text-align:center;}
+.theme:global(.invitation) :global(.invitation-section h2) {font-size:clamp(1.9rem,8cqw,3.25rem);color:var(--accent);}
+.theme:global(.invitation) :global(.experience-welcome), .theme:global(.invitation) :global(.experience-gift), .theme:global(.invitation) :global(.experience-guestbook) {background:var(--surface); border:1px solid var(--line); margin-block:1rem; box-shadow:0 5px 16px #3029220d;}
+.theme:global(.invitation) :global(.invitation-message) {line-height:1.85;}
+.theme:global(.invitation) :global(.experience-verse) {border-radius:2px;background:#f4e9d8;}
+.theme:global(.invitation) :global(.experience-couple article) {
+  padding:1rem;
+  background:var(--surface);
+  border:1px solid var(--line);
+  border-radius:.75rem;
+  box-shadow:0 3px 9px #30292218;
+}
+/* The tape follows the actual centered portrait width, not a percentage
+   of the card. Mirror the upper corner and angle for the second portrait. */
+.theme:global(.invitation) :global(.experience-couple article:has(> img)) {
+  position:relative;
+  padding-top:1.75rem;
+  --portrait-half:min(9rem, calc(50% - 1rem));
+  --portrait-tilt:-2deg;
+  --tape-position:calc(50% - var(--portrait-half) + 1.15rem);
+  --tape-tilt:-22deg;
+}
+.theme:global(.invitation) :global(.experience-couple article:nth-child(2):has(> img)) {
+  --portrait-tilt:2deg;
+  --tape-position:calc(50% + var(--portrait-half) - 1.15rem);
+  --tape-tilt:22deg;
+}
+.theme:global(.invitation) :global(.experience-couple article > img) {
+  box-sizing:border-box;
+  border:.5rem solid #fff9ef;
+  border-radius:0;
+  filter:none;
+  transform:rotate(var(--portrait-tilt));
+  width:100%;
+  max-width:18rem;
+  box-shadow:0 1px 3px #30292226, 0 5px 12px #30292224;
+}
+.theme:global(.invitation) :global(.experience-couple article:has(> img)::before) {
+  content:'';
+  position:absolute;
+  z-index:1;
+  top:2rem;
+  left:var(--tape-position);
+  width:min(4.5rem, 25%);
+  height:1.15rem;
+  transform:translate(-50%, -50%) rotate(var(--tape-tilt));
+  background:
+    repeating-linear-gradient(96deg,#fff9ef22 0 1px,transparent 1px 5px),
+    repeating-linear-gradient(12deg,#99784c12 0 1px,transparent 1px 7px),
+    linear-gradient(165deg,#e9d2a8f5,#d2b384ed);
+  clip-path:polygon(0 2%,100% 0,96% 15%,100% 27%,95% 41%,99% 54%,96% 70%,100% 85%,97% 100%,0 98%,4% 82%,0 68%,5% 51%,1% 36%,4% 21%);
+  pointer-events:none;
+}
+.theme:global(.invitation) :global(.experience-couple h3) {color:var(--accent);}
+.theme:global(.invitation) :global(.experience-events article) {position:relative;text-align:left;background:var(--surface);border:1px solid var(--line);border-top:5px solid var(--accent);border-bottom:5px solid #89947d;box-shadow:0 6px 14px #30292212;padding:1.3rem 1rem;}
+.theme:global(.invitation) :global(.experience-events article::after) {content:'';position:absolute;top:.8rem;right:.8rem;width:1.65rem;height:2.1rem;border:2px dotted var(--line);background:repeating-linear-gradient(135deg,#89947d 0 5px,#f7f0e3 5px 8px);pointer-events:none;}
+.theme:global(.invitation) :global(.experience-events h3) {padding-right:2.5rem;}
+.theme:global(.invitation) :global(.invitation-countdown) {gap:.4rem;}
+.theme:global(.invitation) :global(.invitation-countdown > div) {border-radius:2px;background:var(--accent);color:var(--button-text);min-width:0;flex:1;padding:.5rem .25rem;}
+.theme:global(.invitation) :global(.experience-gallery > figure:not(.experience-gallery-video)) {padding:.35rem .35rem .9rem;border:1px solid var(--line);background:var(--surface);box-shadow:0 4px 9px #30292216;}
+.theme:global(.invitation) :global(.experience-gallery img) {border-radius:0;filter:none;transform:none;animation:none;}
+.theme:global(.invitation) :global(.experience-gallery > figure.experience-gallery-video) {grid-column:1 / -1;padding:.4rem;background:var(--surface);border:1px solid var(--line);}
+.theme:global(.invitation) :global(.experience-gallery-video video) {width:100%;height:auto;aspect-ratio:auto;object-fit:contain;max-height:70svh;background:#302922;border-radius:0;}
+.theme:global(.invitation) :global(.experience-story article) {position:relative;text-align:left;background:var(--surface);border:1px solid var(--line);border-left:3px solid var(--accent);padding:1rem 1.2rem;}
+.theme:global(.invitation) :global(.experience-story-dot) {display:block;width:.55rem;height:.55rem;border-radius:50%;background:var(--accent);margin-bottom:.7rem;}
+.theme:global(.invitation) :global(.experience-nav) {background:#fff9eff5;border-color:var(--line);border-radius:8px;}
+.theme:global(.invitation) :global(.experience-nav a) {border-radius:4px;}
+.theme:global(.invitation) :global(.experience-guestbook textarea) {resize:none;}
+.theme:global(.invitation) :global(.experience-guestbook :is(input,textarea,select)) {border-radius:2px;max-width:100%;}
+.theme:global(.invitation) :global(.experience-footer strong) {font-style:italic;color:var(--accent);}
