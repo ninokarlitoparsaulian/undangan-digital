@@ -37,7 +37,7 @@ export async function POST(request: NextRequest) {
       userId: user.id,
       templateId: template.id,
       amount: template.price,
-      status: "PENDING",
+      status: "WAITING_PAYMENT",
     },
     select: { id: true, amount: true, createdAt: true },
   });
