@@ -65,7 +65,7 @@ export async function PATCH(request: NextRequest) {
     await tx.payment.updateMany({
       where: { purchaseId: orderId },
       data: {
-        status: status === "PAID" ? "SETTLEMENT" : status === "REJECTED" ? "DENY" : status === "CANCELLED" ? "CANCEL" : "PENDING",
+        status: status === "PAID" ? "PAID" : status === "REJECTED" ? "REJECTED" : status === "CANCELLED" ? "CANCELLED" : "PENDING",
         paidAt: status === "PAID" ? now : null,
       },
     });
