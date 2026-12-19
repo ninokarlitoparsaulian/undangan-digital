@@ -7,8 +7,8 @@ export async function GET() {
   if (!user) return NextResponse.json({ error: "Belum login." }, { status: 401 });
   const purchases = await prisma.templatePurchase.findMany({
     where: { userId: user.id, status: "PAID" },
-    select: { template: { select: { id: true, name: true, category: true, previewImage: true } } },
+    select: { id: true, invitation: { select: { id: true } }, template: { select: { id: true, name: true, category: true, previewImage: true } } },
     orderBy: { purchasedAt: "desc" },
   });
-  return NextResponse.json({ templates: purchases.map(p => p.template) });
+  return NextResponse.json({ templates: purchases.map(p => ({ ...p.template, purchaseId: p.id, used: Boolean(p.invitation) })) });
 }
