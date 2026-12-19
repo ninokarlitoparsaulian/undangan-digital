@@ -126,20 +126,15 @@ If Supabase displays a direct connection URL and your network supports it, that 
 - API: `PATCH/DELETE /api/invitations/[id]`, `POST /api/invitations/[id]/guests`, `DELETE /api/invitations/[id]/guests/[guestId]`, `PATCH/DELETE /api/invitations/[id]/guestbook/[entryId]`, `POST /api/guestbook`. Every owner route checks ownership on the server.
 
 
-## Payments (Midtrans Snap)
+## Payments (manual bank transfer + WhatsApp)
 
-Flow: catalog "Pilih template ini" → `/beli/[slug]` (login required) → `POST /api/checkout` creates a PENDING purchase and a Snap transaction (price always read from the database) → buyer pays on the Midtrans page → Midtrans calls the webhook and redirects the buyer to `/pembayaran/selesai`.
+Flow: catalog → `/beli/[slug]` (login required) → `POST /api/checkout` creates a purchase and a manual-payment record → customer is redirected to WhatsApp with the order details prefilled → customer sends the message, receives bank-transfer instructions, and sends transfer proof to admin → admin verifies the transfer at `/admin/pesanan` and marks the order as paid → the customer can create one invitation from that purchase.
 
-- Webhook: `POST /api/payments/midtrans/notification`. It verifies the SHA-512 signature, then re-fetches the status from the Midtrans Status API before marking a purchase `PAID`, and checks the paid amount.
-- `/pembayaran/selesai` also syncs the status from Midtrans once, so a purchase activates even if the webhook is delayed.
-- Each attempt gets a new order id (`TH-<purchaseId>-<suffix>`); if a buyer pays an older link, the purchase is still activated.
-
-Setup:
-1. Create a Midtrans account and copy the **Server Key** (Settings → Access Keys). Start with Sandbox.
-2. Set `MIDTRANS_SERVER_KEY`, `MIDTRANS_IS_PRODUCTION` and `AUTH_URL` (public site URL) in the hosting environment.
-3. In the Midtrans dashboard set **Payment Notification URL** to `https://<your-domain>/api/payments/midtrans/notification`.
-4. Run a sandbox payment with the Midtrans simulator, confirm the template appears in `/koleksi`, then switch to production keys.
-
+- Set `NEXT_PUBLIC_WHATSAPP_ADMIN` to the admin WhatsApp number in international format, digits only (for Indonesia, start with `62`).
+- Set `AUTH_SECRET`, `AUTH_URL`, `DATABASE_URL`, and `DIRECT_URL` in the hosting environment.
+- The WhatsApp link only opens a prefilled message. The customer must tap Send; the app does not send messages or verify bank transfers automatically.
+- Admin access is checked against the user's database role. Only an admin can mark a purchase as paid.
+- One paid purchase can create one invitation. A separate purchase is required for each additional invitation, including when reusing the same template.
 
 ## Backdrop booking (partner: Mumtaz Project)
 
