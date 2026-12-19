@@ -42,6 +42,15 @@ export async function POST(request: NextRequest) {
     select: { id: true, amount: true, createdAt: true },
   });
 
+  await prisma.payment.create({
+    data: {
+      purchaseId: purchase.id,
+      provider: "MANUAL_TRANSFER",
+      grossAmount: purchase.amount,
+      status: "PENDING",
+    },
+  });
+
   const message = [
     "Halo Admin TemuHari 👋",
     "",
