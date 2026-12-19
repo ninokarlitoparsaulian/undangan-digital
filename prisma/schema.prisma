@@ -20,23 +20,18 @@ enum TemplateStatus {
 }
 
 enum PurchaseStatus {
-  PENDING
   WAITING_PAYMENT
   WAITING_VERIFICATION
   PAID
   REJECTED
   CANCELLED
-  FAILED
-  REFUNDED
 }
 
 enum PaymentStatus {
   PENDING
   SETTLEMENT
-  EXPIRE
   CANCEL
   DENY
-  REFUND
 }
 
 enum BackdropOrderStatus {
@@ -100,7 +95,7 @@ model TemplatePurchase {
   userId      String
   templateId  String
   amount      Int
-  status      PurchaseStatus @default(PENDING)
+  status      PurchaseStatus @default(WAITING_PAYMENT)
   purchasedAt DateTime?
   user        User           @relation(fields: [userId], references: [id])
   template    Template       @relation(fields: [templateId], references: [id])
@@ -116,12 +111,9 @@ model Payment {
   id                String        @id @default(cuid())
   purchaseId        String        @unique
   provider          String        @default("MANUAL_TRANSFER")
-  providerReference String?       @unique
   grossAmount       Int
   status            PaymentStatus @default(PENDING)
-  paymentUrl        String?
   paidAt            DateTime?
-  rawNotification   Json?
   purchase          TemplatePurchase @relation(fields: [purchaseId], references: [id])
   createdAt         DateTime      @default(now())
   updatedAt         DateTime      @updatedAt
@@ -133,12 +125,12 @@ model Invitation {
   templateId  String
   slug        String      @unique
   title       String
-  purchaseId  String?     @unique
+  purchaseId  String      @unique
   isPublished Boolean     @default(false)
   eventData   Json
   owner       User        @relation(fields: [ownerId], references: [id])
   template    Template    @relation(fields: [templateId], references: [id])
-  purchase    TemplatePurchase? @relation(fields: [purchaseId], references: [id])
+  purchase    TemplatePurchase @relation(fields: [purchaseId], references: [id])
   guests      Guest[]
   createdAt   DateTime    @default(now())
   updatedAt   DateTime    @updatedAt
