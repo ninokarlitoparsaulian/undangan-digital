@@ -115,7 +115,7 @@ model TemplatePurchase {
 model Payment {
   id                String        @id @default(cuid())
   purchaseId        String        @unique
-  provider          String        @default("MIDTRANS")
+  provider          String        @default("MANUAL_TRANSFER")
   providerReference String?       @unique
   grossAmount       Int
   status            PaymentStatus @default(PENDING)
