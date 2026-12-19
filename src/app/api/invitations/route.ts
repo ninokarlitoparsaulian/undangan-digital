@@ -2,6 +2,7 @@ import { NextRequest, NextResponse } from "next/server";
 import { getSession } from "@/lib/auth";
 import { prisma } from "@/lib/prisma";
 import { clean, readEventData, validateEventData } from "@/lib/invitation";
+import { Prisma } from "@prisma/client";
 
 export async function POST(request: NextRequest) {
   const user = await getSession();
@@ -18,18 +19,45 @@ export async function POST(request: NextRequest) {
   if (problem) return NextResponse.json({ error: problem }, { status: 400 });
   const { partnerOne, partnerTwo } = eventData;
 
-  const entitlement = await prisma.templatePurchase.findFirst({
-    where: { userId: user.id, templateId, status: "PAID" },
-    select: { templateId: true },
-  });
-  if (!entitlement) return NextResponse.json({ error: "Kamu belum memiliki hak akses ke template ini." }, { status: 403 });
-
-  const slugBase = `${partnerOne}-dan-${partnerTwo}`.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"").slice(0,60);
+  const slugBase = `${partnerOne}-dan-${partnerTwo}`.toLowerCase().normalize("NFD").replace(/[\\u0300-\\u036f]/g,"").replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"").slice(0,60);
   const slug = `${slugBase}-${crypto.randomUUID().slice(0,8)}`;
   const title = `${partnerOne} & ${partnerTwo}`;
-  const invitation = await prisma.invitation.create({
-    data: { ownerId: user.id, templateId, slug, title, eventData },
-    select: { id: true, slug: true, title: true },
-  });
-  return NextResponse.json({ invitation }, { status: 201 });
+
+  try {
+    const invitation = await prisma.$transaction(async (tx) => {
+      const purchase = await tx.templatePurchase.findFirst({
+        where: {
+          userId: user.id,
+          templateId,
+          status: "PAID",
+          invitation: { is: null },
+        },
+        orderBy: { purchasedAt: "asc" },
+        select: { id: true },
+      });
+      if (!purchase) return null;
+
+      return tx.invitation.create({
+        data: {
+          ownerId: user.id,
+          templateId,
+          purchaseId: purchase.id,
+          slug,
+          title,
+          eventData,
+        },
+        select: { id: true, slug: true, title: true },
+      });
+    });
+
+    if (!invitation) {
+      return NextResponse.json({ error: "Belum ada pesanan lunas yang bisa digunakan untuk template ini." }, { status: 403 });
+    }
+    return NextResponse.json({ invitation }, { status: 201 });
+  } catch (error) {
+    if (error instanceof Prisma.PrismaClientKnownRequestError && error.code === "P2002") {
+      return NextResponse.json({ error: "Hak akses pembelian ini sudah digunakan untuk membuat undangan." }, { status: 409 });
+    }
+    throw error;
+  }
 }
