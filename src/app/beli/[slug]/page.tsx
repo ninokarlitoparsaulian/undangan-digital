@@ -17,7 +17,7 @@ export default async function BuyTemplatePage({ params }: { params: Promise<{ sl
   const template = await prisma.template.findFirst({ where: { slug, status: "PUBLISHED" } });
   if (!template) notFound();
   const owned = await prisma.templatePurchase.findFirst({
-    where: { userId: user.id, templateId: template.id, status: "PAID" },
+    where: { userId: user.id, templateId: template.id, status: "PAID", invitation: { is: null } },
     select: { id: true },
   });
 
@@ -36,7 +36,7 @@ export default async function BuyTemplatePage({ params }: { params: Promise<{ sl
         </ul>
         <div className="checkout-total"><span>Total</span><strong>{rupiah(template.price)}</strong></div>
         {owned
-          ? <><div className="manage-notice">Kamu sudah memiliki pembelian lunas untuk template ini.</div><Link className="button button-dark full-button" href="/dashboard/undangan/baru">Buat undangan sekarang</Link></>
+          ? <><div className="manage-notice">Kamu memiliki pembelian lunas yang belum digunakan.</div><Link className="button button-dark full-button" href="/dashboard/undangan/baru">Buat undangan sekarang</Link></>
           : <CheckoutButton slug={template.slug} pending={false}/>}
         <small className="checkout-secure"><ShieldCheck size={13}/> Pembayaran melalui transfer manual dan verifikasi admin via WhatsApp.</small>
       </div>
