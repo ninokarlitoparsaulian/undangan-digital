@@ -42,7 +42,7 @@ export async function PATCH(request: NextRequest) {
   const data = body as Record<string, unknown>;
   const orderId = typeof data.orderId === "string" ? data.orderId.trim() : "";
   const status = data.status;
-  if (!orderId || (status !== "PAID" && status !== "REJECTED" && status !== "CANCELLED")) {
+  if (!orderId || (status !== "WAITING_VERIFICATION" && status !== "PAID" && status !== "REJECTED" && status !== "CANCELLED")) {
     return NextResponse.json({ error: "ID pesanan atau status tidak valid." }, { status: 400 });
   }
 
@@ -65,7 +65,7 @@ export async function PATCH(request: NextRequest) {
     await tx.payment.updateMany({
       where: { purchaseId: orderId },
       data: {
-        status: status === "PAID" ? "SETTLEMENT" : status === "REJECTED" ? "DENY" : "CANCEL",
+        status: status === "PAID" ? "SETTLEMENT" : status === "REJECTED" ? "DENY" : status === "CANCELLED" ? "CANCEL" : "PENDING",
         paidAt: status === "PAID" ? now : null,
       },
     });
