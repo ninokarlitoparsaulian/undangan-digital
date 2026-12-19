@@ -25,7 +25,7 @@ Buka http://localhost:3000.
 
 1. PostgreSQL + Prisma: users, templates, purchases, invitations, guests, RSVPs.
 2. Auth.js: registrasi, login, role admin/customer.
-3. Payment: Midtrans Snap + verifikasi webhook server-side.
+3. Payment: transfer bank manual + verifikasi pembayaran oleh admin melalui WhatsApp.
 4. Editor undangan: data mempelai, tanggal, lokasi, galeri, musik, tema.
 5. Media upload: Cloudinary atau object storage.
 6. Guest list, RSVP, ucapan, QR code, dan analytics.
@@ -76,7 +76,7 @@ The seed command creates six published demo templates. It does not create paid p
 
 ## Current limitations and production checklist
 
-- Test the Midtrans sandbox end to end before switching `MIDTRANS_IS_PRODUCTION` to `true`. Do not manually mark customer purchases as paid in production.
+- Pembayaran template diverifikasi manual oleh admin. Jangan tandai pesanan lunas sebelum bukti transfer diperiksa.
 - No password reset, email verification, MFA, or rate limiting yet.
 - Admin CMS and role-protected admin routes are not implemented.
 - Photo upload is not connected yet; the cover photo field accepts an image URL.
