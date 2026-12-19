@@ -154,12 +154,14 @@ Paket (`products`) saat ini diatur lewat database atau Prisma Studio (`npm run d
 
 ### Migrasi pesanan manual (dari Midtrans)
 
-Pembelian PAID lama dipindahkan menjadi pesanan PAID agar pelanggan lama tetap punya akses. Jalankan di database produksi, dengan cadangan lebih dulu:
+Status: sudah dijalankan di database Supabase proyek `ninokarlitoparsaulian's` (`oqyvgxpbjjuehqnwrduf`). Tabel `Payment` dan `TemplatePurchase` dihapus, tabel `products`, `orders`, `order_status_history`, dan `site_settings` dibuat dengan RLS, dan paket awal `paket-standar` ditambahkan. Pada saat migrasi tidak ada data pembelian, jadi tidak ada yang perlu dipindahkan.
 
-1. Jalankan `prisma/sql/01-backup-legacy-purchases.sql` di SQL Editor Supabase. Ini menyalin pembelian PAID ke skema `migration_backup`.
-2. Jalankan `npx prisma db push --accept-data-loss`. Ini menghapus tabel `TemplatePurchase` dan `Payment` yang sudah tidak dipakai.
-3. Jalankan `prisma/sql/02-after-db-push.sql` di SQL Editor. Ini memindahkan pembelian PAID menjadi pesanan dan mengaktifkan RLS.
-4. Cek data di `/admin/orders`, lalu jalankan `prisma/sql/03-cleanup-legacy-backup.sql` (hapus baris komentar terlebih dahulu) untuk menghapus cadangan.
+Untuk database lain yang masih memakai skema lama:
+1. Jalankan `prisma/sql/01-backup-legacy-purchases.sql` untuk menyalin pembelian PAID ke skema `migration_backup`.
+2. Jalankan `prisma/sql/02-after-db-push.sql` setelah skema baru tersedia.
+3. Setelah data dicek, hapus cadangan dengan `prisma/sql/03-cleanup-legacy-backup.sql`.
+
+Jangan jalankan `npx prisma db push --accept-data-loss` di database yang berisi tabel di luar skema ini. Perintah itu menghapus tabel yang tidak ada di `schema.prisma`.
 
 Setelah itu isi nomor WhatsApp admin di `/admin/settings`.
 
