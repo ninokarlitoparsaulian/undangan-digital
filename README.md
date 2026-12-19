@@ -1,14 +1,18 @@
 # TemuHari — Marketplace Undangan Digital
 
-TemuHari adalah fondasi marketplace template undangan digital. Pembeli nantinya dapat membeli template, mengisi detail acara, mengunggah foto, mempublikasikan undangan, lalu membagikan tautan kepada tamu.
+TemuHari adalah marketplace template undangan digital berbasis Next.js 15, TypeScript, Prisma, dan PostgreSQL (Supabase). Pelanggan dapat membuat akun, memesan template melalui WhatsApp, membayar dengan transfer manual, lalu menggunakan pembelian yang telah diverifikasi admin untuk membuat satu undangan.
 
 ## Fitur yang sudah ada
 
-- Landing page responsif dan katalog template demo.
-- Pencarian dan filter kategori.
-- Preview template dan favorit lokal (state browser).
-- Halaman undangan publik demo di `/i/[slug]`.
-- Konfigurasi Next.js, TypeScript, Tailwind CSS, dan environment example.
+- Landing page responsif, katalog template, pencarian, filter kategori, dan preview.
+- Registrasi, login, logout, serta session cookie HTTP-only.
+- Dashboard pelanggan untuk pesanan, template yang dimiliki, undangan, RSVP, ucapan, dan pesanan backdrop.
+- Checkout transfer bank manual dengan pesan WhatsApp yang sudah diisi.
+- Panel admin untuk verifikasi pembayaran template dan pengelolaan pesanan backdrop.
+- Satu pembelian lunas hanya dapat digunakan untuk membuat satu undangan.
+- Editor undangan, halaman undangan publik, daftar tamu, RSVP, dan moderasi ucapan.
+- Prisma ORM dengan PostgreSQL/Supabase dan seed katalog demo.
+- GitHub Actions untuk validasi schema Prisma dan build Next.js.
 
 ## Jalankan lokal
 
@@ -21,15 +25,13 @@ npm run dev
 
 Buka http://localhost:3000.
 
-## Tahap pengembangan berikutnya
+## Pekerjaan lanjutan
 
-1. PostgreSQL + Prisma: users, templates, purchases, invitations, guests, RSVPs.
-2. Auth.js: registrasi, login, role admin/customer.
-3. Payment: transfer bank manual + verifikasi pembayaran oleh admin melalui WhatsApp.
-4. Editor undangan: data mempelai, tanggal, lokasi, galeri, musik, tema.
-5. Media upload: Cloudinary atau object storage.
-6. Guest list, RSVP, ucapan, QR code, dan analytics.
-7. Admin CMS untuk mengelola template, harga, transaksi, dan pelanggan.
+1. Inisialisasi dan verifikasi database Supabase untuk environment deployment.
+2. Menghubungkan upload foto ke Cloudinary atau object storage.
+3. Menambahkan fitur pemulihan password, verifikasi email, rate limiting, dan perlindungan abuse.
+4. Menambahkan CMS admin yang lebih lengkap untuk katalog template, harga, pelanggan, dan konten.
+5. Menyiapkan domain produksi, kebijakan privasi, syarat layanan, backup, monitoring, dan pengujian end-to-end.
 
 ## Model akses template
 
@@ -78,9 +80,9 @@ The seed command creates six published demo templates. It does not create paid p
 
 - Pembayaran template diverifikasi manual oleh admin. Jangan tandai pesanan lunas sebelum bukti transfer diperiksa.
 - No password reset, email verification, MFA, or rate limiting yet.
-- Admin CMS and role-protected admin routes are not implemented.
+- Admin saat ini memiliki halaman verifikasi pesanan template dan pengelolaan pesanan backdrop; CMS katalog template dan pelanggan yang lengkap masih perlu dibuat.
 - Photo upload is not connected yet; the cover photo field accepts an image URL.
-- Configure backups, database migrations, monitoring, secure secrets, and abuse protection before launch.
+- Configure backups, database migrations, monitoring, secure secrets, rate limiting, and abuse protection before launch.
 - Review privacy policy, terms, and consent for guest contact data before collecting real customer information.
 
 
