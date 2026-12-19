@@ -19,7 +19,7 @@ export async function POST(request: NextRequest) {
       : "";
   if (!slug) return NextResponse.json({ error: "Template tidak valid." }, { status: 400 });
 
-  const adminPhone = (process.env.NEXT_PUBLIC_WHATSAPP_ADMIN || "").replace(/\\D/g, "");
+  const adminPhone = (process.env.NEXT_PUBLIC_WHATSAPP_ADMIN || "").replace(/\D/g, "");
   if (!adminPhone) {
     return NextResponse.json({ error: "Nomor WhatsApp admin belum dikonfigurasi." }, { status: 503 });
   }
@@ -31,24 +31,22 @@ export async function POST(request: NextRequest) {
   if (!template) return NextResponse.json({ error: "Template tidak ditemukan." }, { status: 404 });
   if (template.price <= 0) return NextResponse.json({ error: "Harga template tidak valid." }, { status: 400 });
 
-  // Each checkout creates a separate order. Payment is confirmed manually by an admin.
+  // Create the order and its manual-payment record atomically.
   const purchase = await prisma.templatePurchase.create({
     data: {
       userId: user.id,
       templateId: template.id,
       amount: template.price,
       status: "WAITING_PAYMENT",
+      payment: {
+        create: {
+          provider: "MANUAL_TRANSFER",
+          grossAmount: template.price,
+          status: "PENDING",
+        },
+      },
     },
-    select: { id: true, amount: true, createdAt: true },
-  });
-
-  await prisma.payment.create({
-    data: {
-      purchaseId: purchase.id,
-      provider: "MANUAL_TRANSFER",
-      grossAmount: purchase.amount,
-      status: "PENDING",
-    },
+    select: { id: true, amount: true },
   });
 
   const message = [
@@ -65,7 +63,7 @@ export async function POST(request: NextRequest) {
     "Mohon informasi rekening dan instruksi pembayaran.",
     "",
     "Terima kasih.",
-  ].join("\\n");
+  ].join("\n");
 
   const whatsappUrl = `https://wa.me/${adminPhone}?text=${encodeURIComponent(message)}`;
   return NextResponse.json({ orderId: purchase.id, whatsappUrl }, { status: 201 });
