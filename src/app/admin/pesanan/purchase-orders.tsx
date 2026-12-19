@@ -21,7 +21,7 @@ export function PurchaseOrders({ initialOrders }: { initialOrders: Order[] }) {
   const [busy, setBusy] = useState("");
   const [error, setError] = useState("");
 
-  async function update(orderId: string, status: "PAID" | "REJECTED" | "CANCELLED") {
+  async function update(orderId: string, status: "WAITING_VERIFICATION" | "PAID" | "REJECTED" | "CANCELLED") {
     setBusy(orderId);
     setError("");
     try {
@@ -44,7 +44,7 @@ export function PurchaseOrders({ initialOrders }: { initialOrders: Order[] }) {
     {error && <div className="auth-error">{error}</div>}
     {orders.length === 0 ? <div className="dashboard-empty"><h3>Belum ada pesanan</h3></div> : orders.map((order) => (
       <article key={order.id} className="dashboard-card">
-        <div className="eyebrow">ORDER · {order.status}</div>
+        <div className="eyebrow">ORDER · {({ WAITING_PAYMENT: "Menunggu pembayaran", WAITING_VERIFICATION: "Menunggu verifikasi", PAID: "Lunas", REJECTED: "Ditolak", CANCELLED: "Dibatalkan", PENDING: "Menunggu pembayaran", FAILED: "Gagal", REFUNDED: "Dikembalikan" } as Record<string, string>)[order.status] || order.status}</div>
         <h3>{order.template.name}</h3>
         <p><strong>{order.user.name}</strong> · {order.user.email}</p>
         <p>{money(order.amount)} · {date(order.createdAt)}</p>
@@ -52,6 +52,7 @@ export function PurchaseOrders({ initialOrders }: { initialOrders: Order[] }) {
         {order.invitation && <p>Undangan: /i/{order.invitation.slug}</p>}
         {order.status !== "PAID" ? (
           <div className="dashboard-actions">
+            {order.status !== "WAITING_VERIFICATION" && <button className="button button-light" disabled={!!busy} onClick={() => update(order.id, "WAITING_VERIFICATION")}>Bukti diterima</button>}
             <button className="button button-dark" disabled={!!busy} onClick={() => update(order.id, "PAID")}>{busy === order.id ? "Menyimpan..." : "Konfirmasi lunas"}</button>
             <button className="button button-light" disabled={!!busy} onClick={() => update(order.id, "REJECTED")}>Tolak</button>
             <button className="button button-light" disabled={!!busy} onClick={() => update(order.id, "CANCELLED")}>Batalkan</button>
