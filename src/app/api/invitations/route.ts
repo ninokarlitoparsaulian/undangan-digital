@@ -2,6 +2,7 @@ import { NextRequest, NextResponse } from "next/server";
 import { getSession } from "@/lib/auth";
 import { prisma } from "@/lib/prisma";
 import { clean, readEventData, validateEventData } from "@/lib/invitation";
+import { ACCESS_STATUSES } from "@/lib/order-status";
 
 export async function POST(request: NextRequest) {
   const user = await getSession();
@@ -18,9 +19,10 @@ export async function POST(request: NextRequest) {
   if (problem) return NextResponse.json({ error: problem }, { status: 400 });
   const { partnerOne, partnerTwo } = eventData;
 
-  const entitlement = await prisma.templatePurchase.findFirst({
-    where: { userId: user.id, templateId, status: "PAID" },
-    select: { templateId: true },
+  // Hak akses hanya dari pesanan yang pembayarannya sudah dikonfirmasi admin.
+  const entitlement = await prisma.order.findFirst({
+    where: { userId: user.id, templateId, status: { in: ACCESS_STATUSES } },
+    select: { id: true },
   });
   if (!entitlement) return NextResponse.json({ error: "Kamu belum memiliki hak akses ke template ini." }, { status: 403 });
 

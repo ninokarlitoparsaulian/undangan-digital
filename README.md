@@ -25,7 +25,7 @@ Buka http://localhost:3000.
 
 1. PostgreSQL + Prisma: users, templates, purchases, invitations, guests, RSVPs.
 2. Auth.js: registrasi, login, role admin/customer.
-3. Payment: Midtrans Snap + verifikasi webhook server-side.
+3. Pemesanan via WhatsApp dengan konfirmasi pembayaran manual oleh admin (sudah berjalan, lihat bagian "Pemesanan via WhatsApp").
 4. Editor undangan: data mempelai, tanggal, lokasi, galeri, musik, tema.
 5. Media upload: Cloudinary atau object storage.
 6. Guest list, RSVP, ucapan, QR code, dan analytics.
@@ -33,7 +33,7 @@ Buka http://localhost:3000.
 
 ## Model akses template
 
-Template merupakan aset katalog milik platform. Pembelian membuat entitlement untuk akun pembeli. Satu template dapat dijual ke banyak pembeli, sedangkan setiap pembeli hanya dapat membuat undangan menggunakan template yang telah dimilikinya. Validasi entitlement wajib dilakukan di server, bukan hanya di UI.
+Template merupakan aset katalog milik platform. Pesanan yang pembayarannya sudah dikonfirmasi admin (status `PAID`, `IN_PROGRESS`, atau `COMPLETED`) memberi akses membuat undangan untuk akun pemesan. Satu template dapat dijual ke banyak pembeli, sedangkan setiap pembeli hanya dapat membuat undangan menggunakan template yang telah dimilikinya. Validasi entitlement wajib dilakukan di server, bukan hanya di UI.
 
 ## Environment
 
@@ -72,11 +72,11 @@ npm run db:seed
 npm run dev
 ```
 
-The seed command creates six published demo templates. It does not create paid purchases; a customer must have a `PAID` TemplatePurchase row before the create-invitation flow allows that template.
+The seed command creates six published demo templates, one order package, and the site settings row. It does not create orders; a customer needs an order with status `PAID`, `IN_PROGRESS`, or `COMPLETED` before the create-invitation flow allows that template.
 
 ## Current limitations and production checklist
 
-- Test the Midtrans sandbox end to end before switching `MIDTRANS_IS_PRODUCTION` to `true`. Do not manually mark customer purchases as paid in production.
+- Only admins can mark an order as paid. Do it only after the transfer is verified, because it activates the customer's invitation access.
 - No password reset, email verification, MFA, or rate limiting yet.
 - Admin CMS and role-protected admin routes are not implemented.
 - Photo upload is not connected yet; the cover photo field accepts an image URL.
@@ -126,20 +126,42 @@ If Supabase displays a direct connection URL and your network supports it, that 
 - API: `PATCH/DELETE /api/invitations/[id]`, `POST /api/invitations/[id]/guests`, `DELETE /api/invitations/[id]/guests/[guestId]`, `PATCH/DELETE /api/invitations/[id]/guestbook/[entryId]`, `POST /api/guestbook`. Every owner route checks ownership on the server.
 
 
-## Payments (Midtrans Snap)
+## Pemesanan via WhatsApp
 
-Flow: catalog "Pilih template ini" → `/beli/[slug]` (login required) → `POST /api/checkout` creates a PENDING purchase and a Snap transaction (price always read from the database) → buyer pays on the Midtrans page → Midtrans calls the webhook and redirects the buyer to `/pembayaran/selesai`.
+Tidak ada gateway pembayaran otomatis. Semua pesanan dan komunikasi pembayaran dilakukan lewat WhatsApp.
 
-- Webhook: `POST /api/payments/midtrans/notification`. It verifies the SHA-512 signature, then re-fetches the status from the Midtrans Status API before marking a purchase `PAID`, and checks the paid amount.
-- `/pembayaran/selesai` also syncs the status from Midtrans once, so a purchase activates even if the webhook is delayed.
-- Each attempt gets a new order id (`TH-<purchaseId>-<suffix>`); if a buyer pays an older link, the purchase is still activated.
+Alur:
+1. Pelanggan melihat katalog, membuka preview, lalu memilih template di `/beli/[slug]` (wajib login).
+2. Pelanggan memilih paket, mengisi nama dan nomor WhatsApp, lalu menekan **Pesan via WhatsApp**.
+3. `POST /api/orders` membuat pesanan `PENDING` dengan nomor order (misalnya `TH-LQ4X2M-A1B2`) dan riwayat status.
+4. Browser diarahkan ke `https://wa.me/NOMOR?text=PESAN_TERENKODE`. Pesan berisi template, paket, harga, nama, dan email pelanggan.
+5. Admin menghubungi pelanggan, mengirim instruksi pembayaran, lalu memeriksa pembayaran secara manual.
+6. Admin membuka `/admin/orders/[id]`, mengisi metode pembayaran dan referensi, lalu menekan **Tandai sudah dibayar**. Ini mencatat admin yang mengonfirmasi dan waktu konfirmasi, serta mengaktifkan akses membuat undangan.
+7. Pelanggan melihat status di `/dashboard/pesanan` dan membuat undangan dari sana.
 
-Setup:
-1. Create a Midtrans account and copy the **Server Key** (Settings → Access Keys). Start with Sandbox.
-2. Set `MIDTRANS_SERVER_KEY`, `MIDTRANS_IS_PRODUCTION` and `AUTH_URL` (public site URL) in the hosting environment.
-3. In the Midtrans dashboard set **Payment Notification URL** to `https://<your-domain>/api/payments/midtrans/notification`.
-4. Run a sandbox payment with the Midtrans simulator, confirm the template appears in `/koleksi`, then switch to production keys.
+Status pesanan: `PENDING`, `CONTACTED`, `WAITING_PAYMENT`, `PAID`, `IN_PROGRESS`, `COMPLETED`, `CANCELLED`. Hanya `PAID`, `IN_PROGRESS`, dan `COMPLETED` yang memberi akses.
 
+Keamanan:
+- Pelanggan hanya bisa membuat pesanan baru dengan status `PENDING`. Tidak ada endpoint yang mengizinkan pelanggan mengubah status atau data pembayaran.
+- `PATCH /api/admin/orders/[id]` dan `PUT /api/admin/settings` memeriksa role `ADMIN` di database pada setiap permintaan.
+- Tabel `products`, `orders`, `order_status_history`, dan `site_settings` memakai RLS tanpa kebijakan, sehingga tidak bisa diakses lewat API publik Supabase.
+
+Pengaturan (`/admin/settings`):
+- Nomor WhatsApp admin. Jika kosong, env `WHATSAPP_NUMBER` dipakai sebagai cadangan. Jika keduanya kosong, pemesanan dinonaktifkan.
+- Nama usaha, pesan pembuka order, dan pesan bantuan pelanggan.
+
+Paket (`products`) saat ini diatur lewat database atau Prisma Studio (`npm run db:studio`). Harga pesanan diambil dari paket yang dipilih, bukan dari input pelanggan.
+
+### Migrasi pesanan manual (dari Midtrans)
+
+Pembelian PAID lama dipindahkan menjadi pesanan PAID agar pelanggan lama tetap punya akses. Jalankan di database produksi, dengan cadangan lebih dulu:
+
+1. Jalankan `prisma/sql/01-backup-legacy-purchases.sql` di SQL Editor Supabase. Ini menyalin pembelian PAID ke skema `migration_backup`.
+2. Jalankan `npx prisma db push --accept-data-loss`. Ini menghapus tabel `TemplatePurchase` dan `Payment` yang sudah tidak dipakai.
+3. Jalankan `prisma/sql/02-after-db-push.sql` di SQL Editor. Ini memindahkan pembelian PAID menjadi pesanan dan mengaktifkan RLS.
+4. Cek data di `/admin/orders`, lalu jalankan `prisma/sql/03-cleanup-legacy-backup.sql` (hapus baris komentar terlebih dahulu) untuk menghapus cadangan.
+
+Setelah itu isi nomor WhatsApp admin di `/admin/settings`.
 
 ## Backdrop booking (partner: Mumtaz Project)
 

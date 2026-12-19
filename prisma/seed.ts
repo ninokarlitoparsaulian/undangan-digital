@@ -20,7 +20,21 @@ const backdropPackages = [
   { slug: "backdrop-custom", name: "Custom / Corporate", category: "Custom", sortOrder: 6, instagramPost: null, description: "Desain sesuai tema acaramu, termasuk acara kantor dan corporate. Ceritakan idenya di catatan pesanan." },
 ];
 
+// Paket default untuk pemesanan. Harga bisa diubah admin langsung di database (products.price).
+// Nilai awal diambil dari harga template termurah yang sudah ada.
+const products = [
+  { id: "paket-standar", name: "Paket Standar", description: "Undangan digital dengan template pilihan, daftar tamu, RSVP, dan ucapan.", price: 99000, active: true, sortOrder: 1 },
+];
+
 async function main() {
+  for (const product of products) {
+    await prisma.product.upsert({ where: { id: product.id }, update: {}, create: product });
+  }
+  await prisma.siteSettings.upsert({
+    where: { id: "singleton" },
+    update: {},
+    create: { id: "singleton", whatsappNumber: process.env.WHATSAPP_NUMBER ?? "" },
+  });
   for (const template of templates) {
     await prisma.template.upsert({
       where: { slug: template.slug },
@@ -31,7 +45,7 @@ async function main() {
   for (const item of backdropPackages) {
     await prisma.backdropPackage.upsert({ where: { slug: item.slug }, update: item, create: item });
   }
-  console.log(`Seeded ${templates.length} TemuHari templates and ${backdropPackages.length} backdrop packages.`);
+  console.log(`Seeded ${templates.length} templates, ${backdropPackages.length} backdrop packages, ${products.length} order package, and site settings.`);
 }
 
 main().catch(error => { console.error(error); process.exitCode = 1; }).finally(async () => prisma.$disconnect());
