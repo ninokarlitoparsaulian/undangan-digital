@@ -23,6 +23,7 @@ export async function GET() {
       user: { select: { name: true, email: true } },
       template: { select: { name: true, slug: true } },
       invitation: { select: { id: true, slug: true } },
+      payment: { select: { id: true, status: true } },
     },
   });
   return NextResponse.json({ orders });
@@ -54,10 +55,21 @@ export async function PATCH(request: NextRequest) {
     return NextResponse.json({ error: "Pesanan yang sudah lunas tidak dapat dibatalkan dari halaman ini." }, { status: 409 });
   }
 
-  const order = await prisma.templatePurchase.update({
-    where: { id: orderId },
-    data: { status, purchasedAt: status === "PAID" ? new Date() : null },
-    select: { id: true, status: true, purchasedAt: true },
+  const now = new Date();
+  const order = await prisma.$transaction(async (tx) => {
+    const updated = await tx.templatePurchase.update({
+      where: { id: orderId },
+      data: { status, purchasedAt: status === "PAID" ? now : null },
+      select: { id: true, status: true, purchasedAt: true },
+    });
+    await tx.payment.updateMany({
+      where: { purchaseId: orderId },
+      data: {
+        status: status === "PAID" ? "SETTLEMENT" : status === "REJECTED" ? "DENY" : "CANCEL",
+        paidAt: status === "PAID" ? now : null,
+      },
+    });
+    return updated;
   });
   return NextResponse.json({ order });
 }
