@@ -21,7 +21,11 @@ enum TemplateStatus {
 
 enum PurchaseStatus {
   PENDING
+  WAITING_PAYMENT
+  WAITING_VERIFICATION
   PAID
+  REJECTED
+  CANCELLED
   FAILED
   REFUNDED
 }
@@ -101,10 +105,10 @@ model TemplatePurchase {
   user        User           @relation(fields: [userId], references: [id])
   template    Template       @relation(fields: [templateId], references: [id])
   payment     Payment?
+  invitation  Invitation?
   createdAt   DateTime       @default(now())
   updatedAt   DateTime       @updatedAt
 
-  @@unique([userId, templateId])
   @@index([userId, status])
 }
 
@@ -129,10 +133,12 @@ model Invitation {
   templateId  String
   slug        String      @unique
   title       String
+  purchaseId  String?     @unique
   isPublished Boolean     @default(false)
   eventData   Json
   owner       User        @relation(fields: [ownerId], references: [id])
   template    Template    @relation(fields: [templateId], references: [id])
+  purchase    TemplatePurchase? @relation(fields: [purchaseId], references: [id])
   guests      Guest[]
   createdAt   DateTime    @default(now())
   updatedAt   DateTime    @updatedAt
