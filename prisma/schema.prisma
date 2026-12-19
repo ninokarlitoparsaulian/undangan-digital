@@ -29,9 +29,9 @@ enum PurchaseStatus {
 
 enum PaymentStatus {
   PENDING
-  SETTLEMENT
-  CANCEL
-  DENY
+  PAID
+  REJECTED
+  CANCELLED
 }
 
 enum BackdropOrderStatus {
